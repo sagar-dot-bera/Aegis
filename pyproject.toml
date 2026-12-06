@@ -1,0 +1,41 @@
+[project]
+name = "aegis"
+version = "0.1.0"
+description = "Privacy-aware inference gateway"
+readme = "README.md"
+authors = [
+    { name = "Sagar", email = "berasagar9800@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "pydantic-settings>=2.7,<3",
+    "python-dotenv>=1,<2",
+    "onnxruntime>=1.32.0",
+    "tokenizers>=0.23.3",
+    "numpy>=2.5.5",
+    "httpx>=0.28,<1",
+    "presidio-analyzer>=2.2.362",
+    "nemo-switchyard==0.3.0",
+]
+
+[dependency-groups]
+dev = ["httpx>=0.28,<1", "pytest>=8,<10", "ruff>=0.11,<1", "mypy>=1.15,<2"]
+
+[project.scripts]
+aegis = "aegis:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py313"
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"

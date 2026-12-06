@@ -1,0 +1,40 @@
+# Copy to aegis.toml and configure your provider. This file is loaded at startup.
+# api_key can be used for local development instead of api_key_env; protect the file.
+api_key_env = "AEGIS_CLIENT_KEY"
+privacy_action = "redact"
+allowed_destinations = ["google"]
+routing_strategy = "lowest_cost"
+# Optional settings (shown with their defaults):
+# request_timeout_seconds = 30
+# max_concurrent_requests = 8
+# requests_per_minute = 0
+# provider_retries = 0
+# circuit_failures = 0
+# circuit_reset_seconds = 60
+# ner_threshold = 0.5
+# model_dir = "models/horizon"
+# classifier_dir = "models/tamarillo"
+# private_destinations = []
+# confidential_terms = []
+# audit_db = "data/audit.sqlite"
+# audit_retention_days = 30
+
+# A provider entry can use api_key instead of api_key_env if preferred.
+[[providers]]
+kind = "gemini"
+alias = "gemini"
+destination = "google"
+provider_model = "YOUR_GEMINI_MODEL"
+api_key_env = "GEMINI_API_KEY"
+streaming = true
+# stream_usage = false
+# supported_roles = ["system", "user", "assistant"]
+# tier = "efficient"
+# input_price = 0
+# output_price = 0
+# input_cost_per_million = 0
+# output_cost_per_million = 0
+
+# Add additional [[providers]] tables to configure more models or providers.
+# OpenAI-compatible providers require kind = "openai_compatible" and an HTTPS
+# base_url ending in the provider's API prefix, for example https://example.com/v1.

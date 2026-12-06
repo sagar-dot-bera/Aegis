@@ -1,0 +1,4 @@
+[
+  {"text": "Contact alice@example.com", "spans": [[8, 25]]},
+  {"text": "No sensitive information", "spans": []}
+]
