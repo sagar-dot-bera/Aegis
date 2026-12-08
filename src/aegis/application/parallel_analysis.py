@@ -80,12 +80,12 @@ class ParallelAnalysis:
                     raise ValueError("Invalid classifier score")
                 return score, None
             distribution = await distribution_fn(text)
-            score = (
+            distribution_score = (
                 distribution.strong
                 if distribution.confidence >= self._min_classifier_confidence
                 else None
             )
-            return score, distribution
+            return distribution_score, distribution
 
         classifier_task = asyncio.create_task(classify())
         try:

@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import json
+import sys
 from pathlib import Path
 
 from aegis.adapters.detection import PatternDetector
@@ -64,6 +65,13 @@ async def evaluate(path: Path, model_dir: Path) -> None:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--phase1"]:
+        # Use the module entry point from the repository root.
+        from benchmarks.runners.privacy_eval import main as phase1
+
+        del sys.argv[1]
+        phase1()
+        raise SystemExit(0)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset", type=Path)
     parser.add_argument("--model-dir", type=Path, default=Path("models/horizon"))

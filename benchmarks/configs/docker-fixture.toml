@@ -1,0 +1,35 @@
+api_key_env = "OFFLINE_FIXTURE_GATEWAY_KEY"
+allowed_destinations = ["fixture", "fixture-capable"]
+private_destinations = ["fixture", "fixture-capable"]
+privacy_action = "tokenize"
+max_concurrent_requests = 4
+max_pending_requests = 4
+request_timeout_seconds = 5.0
+
+[[providers]]
+alias = "fixture"
+destination = "fixture"
+provider_model = "echo"
+base_url = "https://mock-provider:8443/v1"
+api_key_env = "OFFLINE_FIXTURE_PROVIDER_KEY"
+streaming = true
+stream_usage = true
+tier = "efficient"
+
+[[providers]]
+alias = "fixture"
+destination = "fixture-capable"
+provider_model = "echo"
+base_url = "https://mock-provider:8443/v1"
+api_key_env = "OFFLINE_FIXTURE_PROVIDER_KEY"
+streaming = true
+stream_usage = true
+tier = "capable"
+
+[[providers]]
+alias = "fixture-failure"
+destination = "fixture-capable"
+provider_model = "failure"
+base_url = "https://mock-provider:8443/v1"
+api_key_env = "OFFLINE_FIXTURE_PROVIDER_KEY"
+streaming = true

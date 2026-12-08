@@ -1,0 +1,7 @@
+datasets/*/generated.json
+results/*.json
+results/*.xml
+results/*.tmp
+.mypy_cache/
+.pytest-tmp/
+docker-fixture-*/

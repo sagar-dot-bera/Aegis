@@ -316,10 +316,26 @@ def test_context_limit_applies_in_price_weight_mode(stream: bool) -> None:
     async def run() -> None:
         small, large = Provider(), Provider()
         models = (
-            RegisteredModel("m", "small", "s", Decimal(0), Decimal(0), small,
-                            streaming=True, context_window=20),
-            RegisteredModel("m", "large", "l", Decimal(1), Decimal(1), large,
-                            streaming=True, context_window=1000),
+            RegisteredModel(
+                "m",
+                "small",
+                "s",
+                Decimal(0),
+                Decimal(0),
+                small,
+                streaming=True,
+                context_window=20,
+            ),
+            RegisteredModel(
+                "m",
+                "large",
+                "l",
+                Decimal(1),
+                Decimal(1),
+                large,
+                streaming=True,
+                context_window=1000,
+            ),
         )
         vault = MemoryVault()
         service = RoutingService(
@@ -332,11 +348,16 @@ def test_context_limit_applies_in_price_weight_mode(stream: bool) -> None:
         )
         request = InferenceRequest("m", (Message("user", "hello"),), stream)
         if stream:
-            assert [event.kind async for event in service.stream(
-                RequestContext("r", "a"), request, policy
-            )] == ["done"]
+            assert [
+                event.kind
+                async for event in service.stream(
+                    RequestContext("r", "a"), request, policy
+                )
+            ] == ["done"]
         else:
-            assert (await service.infer(RequestContext("r", "a"), request, policy)).content == "ok"
+            assert (
+                await service.infer(RequestContext("r", "a"), request, policy)
+            ).content == "ok"
         assert small.calls == 0
         assert large.calls == 1
 
