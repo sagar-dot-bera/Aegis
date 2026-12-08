@@ -34,11 +34,23 @@ class InferenceRequest:
 
 
 @dataclass(frozen=True, slots=True)
+class PreparedInferenceRequest:
+    """Internal request payload after local privacy preparation."""
+
+    request: InferenceRequest
+    context: RequestContext
+    policy_fingerprint: str
+    allowed_destinations: frozenset[str]
+    signature: bytes
+
+
+@dataclass(frozen=True, slots=True)
 class EntitySpan:
     start: int
     end: int
     entity_type: str
     confidence: float
+    categories: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True, slots=True)

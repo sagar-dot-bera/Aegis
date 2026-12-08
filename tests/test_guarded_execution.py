@@ -1,4 +1,5 @@
 import asyncio
+from dataclasses import replace
 
 import pytest
 
@@ -74,5 +75,30 @@ def test_failed_detector_prevents_provider_call() -> None:
                 "private",
                 Provider(),
             )  # type: ignore[arg-type]
+
+    asyncio.run(run())
+
+
+def test_modified_prepared_payload_is_rejected() -> None:
+    class Provider:
+        async def infer(self, request: InferenceRequest) -> InferenceResponse:
+            pytest.fail("modified payload must not be sent")
+
+    async def run() -> None:
+        vault = MemoryVault()
+        executor = GuardedExecutor(PrivacyProcessor((PatternDetector(),), vault), vault)
+        context = RequestContext("r", "app")
+        policy = combine_rules(
+            (Rule(PrivacyAction.REDACT, frozenset({"local"})),), frozenset()
+        )
+        prepared = await executor.prepare(
+            context, InferenceRequest("m", (Message("user", "hello"),)), policy
+        )
+        modified = replace(
+            prepared,
+            request=replace(prepared.request, messages=(Message("user", "secret"),)),
+        )
+        with pytest.raises(PrivacyError):
+            await executor.execute(context, modified, policy, "local", Provider())  # type: ignore[arg-type]
 
     asyncio.run(run())

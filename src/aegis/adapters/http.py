@@ -11,7 +11,6 @@ import tomllib
 import uuid
 from collections import deque
 from collections.abc import AsyncIterator
-from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from decimal import Decimal
 from pathlib import Path
@@ -34,9 +33,11 @@ from pydantic_settings import (
     SettingsConfigDict,
 )
 
+from aegis.adapters.bounded_executor import BoundedExecutor
 from aegis.adapters.detection import PatternDetector
 from aegis.adapters.gemini_provider import GeminiProvider
 from aegis.adapters.horizon import HorizonDetector
+from aegis.adapters.local_models import LocalModelOptions, LocalModelRegistry
 from aegis.adapters.openai_provider import OpenAICompatibleProvider
 from aegis.adapters.presidio_detection import PresidioDetector
 from aegis.adapters.sqlite_audit import SqliteAudit
@@ -45,6 +46,7 @@ from aegis.adapters.tamarillo import TamarilloClassifier
 from aegis.adapters.vault import MemoryVault
 from aegis.application.guarded_execution import GuardedExecutor
 from aegis.application.parallel_analysis import ParallelAnalysis
+from aegis.application.ports import AnalysisOverloaded
 from aegis.application.privacy import (
     PrivacyError,
     PrivacyProcessor,
@@ -82,6 +84,7 @@ class ProviderConfig(BaseModel):
     output_cost_per_million: Decimal | None = Field(
         default=None, ge=0, allow_inf_nan=False
     )
+    context_window: int | None = Field(default=None, ge=1)
     tier: Literal["efficient", "capable"] = "efficient"
     supported_roles: frozenset[Literal["system", "user", "assistant"]] = frozenset(
         {"system", "user", "assistant"}
@@ -105,21 +108,50 @@ class Settings(BaseSettings):
     api_key: SecretStr | None = None
     request_timeout_seconds: float = Field(default=30, gt=0)
     max_concurrent_requests: int = Field(default=8, ge=1)
+    max_pending_requests: int = Field(default=16, ge=0, le=1024)
+    analysis_workers: int = Field(default=2, ge=1, le=32)
+    analysis_pending_jobs: int = Field(default=16, ge=0, le=1024)
+    privacy_model_threads: int = Field(default=1, ge=1, le=32)
+    classifier_model_threads: int = Field(default=1, ge=1, le=32)
+    max_request_body_bytes: int = Field(default=1_000_000, ge=1024)
     audit_db: Path | None = None
     audit_retention_days: int | None = Field(default=None, ge=1)
     routing_strategy: Literal["switchyard", "lowest_cost"] = "switchyard"
+    routing_strong_threshold: float = Field(default=0.3, gt=0, lt=1)
+    classifier_min_confidence: float = Field(default=0.5, ge=0, le=1)
+    cost_mode: Literal["price_weight", "token_estimate"] = "price_weight"
+    estimated_output_tokens: int = Field(default=512, ge=1)
     requests_per_minute: int = Field(default=0, ge=0)
     provider_retries: int = Field(default=0, ge=0, le=5)
     circuit_failures: int = Field(default=0, ge=0)
     circuit_reset_seconds: float = Field(default=60, gt=0)
     model_dir: Path = Path("models/horizon")
     classifier_dir: Path = Path("models/tamarillo")
+    privacy_model_manifest: Path | None = None
+    classifier_model_manifest: Path | None = None
+    privacy_model_adapter: str = "horizon"
+    classifier_model_adapter: str = "tamarillo"
     ner_threshold: float = Field(default=0.5, ge=0, le=1)
     privacy_action: PrivacyAction = PrivacyAction.BLOCK
+    # Keys are normalized to stable upper-snake-case detector categories.
+    # Unlisted categories follow privacy_action for backwards compatibility.
+    privacy_rules: dict[str, PrivacyAction] = Field(default_factory=dict)
+    privacy_default_entity_action: PrivacyAction = PrivacyAction.ALLOW
     allowed_destinations: frozenset[str] = frozenset()
     private_destinations: frozenset[str] = frozenset()
     confidential_terms: tuple[str, ...] = ()
     providers: tuple[ProviderConfig, ...] = ()
+
+    @model_validator(mode="after")
+    def validate_privacy_rules(self) -> "Settings":
+        normalized: dict[str, PrivacyAction] = {}
+        for category, action in self.privacy_rules.items():
+            key = category.upper().replace("-", "_").replace(" ", "_")
+            if not re.fullmatch(r"[A-Z][A-Z0-9_]*", key):
+                raise ValueError("Invalid privacy rule category")
+            normalized[key] = action
+        self.privacy_rules = normalized
+        return self
 
 
 def _file_settings() -> dict[str, Any]:
@@ -206,6 +238,7 @@ class InferenceInput(BaseModel):
     model: str = Field(min_length=1, max_length=256)
     messages: list[MessageInput] = Field(min_length=1, max_length=128)
     stream: bool = False
+    sensitivity: Literal["normal", "confidential", "restricted"] = "normal"
 
     @model_validator(mode="after")
     def limit_total_content(self) -> "InferenceInput":
@@ -220,8 +253,22 @@ def error(status: int, code: str, message: str) -> JSONResponse:
     )
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None, local_models: LocalModelRegistry | None = None
+) -> FastAPI:
     config = settings or FileSettings(_env_file=".env")  # type: ignore[call-arg]
+    registry = local_models or LocalModelRegistry(
+        {
+            "horizon": lambda options: HorizonDetector(
+                options.path, options.threshold, options.executor, options.threads
+            )
+        },
+        {
+            "tamarillo": lambda options: TamarilloClassifier(
+                options.path, options.executor, options.threads
+            )
+        },
+    )
     telemetry = Telemetry()
     request_times: deque[float] = deque()
 
@@ -232,9 +279,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.processor = None
         app.state.analysis = None
         app.state.routing = None
+        app.state.readiness_code = "startup_incomplete"
         client = httpx.AsyncClient()
-        executor = ThreadPoolExecutor(max_workers=2, thread_name_prefix="aegis-model")
+        executor = BoundedExecutor(
+            config.analysis_workers, config.analysis_pending_jobs
+        )
         try:
+            stage = "audit_unavailable"
             audit = (
                 SqliteAudit(config.audit_db, config.audit_retention_days)
                 if config.audit_db
@@ -242,24 +293,44 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             )
             if audit is not None:
                 await asyncio.to_thread(audit.initialize)
+            stage = "privacy_model_unavailable"
             detector = await asyncio.to_thread(
-                HorizonDetector, config.model_dir, config.ner_threshold, executor
+                registry.detector,
+                config.privacy_model_adapter,
+                LocalModelOptions(
+                    config.model_dir,
+                    executor,
+                    config.privacy_model_threads,
+                    config.ner_threshold,
+                    config.privacy_model_manifest,
+                ),
             )
             app.state.processor = PrivacyProcessor(
                 (
-                    PresidioDetector(config.confidential_terms),
-                    PatternDetector(config.confidential_terms),
+                    PresidioDetector(config.confidential_terms, executor),
+                    PatternDetector(config.confidential_terms, executor=executor),
                     detector,
                 ),
                 vault,
             )
             tier_router = None
             if config.routing_strategy == "switchyard":
+                stage = "classifier_unavailable"
                 classifier = await asyncio.to_thread(
-                    TamarilloClassifier, config.classifier_dir, executor
+                    registry.classifier,
+                    config.classifier_model_adapter,
+                    LocalModelOptions(
+                        config.classifier_dir,
+                        executor,
+                        config.classifier_model_threads,
+                        manifest_path=config.classifier_model_manifest,
+                    ),
                 )
-                app.state.analysis = ParallelAnalysis(app.state.processor, classifier)
-                tier_router = SwitchyardRouter()
+                app.state.analysis = ParallelAnalysis(
+                    app.state.processor, classifier, config.classifier_min_confidence
+                )
+                tier_router = SwitchyardRouter(config.routing_strong_threshold)
+            stage = "provider_configuration_invalid"
             models = tuple(
                 RegisteredModel(
                     p.alias,
@@ -280,6 +351,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     p.streaming,
                     p.input_cost_per_million,
                     p.output_cost_per_million,
+                    p.context_window,
                 )
                 for p in config.providers
             )
@@ -288,6 +360,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     ModelRegistry(models),
                     GuardedExecutor(app.state.processor, vault, audit),
                     concurrency=config.max_concurrent_requests,
+                    pending_requests=config.max_pending_requests,
+                    cost_mode=config.cost_mode,
+                    estimated_output_tokens=config.estimated_output_tokens,
                     timeout=config.request_timeout_seconds,
                     analysis=app.state.analysis,
                     tier_router=tier_router,
@@ -296,9 +371,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     circuit_failures=config.circuit_failures,
                     circuit_reset_seconds=config.circuit_reset_seconds,
                 )
+                app.state.readiness_code = "ready"
+            else:
+                app.state.readiness_code = "no_providers"
         except Exception:  # noqa: BLE001 - unavailable model must fail closed
             app.state.processor = None
             app.state.routing = None
+            app.state.readiness_code = stage
         task = asyncio.create_task(vault.run_cleanup())
         try:
             yield
@@ -314,6 +393,26 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @application.middleware("http")
     async def request_id(request: Request, call_next):  # type: ignore[no-untyped-def]
         request.state.request_id = str(uuid.uuid4())
+        # Reject known oversized bodies before parsing or privacy inspection.
+        length = request.headers.get("content-length")
+        if length and (
+            not length.isdigit() or int(length) > config.max_request_body_bytes
+        ):
+            return error(413, "request_too_large", "Request body exceeds the limit.")
+        if request.method == "POST" and request.url.path in (
+            "/v1/inference",
+            "/v1/chat/completions",
+        ):
+            chunks = []
+            size = 0
+            async for chunk in request.stream():
+                size += len(chunk)
+                if size > config.max_request_body_bytes:
+                    return error(
+                        413, "request_too_large", "Request body exceeds the limit."
+                    )
+                chunks.append(chunk)
+            request._body = b"".join(chunks)
         response = await call_next(request)
         response.headers["X-Request-ID"] = request.state.request_id
         return response
@@ -362,7 +461,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @application.get("/ready")
     async def ready() -> JSONResponse:
         if application.state.routing is None:
-            return error(503, "not_ready", "Inference dependencies are not ready.")
+            return error(
+                503,
+                application.state.readiness_code,
+                "Inference dependencies are not ready.",
+            )
         return JSONResponse({"status": "ready"})
 
     @application.get("/v1/models", dependencies=[Depends(authenticate)])
@@ -370,6 +473,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         policy = combine_rules(
             (Rule(config.privacy_action, config.allowed_destinations),),
             config.private_destinations,
+            tuple(config.privacy_rules.items()),
+            config.privacy_default_entity_action,
         )
         aliases = sorted(
             {
@@ -395,11 +500,27 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         routing = request.app.state.routing
         if routing is None:
             return error(503, "not_ready", "Inference dependencies are not ready.")
+        sensitivity_action = {
+            "normal": PrivacyAction.ALLOW,
+            "confidential": PrivacyAction.LOCAL_ONLY,
+            "restricted": PrivacyAction.BLOCK,
+        }[payload.sensitivity]
         policy = combine_rules(
-            (Rule(config.privacy_action, config.allowed_destinations),),
+            (
+                Rule(config.privacy_action, config.allowed_destinations),
+                Rule(sensitivity_action, config.allowed_destinations),
+            ),
             config.private_destinations,
+            tuple(config.privacy_rules.items()),
+            config.privacy_default_entity_action,
         )
         context = RequestContext(request.state.request_id, "default")
+        if policy.blocked:
+            return error(
+                403,
+                "privacy_rejected",
+                "Request could not be processed under the privacy policy.",
+            )
         inference_request = InferenceRequest(
             payload.model,
             tuple(Message(item.role, item.content) for item in payload.messages),
@@ -493,6 +614,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         started = time.monotonic()
         try:
             result = await routing.infer(context, inference_request, policy)
+        except AnalysisOverloaded:
+            telemetry.failed += 1
+            return error(503, "analysis_overloaded", "Local analysis capacity is full.")
         except PrivacyError:
             telemetry.failed += 1
             return error(

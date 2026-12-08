@@ -122,6 +122,31 @@ def test_privacy_errors_do_not_chain_sensitive_exception() -> None:
     asyncio.run(run())
 
 
+def test_entity_rules_block_and_limit_destinations() -> None:
+    class Detector:
+        async def detect(self, text: str) -> tuple[EntitySpan, ...]:
+            return (
+                EntitySpan(0, 5, "PERSON", 1),
+                EntitySpan(6, len(text), "PASSWORD", 1),
+            )
+
+    async def run() -> None:
+        processor = PrivacyProcessor((Detector(),), MemoryVault())
+        policy = combine_rules(
+            (Rule(PrivacyAction.ALLOW, frozenset({"cloud", "local"})),),
+            frozenset({"local"}),
+            (("PERSON", PrivacyAction.TOKENIZE), ("PASSWORD", PrivacyAction.BLOCK)),
+        )
+        with pytest.raises(PrivacyError, match="entity policy"):
+            await processor.prepare(
+                RequestContext("r", "app"),
+                InferenceRequest("m", (Message("user", "alice secret"),)),
+                policy,
+            )
+
+    asyncio.run(run())
+
+
 def test_detector_failure_fails_closed() -> None:
     class Broken:
         async def detect(self, text: str) -> tuple[EntitySpan, ...]:
@@ -135,6 +160,96 @@ def test_detector_failure_fails_closed() -> None:
         with pytest.raises(PrivacyError, match="Privacy processing failed"):
             await processor.sanitize(
                 RequestContext("r", "a"),
+                InferenceRequest("m", (Message("user", "secret"),)),
+                policy,
+            )
+
+    asyncio.run(run())
+
+
+def test_vault_reuses_and_clears_only_request_tokens() -> None:
+    async def run() -> None:
+        vault = MemoryVault()
+        first = RequestContext("one", "app")
+        second = RequestContext("two", "app")
+        token = await vault.store(first, "value")
+        assert await vault.store(first, "value") == token
+        other = await vault.store(second, "value")
+        assert other != token
+        await vault.clear(first)
+        assert await vault.restore(first, token) is None
+        assert await vault.restore(second, other) == "value"
+
+    asyncio.run(run())
+
+
+def test_unconfigured_entity_default_and_overlapping_rules() -> None:
+    class Detector:
+        async def detect(self, text: str) -> tuple[EntitySpan, ...]:
+            return (EntitySpan(0, 5, "PERSON", 1), EntitySpan(3, 8, "SECRET", 1))
+
+    async def run() -> None:
+        vault = MemoryVault()
+        processor = PrivacyProcessor((Detector(),), vault)
+        context = RequestContext("r", "app")
+        request = InferenceRequest("m", (Message("user", "abcdefgh"),))
+        base = (Rule(PrivacyAction.ALLOW, frozenset({"cloud", "local"})),)
+        policy = combine_rules(
+            base,
+            frozenset({"local"}),
+            (("PERSON", PrivacyAction.TOKENIZE), ("SECRET", PrivacyAction.REDACT)),
+            PrivacyAction.BLOCK,
+        )
+        prepared = await processor.prepare(context, request, policy)
+        assert prepared.request.messages[0].content == "[REDACTED]"
+        blocked = combine_rules(
+            base,
+            frozenset({"local"}),
+            (("PERSON", PrivacyAction.TOKENIZE),),
+            PrivacyAction.BLOCK,
+        )
+        with pytest.raises(PrivacyError):
+            await processor.prepare(context, request, blocked)
+        local = combine_rules(base, frozenset({"local"}), (), PrivacyAction.LOCAL_ONLY)
+        assert (
+            await processor.prepare(context, request, local)
+        ).allowed_destinations == frozenset({"local"})
+
+    asyncio.run(run())
+
+
+def test_structured_credentials_are_detected() -> None:
+    async def run() -> None:
+        text = '{"password": "secret-value", "api_key": "key-value"}'
+        spans = await PatternDetector().detect(text)
+        assert any(
+            span.entity_type == "PASSWORD"
+            and "secret-value" in text[span.start : span.end]
+            for span in spans
+        )
+        assert any(
+            span.entity_type == "API_KEY" and "key-value" in text[span.start : span.end]
+            for span in spans
+        )
+
+    asyncio.run(run())
+
+
+def test_primary_category_is_not_lost_when_evidence_categories_exist() -> None:
+    class Detector:
+        async def detect(self, text: str) -> tuple[EntitySpan, ...]:
+            return (EntitySpan(0, len(text), "PASSWORD", 1, frozenset({"PERSON"})),)
+
+    async def run() -> None:
+        processor = PrivacyProcessor((Detector(),), MemoryVault())
+        policy = combine_rules(
+            (Rule(PrivacyAction.ALLOW, frozenset({"cloud"})),),
+            frozenset(),
+            (("PASSWORD", PrivacyAction.BLOCK), ("PERSON", PrivacyAction.TOKENIZE)),
+        )
+        with pytest.raises(PrivacyError, match="entity policy"):
+            await processor.prepare(
+                RequestContext("r", "app"),
                 InferenceRequest("m", (Message("user", "secret"),)),
                 policy,
             )

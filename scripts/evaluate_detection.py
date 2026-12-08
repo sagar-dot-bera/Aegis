@@ -51,6 +51,12 @@ async def evaluate(path: Path, model_dir: Path) -> None:
                 "precision": precision,
                 "recall": recall,
                 "f1": f1,
+                "leakage_rate": 1 - recall,
+                "over_redaction_rate": (
+                    false_positive / sum(len(example["text"]) for example in examples)
+                    if any(example["text"] for example in examples)
+                    else 0.0
+                ),
             },
             indent=2,
         )

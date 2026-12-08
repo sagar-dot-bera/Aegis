@@ -4,6 +4,14 @@ Early prototype of a self-hosted privacy-aware inference gateway. Text requests 
 
 Install Python 3.13 and [uv](https://docs.astral.sh/uv/), then run `uv sync --dev` and `uv run aegis`. Configure the client key using the file or the `AEGIS_API_KEY` environment variable; do not commit it. The server binds to localhost by default. `/health` reports process liveness, while `/ready` indicates whether inference is usable. The preliminary `POST /v1/inference` requires `Authorization: Bearer <key>` and rejects unknown fields. Its contract may change after the feasibility gate.
 
+`cost_mode = "token_estimate"` optionally ranks eligible models using configured per-million input and output prices. Input tokens are approximated as UTF-8 bytes plus eight tokens per message; output tokens use `estimated_output_tokens`. This is not provider billing or a guaranteed context-window bound: provider tokenization and formatting vary. Models with incomplete pricing sort after priced models; if all prices are unknown their order is deterministic. The default `price_weight` mode retains the existing ranking. Set `context_window` on each provider to filter clearly oversized estimates in token-estimate mode.
+
+`privacy_default_entity_action` controls detected categories without an explicit `privacy_rules` entry. Its default is `allow` for compatibility with existing global policies; set it to `redact`, `local_only`, or `block` for a stricter default. Global sanitization still applies, and overlapping spans use the strongest applicable action: block, then redact, then tokenize. Local-only restricts the whole request to configured private destinations. Horizon's pinned labels include `PERSON`, `EMAIL`, `PHONE`, `PASSWORD`, and `SECRET`; `CREDIT_CARD` is normalized to `PAYMENT_CARD`. Detection is probabilistic, so these rules do not replace explicit protection for confidential content that is not detected.
+
+Tamarillo's three scores correspond to strong model needed, moderate tie, and weak model sufficient. Predictions below `classifier_min_confidence` use the capable-first fallback. `routing_strong_threshold` controls how the strong score is translated to the Switchyard proxy `p_solve = 1 - score`; this is not a calibrated provider-specific probability of success. Choose thresholds using held-out downstream outcomes.
+
+For a local model latency comparison, run `python scripts/benchmark_local_models.py --runs 20 --warmup 3 --workers 2 --threads 1`. The JSON output reports percentile latencies and environment details for sequential and concurrent model calls. Change `--prompt-repetitions`, `--workers`, and `--threads` to explore other workloads and CPU budgets. This benchmark excludes gateway, queueing and provider overhead; its percentiles from small runs are illustrative, not production performance claims. Detection character-level scoring is available with `python scripts/evaluate_detection.py tests/fixtures/detection_smoke.json` and includes leakage and over-redaction rates; the smoke fixture is not a representative held-out accuracy benchmark.
+
 ### Single-file configuration
 
 Copy [aegis.example.toml](aegis.example.toml) to `aegis.toml` in the working directory, then set your gateway key, privacy policy and providers. The file is ignored by Git and excluded from Docker builds because it may contain secrets. You can set `api_key` directly in the file for a self-contained local setup, or use `api_key_env` to reference an environment variable (or a value in `.env`). Each provider supports the same choice. Never specify both on the same entry. For example:
@@ -13,6 +21,13 @@ api_key = "your-private-gateway-key"
 privacy_action = "redact"
 allowed_destinations = ["google", "provider-b"]
 routing_strategy = "lowest_cost"
+
+# Optional per-entity restrictions. Unlisted categories retain privacy_action.
+[privacy_rules]
+EMAIL = "tokenize"
+API_KEY = "redact"
+PASSWORD = "block"
+CONFIDENTIAL = "local_only" # only destinations in private_destinations
 
 [[providers]]
 kind = "gemini"

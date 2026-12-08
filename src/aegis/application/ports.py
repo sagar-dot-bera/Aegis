@@ -14,6 +14,10 @@ from aegis.domain.contracts import (
 )
 
 
+class AnalysisOverloaded(RuntimeError):
+    """Local analysis admission is full."""
+
+
 class Detector(Protocol):
     async def detect(self, text: str) -> tuple[EntitySpan, ...]: ...
 

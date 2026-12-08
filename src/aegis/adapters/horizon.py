@@ -10,6 +10,7 @@ import numpy as np
 import onnxruntime as ort  # type: ignore[import-untyped]
 from tokenizers import Tokenizer
 
+from aegis.adapters.onnx_contract import validate_onnx_contract
 from aegis.domain.contracts import EntitySpan
 
 REVISION = "d68e6d89698de9bd91c1dadc49d16479024b7213"
@@ -37,6 +38,15 @@ class HorizonDetector:
                 raise ValueError(f"Model artifact checksum mismatch: {name}")
         config = json.loads((directory / "config.json").read_text(encoding="utf-8"))
         self._labels: dict[str, str] = config["id2label"]
+        if (
+            set(self._labels) != {str(i) for i in range(len(self._labels))}
+            or self._labels.get("0") != "O"
+            or any(
+                label != "O" and not label.startswith(("B-", "I-"))
+                for label in self._labels.values()
+            )
+        ):
+            raise ValueError("Unsupported detector labels")
         self._tokenizer = Tokenizer.from_file(str(directory / "tokenizer.json"))
         self._tokenizer.enable_truncation(max_length=512, stride=128)
         options = ort.SessionOptions()
@@ -47,6 +57,7 @@ class HorizonDetector:
             sess_options=options,
             providers=["CPUExecutionProvider"],
         )
+        validate_onnx_contract(self._session, 3, len(self._labels))
         self._threshold = threshold
         self._executor = executor
 
@@ -69,7 +80,7 @@ class HorizonDetector:
             logits = self._session.run(None, {name: inputs[name] for name in names})[0][
                 0
             ]
-            if len(logits) != len(window.offsets):
+            if len(logits) != len(window.offsets) or not np.isfinite(logits).all():
                 raise ValueError("Unexpected model output")
             active: EntitySpan | None = None
             for scores, (start, end) in zip(logits, window.offsets, strict=True):

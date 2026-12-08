@@ -27,3 +27,10 @@ Validation failures return HTTP 422 with `{"error":{"code":"invalid_request","me
 ## Streaming
 
 When `stream` is true, responses use `text/event-stream`. The neutral endpoint emits JSON `data` events with `type` equal to `content` or `done` and a `content` string. If a provider configured with `stream_usage: true` reports usage, the neutral done event contains a `usage` object and the compatible stream includes a usage chunk before `[DONE]`. This setting requests the OpenAI-compatible `stream_options.include_usage` extension and must only be enabled for providers that support it. Usage may still be absent. Once streaming begins, failures are reported as a JSON `data` event with error code `stream_failed` and the stream ends without a success marker; HTTP status cannot be changed after headers are sent. Clients must treat missing completion markers and error events as failures. Fallback occurs only before a response event has been emitted.
+# Request sensitivity
+
+Both inference endpoints accept an optional `sensitivity` field: `normal` (the
+default), `confidential` (only destinations listed in `private_destinations`),
+or `restricted` (block the request). These labels add restrictions to the
+configured policy and cannot loosen it. Clients should label confidential
+content explicitly, including content that is not personally identifiable.

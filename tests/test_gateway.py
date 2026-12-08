@@ -129,12 +129,26 @@ def test_unavailable_configured_audit_fails_readiness(tmp_path, monkeypatch) -> 
     )
     with TestClient(create_app(settings)) as client:
         assert client.get("/ready").status_code == 503
+        assert client.get("/ready").json()["error"]["code"] == "audit_unavailable"
         response = client.post(
             "/v1/inference",
             headers={"Authorization": "Bearer secret"},
             json={"model": "m", "messages": [{"role": "user", "content": "hello"}]},
         )
         assert response.status_code == 503
+
+
+def test_readiness_reports_safe_model_failure_code(tmp_path) -> None:
+    settings = Settings(
+        api_key=SecretStr("secret"),
+        model_dir=tmp_path / "private-path",
+        routing_strategy="lowest_cost",
+    )
+    with TestClient(create_app(settings)) as client:
+        response = client.get("/ready")
+        assert response.status_code == 503
+        assert response.json()["error"]["code"] == "privacy_model_unavailable"
+        assert "private-path" not in response.text
 
 
 def test_inference_is_closed_and_rejects_invalid_input() -> None:
@@ -332,3 +346,63 @@ def test_lowest_cost_routing_does_not_load_classifier(monkeypatch) -> None:
     )
     with TestClient(create_app(settings)) as client:
         assert client.get("/ready").status_code == 200
+
+
+def test_explicit_sensitivity_restricts_outbound_destinations(monkeypatch) -> None:
+    import httpx
+
+    from aegis.adapters import http
+    from aegis.adapters.detection import PatternDetector
+    from aegis.adapters.http import ProviderConfig
+    from aegis.domain.contracts import PrivacyAction
+
+    calls = []
+
+    def handler(request):
+        calls.append(request.url.host)
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
+
+    original = httpx.AsyncClient
+    monkeypatch.setattr(http, "HorizonDetector", lambda *args: PatternDetector())
+    monkeypatch.setattr(
+        http.httpx,
+        "AsyncClient",
+        lambda: original(transport=httpx.MockTransport(handler)),
+    )
+    providers = tuple(
+        ProviderConfig(
+            alias="m",
+            destination=name,
+            provider_model="m",
+            base_url=f"https://{name}.example/v1",
+            api_key=SecretStr("key"),
+            input_price=price,
+        )
+        for name, price in (("cloud", 0), ("local", 1))
+    )
+    settings = Settings(
+        api_key=SecretStr("client"),
+        routing_strategy="lowest_cost",
+        privacy_action=PrivacyAction.ALLOW,
+        allowed_destinations=frozenset({"local", "cloud"}),
+        private_destinations=frozenset({"local"}),
+        providers=providers,
+    )
+    with TestClient(create_app(settings)) as client:
+        payload = {
+            "model": "m",
+            "messages": [{"role": "user", "content": "unmarked trade secret"}],
+            "sensitivity": "confidential",
+        }
+        headers = {"Authorization": "Bearer client"}
+        assert (
+            client.post("/v1/inference", headers=headers, json=payload).status_code
+            == 200
+        )
+        assert calls == ["local.example"]
+        payload["sensitivity"] = "restricted"
+        assert (
+            client.post("/v1/inference", headers=headers, json=payload).status_code
+            == 403
+        )
+        assert calls == ["local.example"]

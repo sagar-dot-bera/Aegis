@@ -1,6 +1,7 @@
 """Async adapter for an OpenAI-compatible chat provider."""
 
 import json
+import math
 from collections.abc import AsyncGenerator
 from urllib.parse import urlsplit
 
@@ -13,6 +14,26 @@ from aegis.domain.contracts import (
     StreamEvent,
     Usage,
 )
+
+
+def _http_failure(exc: httpx.HTTPError) -> ProviderUnavailable:
+    if isinstance(exc, httpx.HTTPStatusError):
+        status = exc.response.status_code
+        retryable = status in (408, 429) or 500 <= status <= 599
+        retry_after = None
+        if retryable:
+            try:
+                value = float(exc.response.headers.get("retry-after", ""))
+                if math.isfinite(value) and value >= 0:
+                    retry_after = min(value, 30.0)
+            except ValueError:
+                pass
+        return ProviderUnavailable(
+            "Provider request failed", retryable=retryable, retry_after=retry_after
+        )
+    return ProviderUnavailable(
+        "Provider request failed", retryable=isinstance(exc, httpx.TransportError)
+    )
 
 
 class OpenAICompatibleProvider:
@@ -81,15 +102,18 @@ class OpenAICompatibleProvider:
                 choices[0]["message"]["content"],
                 Usage(input_tokens, output_tokens),
             )
+        except httpx.HTTPError as exc:
+            raise _http_failure(exc) from None
         except (
-            httpx.HTTPError,
             KeyError,
             TypeError,
             ValueError,
             IndexError,
             AttributeError,
         ):
-            raise ProviderUnavailable("Provider request failed") from None
+            raise ProviderUnavailable(
+                "Provider request failed", retryable=False
+            ) from None
 
     async def stream(self, request: InferenceRequest) -> AsyncGenerator[StreamEvent]:
         """Translate the supported text-only SSE subset into neutral events."""
@@ -173,12 +197,15 @@ class OpenAICompatibleProvider:
                             if content:
                                 yield StreamEvent("content", content)
                 raise ValueError("Incomplete provider stream")
+        except httpx.HTTPError as exc:
+            raise _http_failure(exc) from None
         except (
-            httpx.HTTPError,
             KeyError,
             TypeError,
             ValueError,
             IndexError,
             AttributeError,
         ):
-            raise ProviderUnavailable("Provider stream failed") from None
+            raise ProviderUnavailable(
+                "Provider stream failed", retryable=False
+            ) from None

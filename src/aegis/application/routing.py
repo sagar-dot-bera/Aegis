@@ -1,21 +1,23 @@
 """Privacy-filtered, deterministic model selection and guarded fallback."""
 
 import asyncio
+import random
 import time
 from collections.abc import AsyncIterator
-from contextlib import aclosing
+from contextlib import aclosing, asynccontextmanager
 from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import Protocol
 
 from aegis.application.guarded_execution import GuardedExecutor
 from aegis.application.parallel_analysis import ParallelAnalysis
-from aegis.application.ports import Provider
+from aegis.application.ports import AnalysisOverloaded, Provider
 from aegis.application.privacy import EffectivePolicy, PrivacyError
 from aegis.application.telemetry import Telemetry
 from aegis.domain.contracts import (
     InferenceRequest,
     InferenceResponse,
+    PreparedInferenceRequest,
     RequestContext,
     StreamEvent,
     Usage,
@@ -35,6 +37,17 @@ class TierRouter(Protocol):
 class ProviderUnavailable(Exception):
     """A provider attempt failed and may be retried on an authorized model."""
 
+    def __init__(
+        self,
+        message: str = "Provider unavailable",
+        *,
+        retryable: bool = True,
+        retry_after: float | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.retryable = retryable
+        self.retry_after = retry_after
+
 
 class RoutingError(Exception):
     """No suitable provider could complete a request."""
@@ -53,6 +66,7 @@ class RegisteredModel:
     streaming: bool = False
     input_cost_per_million: Decimal | None = None
     output_cost_per_million: Decimal | None = None
+    context_window: int | None = None
 
     def __post_init__(self) -> None:
         if not self.alias or not self.destination or not self.provider_model:
@@ -74,6 +88,54 @@ class RegisteredModel:
         for cost in (self.input_cost_per_million, self.output_cost_per_million):
             if cost is not None and (not cost.is_finite() or cost < 0):
                 raise ValueError("Costs must be finite and non-negative")
+        if self.context_window is not None and self.context_window < 1:
+            raise ValueError("Context window must be positive")
+
+
+def estimate_input_tokens(request: InferenceRequest) -> int:
+    """Approximate text tokens with UTF-8 bytes plus a per-message allowance."""
+    return sum(len(message.content.encode("utf-8")) + 8 for message in request.messages)
+
+
+def rank_for_workload(
+    models: tuple[RegisteredModel, ...], request: InferenceRequest, output_tokens: int
+) -> tuple[RegisteredModel, ...]:
+    input_tokens = estimate_input_tokens(request)
+    eligible = tuple(
+        m
+        for m in models
+        if m.context_window is None or input_tokens + output_tokens <= m.context_window
+    )
+
+    def cost(model: RegisteredModel) -> tuple[bool, Decimal, str, str]:
+        unknown = (
+            model.input_cost_per_million is None
+            or model.output_cost_per_million is None
+        )
+        estimate = Decimal(0)
+        if (
+            model.input_cost_per_million is not None
+            and model.output_cost_per_million is not None
+        ):
+            estimate = (
+                input_tokens * model.input_cost_per_million
+                + output_tokens * model.output_cost_per_million
+            ) / Decimal(1_000_000)
+        return unknown, estimate, model.destination, model.provider_model
+
+    return tuple(sorted(eligible, key=cost))
+
+
+def filter_context_window(
+    models: tuple[RegisteredModel, ...], request: InferenceRequest, output_tokens: int
+) -> tuple[RegisteredModel, ...]:
+    """Enforce configured context limits independently of the pricing mode."""
+    required = estimate_input_tokens(request) + output_tokens
+    return tuple(
+        model
+        for model in models
+        if model.context_window is None or required <= model.context_window
+    )
 
 
 class ModelRegistry:
@@ -125,6 +187,9 @@ class RoutingService:
         retries: int = 0,
         circuit_failures: int = 0,
         circuit_reset_seconds: float = 60,
+        pending_requests: int = 16,
+        cost_mode: str = "price_weight",
+        estimated_output_tokens: int = 512,
     ) -> None:
         if (
             concurrency < 1
@@ -132,12 +197,19 @@ class RoutingService:
             or retries < 0
             or circuit_failures < 0
             or circuit_reset_seconds <= 0
+            or pending_requests < 0
+            or cost_mode not in ("price_weight", "token_estimate")
+            or estimated_output_tokens < 1
         ):
             raise ValueError("Invalid execution limits")
         self._registry = registry
         self._executor = executor
         self._semaphore = asyncio.Semaphore(concurrency)
+        self._admission_limit = concurrency + pending_requests
+        self._admitted = 0
         self._timeout = timeout
+        self._cost_mode = cost_mode
+        self._estimated_output_tokens = estimated_output_tokens
         if (analysis is None) != (tier_router is None):
             raise ValueError("Analysis and tier router must be configured together")
         self._analysis = analysis
@@ -147,17 +219,36 @@ class RoutingService:
         self._circuit_failures = circuit_failures
         self._circuit_reset_seconds = circuit_reset_seconds
         self._circuits: dict[tuple[str, str, str], tuple[int, float]] = {}
+        self._probes: set[tuple[str, str, str]] = set()
+
+    @asynccontextmanager
+    async def _admit(self) -> AsyncIterator[None]:
+        # No await between checking and incrementing: admission is atomic on
+        # the event loop. The permit includes requests waiting for execution.
+        if self._admitted >= self._admission_limit:
+            raise AnalysisOverloaded("Request capacity exhausted")
+        self._admitted += 1
+        try:
+            async with self._semaphore:
+                yield
+        finally:
+            self._admitted -= 1
 
     @staticmethod
     def _model_key(model: RegisteredModel) -> tuple[str, str, str]:
         return model.alias, model.destination, model.provider_model
 
-    def _available(self, model: RegisteredModel) -> bool:
-        _, opened_until = self._circuits.get(self._model_key(model), (0, 0.0))
-        if opened_until and time.monotonic() >= opened_until:
-            self._circuits.pop(self._model_key(model), None)
-            return True
-        return not opened_until
+    def _claim(self, model: RegisteredModel) -> tuple[bool, bool]:
+        key = self._model_key(model)
+        _, opened_until = self._circuits.get(key, (0, 0.0))
+        if key in self._probes:
+            return False, False
+        if not opened_until:
+            return True, False
+        if time.monotonic() < opened_until:
+            return False, False
+        self._probes.add(key)
+        return True, True
 
     def _failure(self, model: RegisteredModel) -> None:
         if not self._circuit_failures:
@@ -174,6 +265,10 @@ class RoutingService:
 
     def _success(self, model: RegisteredModel) -> None:
         self._circuits.pop(self._model_key(model), None)
+
+    def _release_probe(self, model: RegisteredModel, probe: bool) -> None:
+        if probe:
+            self._probes.discard(self._model_key(model))
 
     def _record_usage(
         self, model: RegisteredModel, usage: Usage | None, *, streaming: bool
@@ -201,7 +296,7 @@ class RoutingService:
         request: InferenceRequest,
         policy: EffectivePolicy,
         candidates: tuple[RegisteredModel, ...],
-    ) -> tuple[RegisteredModel, ...]:
+    ) -> tuple[tuple[RegisteredModel, ...], PreparedInferenceRequest]:
         started = time.monotonic()
         try:
             return await self._select_candidates(context, request, policy, candidates)
@@ -216,11 +311,33 @@ class RoutingService:
         request: InferenceRequest,
         policy: EffectivePolicy,
         candidates: tuple[RegisteredModel, ...],
-    ) -> tuple[RegisteredModel, ...]:
-        if self._analysis is None or self._tier_router is None:
+    ) -> tuple[tuple[RegisteredModel, ...], PreparedInferenceRequest]:
+        if self._analysis is None or self._tier_router is None or len(candidates) == 1:
             await self._executor.record_routing(context, "routing_lowest_cost")
-            return candidates
+            prepared = await self._executor.prepare(context, request, policy)
+            candidates = filter_context_window(
+                candidates, prepared.request, self._estimated_output_tokens
+            )
+            if self._cost_mode == "token_estimate":
+                candidates = rank_for_workload(
+                    candidates, prepared.request, self._estimated_output_tokens
+                )
+            return candidates, prepared
         analyzed = await self._analysis.analyze(context, request, policy)
+        candidates = tuple(
+            model
+            for model in candidates
+            if model.destination in analyzed.prepared.allowed_destinations
+        )
+        candidates = filter_context_window(
+            candidates, analyzed.prepared.request, self._estimated_output_tokens
+        )
+        if self._cost_mode == "token_estimate":
+            candidates = rank_for_workload(
+                candidates, analyzed.prepared.request, self._estimated_output_tokens
+            )
+        if not candidates:
+            raise RoutingError("No authorized model is available")
         ids = {str(index): model for index, model in enumerate(candidates)}
         efficient = tuple(
             key for key, model in ids.items() if model.tier == "efficient"
@@ -228,7 +345,10 @@ class RoutingService:
         capable = tuple(key for key, model in ids.items() if model.tier == "capable")
         try:
             selected = await self._tier_router.order(
-                analyzed.sanitized, analyzed.strong_probability, efficient, capable
+                analyzed.prepared.request,
+                analyzed.strong_probability,
+                efficient,
+                capable,
             )
             reason = (
                 "routing_classifier"
@@ -247,9 +367,10 @@ class RoutingService:
         await self._executor.record_routing(context, reason)
         # The router may return only its preferred model. Preserve the remaining
         # privacy-approved candidates as deterministic fallback choices.
-        return tuple(ids[key] for key in selected) + tuple(
+        ordered = tuple(ids[key] for key in selected) + tuple(
             model for key, model in ids.items() if key not in selected
         )
+        return ordered, analyzed.prepared
 
     async def infer(
         self,
@@ -268,18 +389,31 @@ class RoutingService:
             raise RoutingError("No authorized model is available")
         try:
             async with asyncio.timeout(self._timeout):
-                async with self._semaphore:
-                    candidates = await self._order_candidates(
+                async with self._admit():
+                    candidates, prepared = await self._order_candidates(
                         context, request, policy, candidates
                     )
+                    candidates = tuple(
+                        model
+                        for model in candidates
+                        if model.destination in prepared.allowed_destinations
+                    )
+                    if not candidates:
+                        raise RoutingError("No authorized model is available")
                     for model in candidates:
-                        for _ in range(self._retries + 1):
-                            if not self._available(model):
+                        for attempt in range(self._retries + 1):
+                            available, probe = self._claim(model)
+                            if not available:
                                 break
                             try:
                                 result = await self._executor.execute(
                                     context,
-                                    replace(request, model=model.provider_model),
+                                    replace(
+                                        prepared,
+                                        request=replace(
+                                            prepared.request, model=model.provider_model
+                                        ),
+                                    ),
                                     policy,
                                     model.destination,
                                     model.provider,
@@ -287,12 +421,33 @@ class RoutingService:
                                 self._success(model)
                                 self._record_usage(model, result.usage, streaming=False)
                                 return replace(result, model=request.model)
-                            except ProviderUnavailable:
+                            except ProviderUnavailable as exc:
+                                if not exc.retryable:
+                                    if probe:
+                                        self._success(model)
+                                    break
                                 self._failure(model)
+                                if (
+                                    attempt < self._retries
+                                    and not self._circuits.get(
+                                        self._model_key(model), (0, 0.0)
+                                    )[1]
+                                ):
+                                    await asyncio.sleep(
+                                        exc.retry_after
+                                        if exc.retry_after is not None
+                                        else random.uniform(
+                                            0.05, min(2.0, 0.2 * 2**attempt)
+                                        )
+                                    )
+                            finally:
+                                self._release_probe(model, probe)
         except TimeoutError:
             raise RoutingError("Inference timed out") from None
         except PrivacyError:
             raise
+        finally:
+            await self._executor.clear_request(context)
         raise RoutingError("No authorized provider was available")
 
     async def stream(
@@ -313,20 +468,34 @@ class RoutingService:
             raise RoutingError("No authorized model is available")
         try:
             async with asyncio.timeout(self._timeout):
-                async with self._semaphore:
-                    candidates = await self._order_candidates(
+                async with self._admit():
+                    candidates, prepared = await self._order_candidates(
                         context, request, policy, candidates
                     )
+                    candidates = tuple(
+                        model
+                        for model in candidates
+                        if model.destination in prepared.allowed_destinations
+                    )
+                    if not candidates:
+                        raise RoutingError("No authorized model is available")
                     for model in candidates:
-                        for _ in range(self._retries + 1):
-                            if not self._available(model):
+                        for attempt in range(self._retries + 1):
+                            available, probe = self._claim(model)
+                            if not available:
                                 break
                             started = False
                             try:
                                 async with aclosing(
                                     self._executor.stream(
                                         context,
-                                        replace(request, model=model.provider_model),
+                                        replace(
+                                            prepared,
+                                            request=replace(
+                                                prepared.request,
+                                                model=model.provider_model,
+                                            ),
+                                        ),
                                         policy,
                                         model.destination,
                                         model.provider,
@@ -342,12 +511,34 @@ class RoutingService:
                                         yield event
                                 self._success(model)
                                 return
-                            except ProviderUnavailable:
-                                self._failure(model)
+                            except ProviderUnavailable as exc:
                                 if started:
+                                    self._failure(model)
                                     raise RoutingError(
                                         "Provider stream interrupted"
                                     ) from None
+                                if not exc.retryable:
+                                    if probe:
+                                        self._success(model)
+                                    break
+                                self._failure(model)
+                                if (
+                                    attempt < self._retries
+                                    and not self._circuits.get(
+                                        self._model_key(model), (0, 0.0)
+                                    )[1]
+                                ):
+                                    await asyncio.sleep(
+                                        exc.retry_after
+                                        if exc.retry_after is not None
+                                        else random.uniform(
+                                            0.05, min(2.0, 0.2 * 2**attempt)
+                                        )
+                                    )
+                            finally:
+                                self._release_probe(model, probe)
         except TimeoutError:
             raise RoutingError("Inference timed out") from None
+        finally:
+            await self._executor.clear_request(context)
         raise RoutingError("No authorized provider was available")

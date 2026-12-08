@@ -2,12 +2,16 @@
 
 import asyncio
 import hashlib
+import json
 from concurrent.futures import Executor
 from pathlib import Path
 
 import numpy as np
 import onnxruntime as ort  # type: ignore[import-untyped]
 from tokenizers import Tokenizer
+
+from aegis.adapters.onnx_contract import validate_onnx_contract
+from aegis.application.parallel_analysis import ComplexityDistribution
 
 REVISION = "1a6c1f8b5bafee6516dff9408c8616291c91deb5"
 CHECKSUMS = {
@@ -25,6 +29,13 @@ class TamarilloClassifier:
             with (directory / name).open("rb") as source:
                 if hashlib.file_digest(source, "sha256").hexdigest() != checksum:
                     raise ValueError(f"Model artifact checksum mismatch: {name}")
+        config = json.loads((directory / "config.json").read_text(encoding="utf-8"))
+        if config.get("id2label") != {
+            "0": "STRONG_MODEL_NEEDED",
+            "1": "MODERATE_TIE",
+            "2": "WEAK_MODEL_SUFFICIENT",
+        }:
+            raise ValueError("Unsupported classifier labels")
         self._tokenizer = Tokenizer.from_file(str(directory / "tokenizer.json"))
         self._tokenizer.enable_truncation(max_length=2048)
         options = ort.SessionOptions()
@@ -35,15 +46,22 @@ class TamarilloClassifier:
             sess_options=options,
             providers=["CPUExecutionProvider"],
         )
+        validate_onnx_contract(self._session, 2, 3)
         self._executor = executor
 
     async def classify(self, text: str) -> float:
+        return (await self.classify_distribution(text)).strong
+
+    async def classify_distribution(self, text: str) -> ComplexityDistribution:
         return await asyncio.get_running_loop().run_in_executor(
             self._executor, self._classify, text
         )
 
-    def _classify(self, text: str) -> float:
+    def _classify(self, text: str) -> ComplexityDistribution:
         encoding = self._tokenizer.encode(text)
+        if encoding.overflowing:
+            # An incomplete classification must not be treated as a reliable verdict.
+            raise ValueError("Classifier input exceeds its context limit")
         inputs = {
             "input_ids": np.asarray([encoding.ids], dtype=np.int64),
             "attention_mask": np.asarray([encoding.attention_mask], dtype=np.int64),
@@ -52,4 +70,5 @@ class TamarilloClassifier:
         if logits.shape != (3,) or not np.isfinite(logits).all():
             raise ValueError("Invalid classifier output")
         weights = np.exp(logits - np.max(logits))
-        return float(weights[0] / weights.sum())
+        probabilities = weights / weights.sum()
+        return ComplexityDistribution(*(float(value) for value in probabilities))

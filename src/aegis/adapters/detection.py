@@ -1,6 +1,8 @@
 """Conservative deterministic detectors; these do not replace the required NER model."""
 
+import asyncio
 import re
+from concurrent.futures import Executor
 
 from aegis.domain.contracts import EntitySpan
 
@@ -20,10 +22,16 @@ def _valid_card(value: str) -> bool:
 
 
 class PatternDetector:
-    def __init__(self, terms: tuple[str, ...] = (), threshold: float = 0.0) -> None:
+    def __init__(
+        self,
+        terms: tuple[str, ...] = (),
+        threshold: float = 0.0,
+        executor: Executor | None = None,
+    ) -> None:
         if not 0 <= threshold <= 1 or any(not term for term in terms):
             raise ValueError("Invalid detection configuration")
         self._threshold = threshold
+        self._executor = executor
         self._patterns = [
             (
                 "EMAIL",
@@ -33,11 +41,14 @@ class PatternDetector:
         self._patterns.extend(
             [
                 (
-                    "CREDENTIAL",
-                    re.compile(
-                        r"(?i)\b(?:api[_-]?key|password|token)\s*[:=]\s*[^\s,;]+"
-                    ),
+                    "API_KEY",
+                    re.compile(r"(?i)\bapi[_-]?key[\"']?\s*[:=]\s*[\"']?[^\s,;\"'}]+"),
                 ),
+                (
+                    "PASSWORD",
+                    re.compile(r"(?i)\bpassword[\"']?\s*[:=]\s*[\"']?[^\s,;\"'}]+"),
+                ),
+                ("TOKEN", re.compile(r"(?i)\btoken[\"']?\s*[:=]\s*[\"']?[^\s,;\"'}]+")),
                 ("PHONE", re.compile(r"(?<!\w)\+?\d[\d ()-]{7,}\d(?!\w)")),
             ]
         )
@@ -47,6 +58,13 @@ class PatternDetector:
         )
 
     async def detect(self, text: str) -> tuple[EntitySpan, ...]:
+        if self._executor is not None:
+            return await asyncio.get_running_loop().run_in_executor(
+                self._executor, self._detect, text
+            )
+        return self._detect(text)
+
+    def _detect(self, text: str) -> tuple[EntitySpan, ...]:
         spans = [
             EntitySpan(match.start(), match.end(), kind, 1.0)
             for kind, pattern in self._patterns

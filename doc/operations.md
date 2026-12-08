@@ -21,3 +21,36 @@ Back up configuration and audit data, record the current image and model version
 - Metrics lack token usage or cost: confirm the provider returned both token counts and that both per-million prices are configured. Interrupted streams and providers that do not report usage may be missing from estimates.
 
 Provider credentials, request contents, and model output should not be placed in support logs. The current audit trail records fixed metadata and does not guarantee an outcome event after process termination or a failed cancellation write.
+# Provider retries
+
+Local adapter registries may receive `privacy_model_manifest` and
+`classifier_model_manifest` JSON paths. A manifest identifies the adapter,
+model and revision, license and attribution, model and tokenizer artifact
+paths, SHA-256 digests, labels, input/output names and context limit. Paths are
+relative to the configured model directory. The registry verifies the adapter
+name, artifact paths and digests before invoking the adapter factory and passes
+the parsed manifest to it. The adapter must independently validate its actual
+tokenizer, labels, ONNX signatures and decoding; a manifest alone does not make
+an arbitrary model compatible. The built-in Horizon and Tamarillo adapters
+continue to require their hard-coded pinned default checksums, even when a
+manifest is supplied. Review a replacement adapter and its source, license,
+manifest and digests before registering it in the application composition.
+
+`/ready` returns a safe reason code when startup fails: `audit_unavailable`,
+`privacy_model_unavailable`, `classifier_unavailable`,
+`provider_configuration_invalid`, or `no_providers`. Check the corresponding
+configuration and pinned artifacts locally; the response does not include
+exception details, credentials, or filesystem paths.
+
+The optional circuit breaker is process-local. After its failure threshold, it
+opens for the configured recovery interval, then permits one half-open probe.
+A successful probe closes it, a transient failure reopens it, and cancellation
+releases the probe slot. Different server processes maintain independent state.
+
+Retries are disabled by default. When enabled, transport failures, HTTP 408,
+429 and 5xx responses are retryable; authentication errors, other client
+errors and unsupported response formats are not retried on the same provider.
+Fallback can still use another authorized provider. Numeric `Retry-After`
+values are capped at 30 seconds and the request deadline still applies. A
+failed or timed-out request may already have been billed upstream, so retries
+can incur duplicate charges. Streaming is never retried after output is emitted.

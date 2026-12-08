@@ -213,3 +213,55 @@ def test_saturated_stream_times_out_before_provider_call() -> None:
         assert (await first)[-1].kind == "done"
 
     asyncio.run(run())
+
+
+def test_request_admission_rejects_when_full_and_recovers() -> None:
+    from aegis.application.ports import AnalysisOverloaded
+
+    class Provider:
+        def __init__(self):
+            self.started = asyncio.Event()
+            self.release = asyncio.Event()
+
+        async def stream(self, request):
+            self.started.set()
+            await self.release.wait()
+            yield StreamEvent("done")
+
+    async def run():
+        provider = Provider()
+        vault = MemoryVault()
+        service = RoutingService(
+            ModelRegistry(
+                (
+                    RegisteredModel(
+                        "m", "d", "m", Decimal(0), Decimal(0), provider, streaming=True
+                    ),
+                )
+            ),
+            GuardedExecutor(PrivacyProcessor((PatternDetector(),), vault), vault),
+            concurrency=1,
+            pending_requests=0,
+        )
+        policy = combine_rules(
+            (Rule(PrivacyAction.ALLOW, frozenset({"d"})),), frozenset()
+        )
+        request = InferenceRequest("m", (Message("user", "hello"),), True)
+
+        async def consume(request_id):
+            return [
+                event
+                async for event in service.stream(
+                    RequestContext(request_id, "app"), request, policy
+                )
+            ]
+
+        first = asyncio.create_task(consume("one"))
+        await provider.started.wait()
+        with pytest.raises(AnalysisOverloaded):
+            await consume("two")
+        provider.release.set()
+        await first
+        assert (await consume("three"))[-1].kind == "done"
+
+    asyncio.run(run())

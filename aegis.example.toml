@@ -2,11 +2,32 @@
 # api_key can be used for local development instead of api_key_env; protect the file.
 api_key_env = "AEGIS_CLIENT_KEY"
 privacy_action = "redact"
+# privacy_default_entity_action = "redact" # default: "allow" (global policy still applies)
+# Optional category-specific overrides. Categories are normalized to upper snake case.
+# [privacy_rules]
+# EMAIL = "tokenize"
+# API_KEY = "redact"
+# PASSWORD = "block"
+# CONFIDENTIAL = "local_only"
 allowed_destinations = ["google"]
 routing_strategy = "lowest_cost"
 # Optional settings (shown with their defaults):
 # request_timeout_seconds = 30
 # max_concurrent_requests = 8
+# max_pending_requests = 16
+# analysis_workers = 2
+# analysis_pending_jobs = 16
+# privacy_model_threads = 1
+# classifier_model_threads = 1
+# privacy_model_adapter = "horizon"
+# classifier_model_adapter = "tamarillo"
+# privacy_model_manifest = "models/horizon/manifest.json"
+# classifier_model_manifest = "models/tamarillo/manifest.json"
+# cost_mode = "price_weight" # alternatively "token_estimate"
+# estimated_output_tokens = 512
+# routing_strong_threshold = 0.3
+# classifier_min_confidence = 0.5
+# max_request_body_bytes = 1000000
 # requests_per_minute = 0
 # provider_retries = 0
 # circuit_failures = 0
@@ -34,6 +55,7 @@ streaming = true
 # output_price = 0
 # input_cost_per_million = 0
 # output_cost_per_million = 0
+# context_window = 128000
 
 # Add additional [[providers]] tables to configure more models or providers.
 # OpenAI-compatible providers require kind = "openai_compatible" and an HTTPS

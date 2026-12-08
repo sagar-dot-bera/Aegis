@@ -10,12 +10,14 @@ from aegis.application.privacy import (
     PrivacyError,
     PrivacyProcessor,
     authorize_destination,
+    policy_fingerprint,
     restore_response,
 )
 from aegis.application.stream_reconstruction import StreamReconstructor
 from aegis.domain.contracts import (
     InferenceRequest,
     InferenceResponse,
+    PreparedInferenceRequest,
     RequestContext,
     StreamEvent,
 )
@@ -38,6 +40,35 @@ class GuardedExecutor:
         authorize_destination(policy, destination)
         await self._record(context, "outbound_attempt")
 
+    async def prepare(
+        self,
+        context: RequestContext,
+        request: InferenceRequest,
+        policy: EffectivePolicy,
+    ) -> PreparedInferenceRequest:
+        return await self._processor.prepare(context, request, policy)
+
+    async def _validated_payload(
+        self,
+        context: RequestContext,
+        request: InferenceRequest | PreparedInferenceRequest,
+        policy: EffectivePolicy,
+    ) -> PreparedInferenceRequest:
+        # Raw requests remain supported for direct/legacy callers, but normal
+        # routing passes the single prepared payload through every retry.
+        prepared = (
+            await self.prepare(context, request, policy)
+            if isinstance(request, InferenceRequest)
+            else request
+        )
+        if (
+            prepared.context != context
+            or prepared.policy_fingerprint != policy_fingerprint(policy)
+            or not self._processor.validate(prepared)
+        ):
+            raise PrivacyError("Prepared request does not match authorization context")
+        return prepared
+
     async def _record(self, context: RequestContext, event: str) -> None:
         if self._audit is not None:
             try:
@@ -48,20 +79,28 @@ class GuardedExecutor:
     async def record_routing(self, context: RequestContext, reason: str) -> None:
         await self._record(context, reason)
 
+    async def clear_request(self, context: RequestContext) -> None:
+        clear = getattr(self._vault, "clear", None)
+        if clear is not None:
+            await clear(context)
+
     async def execute(
         self,
         context: RequestContext,
-        request: InferenceRequest,
+        request: InferenceRequest | PreparedInferenceRequest,
         policy: EffectivePolicy,
         destination: str,
         provider: Provider,
     ) -> InferenceResponse:
-        if request.stream:
+        prepared = await self._validated_payload(context, request, policy)
+        if prepared.request.stream:
             raise PrivacyError("Streaming execution is not yet supported")
-        sanitized = await self._processor.sanitize(context, request, policy)
-        await self._authorize_attempt(context, policy, destination)
+        authorize_destination(policy, destination)
+        if destination not in prepared.allowed_destinations:
+            raise PrivacyError("Destination is not authorized by prepared policy")
+        await self._record(context, "outbound_attempt")
         try:
-            result = await provider.infer(sanitized)
+            result = await provider.infer(prepared.request)
         except asyncio.CancelledError:
             with suppress(PrivacyError):
                 await self._record(context, "outbound_cancelled")
@@ -76,17 +115,20 @@ class GuardedExecutor:
     async def stream(
         self,
         context: RequestContext,
-        request: InferenceRequest,
+        request: InferenceRequest | PreparedInferenceRequest,
         policy: EffectivePolicy,
         destination: str,
         provider: Provider,
     ) -> AsyncGenerator[StreamEvent]:
-        sanitized = await self._processor.sanitize(context, request, policy)
-        await self._authorize_attempt(context, policy, destination)
+        prepared = await self._validated_payload(context, request, policy)
+        authorize_destination(policy, destination)
+        if destination not in prepared.allowed_destinations:
+            raise PrivacyError("Destination is not authorized by prepared policy")
+        await self._record(context, "outbound_attempt")
         reconstructor = StreamReconstructor(context, self._vault)
         completed = False
         try:
-            async with aclosing(provider.stream(sanitized)) as events:
+            async with aclosing(provider.stream(prepared.request)) as events:
                 async for event in events:
                     if event.kind == "content":
                         content = await reconstructor.push(event.content)
