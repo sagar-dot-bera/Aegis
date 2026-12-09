@@ -17,6 +17,9 @@ routing_strategy = "lowest_cost"
 # max_pending_requests = 16
 # analysis_workers = 2
 # analysis_pending_jobs = 16
+# 0 shares the pool. A positive value reserves workers and a proportional
+# share of pending slots for classification, within the limits above.
+# classifier_analysis_workers = 0
 # privacy_model_threads = 1
 # classifier_model_threads = 1
 # privacy_model_adapter = "horizon"

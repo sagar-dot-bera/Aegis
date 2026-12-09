@@ -41,6 +41,10 @@ STAGES = (
     "classification_ms",
     "switchyard_ms",
     "upstream_http_ms",
+    "native_queue_ms",
+    "native_compute_ms",
+    "privacy_native_queue_ms",
+    "classifier_native_queue_ms",
 )
 PROMPT = "Please extract the project status: the work is on schedule. Contact sample@example.invalid."
 AUTH = {"Authorization": "Bearer offline-benchmark-key"}
@@ -100,7 +104,27 @@ def instrument(resources):
     original_submit = BoundedExecutor.submit
 
     def submit(self, function, *args, **kwargs):
-        future = original_submit(self, function, *args, **kwargs)
+        enqueued = now()
+        record = MARKERS.get()
+        owner_name = type(getattr(function, "__self__", None)).__name__
+        kind = "classifier" if owner_name == "TamarilloClassifier" else "privacy"
+
+        def run():
+            started = now()
+            try:
+                return function(*args, **kwargs)
+            finally:
+                if record is not None:
+                    finished = now()
+                    with resources.lock:
+                        for stage, elapsed in (
+                            ("native_queue_ms", started - enqueued),
+                            (f"{kind}_native_queue_ms", started - enqueued),
+                            ("native_compute_ms", finished - started),
+                        ):
+                            record[stage] = record.get(stage, 0.0) + elapsed
+
+        future = original_submit(self, run)
         with resources.lock:
             resources.outstanding += 1
             resources.native_peak = max(resources.native_peak, resources.outstanding)
@@ -219,7 +243,7 @@ async def serve(app, cert=None, key=None):
             await task
 
 
-def gateway_settings(origin, workers, pending_jobs):
+def gateway_settings(origin, args):
     providers = tuple(
         ProviderConfig(
             alias="bench",
@@ -241,16 +265,21 @@ def gateway_settings(origin, workers, pending_jobs):
         allowed_destinations=frozenset({"local-fixture"}),
         max_concurrent_requests=8,
         max_pending_requests=8,
-        analysis_workers=workers,
-        analysis_pending_jobs=pending_jobs,
+        analysis_workers=args.workers,
+        analysis_pending_jobs=16,
+        classifier_analysis_workers=args.classifier_workers,
+        privacy_model_threads=args.privacy_threads,
+        classifier_model_threads=args.classifier_threads,
     )
 
 
-async def request(client, origin, stream, gateway, identifier, timers):
+async def request(
+    client, origin, stream, gateway, identifier, timers, prompts=(PROMPT,)
+):
     payload = {
         "model": "bench" if gateway else "mock-small",
         "stream": stream,
-        "messages": [{"role": "user", "content": PROMPT}],
+        "messages": [{"role": "user", "content": prompt} for prompt in prompts],
     }
     if stream and not gateway:
         payload["stream_options"] = {"include_usage": True}
@@ -304,12 +333,13 @@ async def request(client, origin, stream, gateway, identifier, timers):
         "status": status,
         "error": error,
         "stream": stream,
+        "message_count": len(prompts),
         "latency_ms": now() - start,
         "ttft_ms": ttft,
     }
 
 
-async def load(client, origin, profile, clients, seconds, gateway, timers):
+async def load(client, origin, profile, clients, seconds, gateway, timers, mixed):
     process = psutil.Process()
     cpu = time.process_time()
     started = now()
@@ -327,6 +357,13 @@ async def load(client, origin, profile, clients, seconds, gateway, timers):
             profile == "sustained" and now() < deadline
         ):
             identifier = f"{index}-{len(rows)}"
+            prompts = (
+                ("For context: the ticket was reviewed and remains open. " * 15, PROMPT)
+                if mixed
+                and (index + len(rows) // 2) % 6 == 0
+                and profile == "sustained"
+                else (PROMPT,)
+            )
             rows.append(
                 await request(
                     client,
@@ -335,6 +372,7 @@ async def load(client, origin, profile, clients, seconds, gateway, timers):
                     gateway,
                     identifier,
                     timers,
+                    prompts,
                 )
             )
         return rows
@@ -400,7 +438,7 @@ async def main(args):
             )
             stack.enter_context(instrument(resources))
             direct = await stack.enter_async_context(serve(fixture, cert, key))
-            app = observe_gateway(create_app(gateway_settings(direct, 2, 16)), timers)
+            app = observe_gateway(create_app(gateway_settings(direct, args)), timers)
             gateway = await stack.enter_async_context(serve(app))
             client = await stack.enter_async_context(
                 httpx.AsyncClient(
@@ -428,7 +466,11 @@ async def main(args):
                     "prompt_characters": len(PROMPT),
                     "max_running": 8,
                     "max_pending": 8,
-                    "model_workers": 2,
+                    "model_workers": args.workers,
+                    "classifier_workers": args.classifier_workers,
+                    "privacy_model_threads": args.privacy_threads,
+                    "classifier_model_threads": args.classifier_threads,
+                    "mixed_conversations": args.mixed,
                     "pending_model_jobs": 16,
                     "minimum_sustained_seconds": args.seconds,
                     "usage_tokens": [32, 8],
@@ -436,7 +478,7 @@ async def main(args):
                 },
                 "scenarios": [],
             }
-            scenarios = [("sustained", level) for level in CLIENTS] + [
+            scenarios = [("sustained", level) for level in args.clients] + [
                 ("burst", 8),
                 ("saturation", 32),
                 ("recovery", 1),
@@ -448,13 +490,20 @@ async def main(args):
                 for origin, is_gateway in order:
                     resources.reset_peaks()
                     result = await load(
-                        client, origin, profile, count, args.seconds, is_gateway, timers
+                        client,
+                        origin,
+                        profile,
+                        count,
+                        args.seconds,
+                        is_gateway,
+                        timers,
+                        args.mixed,
                     )
                     if is_gateway:
                         result["peak_admitted"] = resources.admitted_peak
                         result["peak_native_outstanding"] = resources.native_peak
                         assert resources.admitted_peak <= 16
-                        assert resources.native_peak <= 18
+                        assert resources.native_peak <= args.workers + 16
                     report["scenarios"].append(result)
                     write_json(args.output, report)
                     print(
@@ -481,6 +530,14 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--seconds", type=float, default=4)
     parser.add_argument("--delay-ms", type=float, default=25)
+    parser.add_argument(
+        "--clients", type=int, nargs="+", choices=CLIENTS, default=CLIENTS
+    )
+    parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--classifier-workers", type=int, default=0)
+    parser.add_argument("--privacy-threads", type=int, default=1)
+    parser.add_argument("--classifier-threads", type=int, default=1)
+    parser.add_argument("--mixed", action="store_true")
     args = parser.parse_args()
     if args.seconds <= 0 or args.delay_ms < 0:
         parser.error("seconds must be positive and delay cannot be negative")

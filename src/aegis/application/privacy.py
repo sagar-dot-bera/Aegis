@@ -183,17 +183,10 @@ class PrivacyProcessor:
             "EMAIL_ADDRESS": "EMAIL",
             "PHONE_NUMBER": "PHONE",
             "CREDIT_CARD": "PAYMENT_CARD",
+            "NAME": "PERSON",
+            "ACCESS_TOKEN": "TOKEN",
+            "REFRESH_TOKEN": "TOKEN",
         }.get(category, category)
-
-    def _actions(
-        self, span: EntitySpan, policy: EffectivePolicy
-    ) -> tuple[PrivacyAction, ...]:
-        configured = dict(policy.entity_rules)
-        categories = span.categories | frozenset((span.entity_type,))
-        return (policy.sanitization,) + tuple(
-            configured.get(self._canonical(c), policy.default_entity_action)
-            for c in categories
-        )
 
     async def prepare(
         self,
@@ -212,13 +205,23 @@ class PrivacyProcessor:
                 detected_messages.append(
                     (message, merge_spans(message.content, tuple(spans)))
                 )
-            all_spans = tuple(span for _, spans in detected_messages for span in spans)
-            configured = dict(policy.entity_rules)
-            entity_actions = [
-                configured.get(self._canonical(category), policy.default_entity_action)
-                for span in all_spans
-                for category in (span.categories | frozenset((span.entity_type,)))
-            ]
+            configured: dict[str, set[PrivacyAction]] = {}
+            for category, action in policy.entity_rules:
+                configured.setdefault(self._canonical(category), set()).add(action)
+            fallback = {policy.default_entity_action}
+            span_actions = {
+                span: {policy.sanitization}.union(
+                    *(
+                        configured.get(self._canonical(category), fallback)
+                        for category in span.categories | {span.entity_type}
+                    )
+                )
+                for _, spans in detected_messages
+                for span in spans
+            }
+            entity_actions = {
+                action for actions in span_actions.values() for action in actions
+            }
             if PrivacyAction.BLOCK in entity_actions:
                 raise PrivacyError("Request blocked by entity policy")
             allowed = policy.destinations.allowed_destinations
@@ -229,8 +232,13 @@ class PrivacyProcessor:
             messages: list[Message] = []
             for message, detected_spans in detected_messages:
                 text = message.content
-                for span in reversed(detected_spans):
-                    actions = self._actions(span, policy)
+                if not detected_spans:
+                    messages.append(message)
+                    continue
+                pieces: list[str] = []
+                cursor = 0
+                for span in detected_spans:
+                    actions = span_actions[span]
                     action = (
                         PrivacyAction.REDACT
                         if PrivacyAction.REDACT in actions
@@ -246,8 +254,10 @@ class PrivacyProcessor:
                         )
                     else:
                         continue
-                    text = text[: span.start] + replacement + text[span.end :]
-                messages.append(Message(message.role, text))
+                    pieces.extend((text[cursor : span.start], replacement))
+                    cursor = span.end
+                pieces.append(text[cursor:])
+                messages.append(Message(message.role, "".join(pieces)))
             sanitized = InferenceRequest(request.model, tuple(messages), request.stream)
             fingerprint = policy_fingerprint(policy)
             return PreparedInferenceRequest(

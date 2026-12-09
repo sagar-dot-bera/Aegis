@@ -8,6 +8,14 @@ Set `AEGIS_AUDIT_DB` when audit records are required and `AEGIS_AUDIT_RETENTION_
 
 Use `/health` for process liveness and `/ready` for local initialization. Readiness does not check upstream connectivity. `/metrics` requires the gateway bearer key. Metrics and rate limits are process-local; use external aggregation and shared rate limiting for multiple workers or replicas. Cost figures are estimates only and omit missing usage.
 
+## Privacy and local capacity
+
+Normalization is an analysis-only view; outbound redaction and tokenization use the corresponding spans in the original message. Aegis does not join neighboring messages for privacy detection. Use explicit sensitivity policy when confidential values could be split across turns or be unrecognizable in isolation. Unquoted credential values stop at structural delimiters; quote values containing those delimiters.
+
+`analysis_workers` and `analysis_pending_jobs` are total native budgets per process. By default both models share a pool. In Switchyard mode, a positive `classifier_analysis_workers` reserves that many of the workers (at least one must remain for privacy) and the same fraction of pending slots, rounded down, for classification. Lowest-cost mode uses the whole pool for privacy. Calibrate worker and per-model ONNX thread counts under actual mixed request load; additional threads consume more CPU and are not necessarily faster.
+
+Local overload returns HTTP 503 `analysis_overloaded` for buffered requests. After SSE headers are sent it returns an error event with the same code, without a successful completion marker.
+
 ## Upgrades
 
 Back up configuration and audit data, record the current image and model versions, then build and validate a replacement image in a staging environment. Review model license notices and configuration changes. Roll out the new image with the existing durable audit volume and verify readiness and a non-sensitive end-to-end request. Keep the prior image available for rollback. Check schema and compatibility notes before using an older version against data written by a newer one.

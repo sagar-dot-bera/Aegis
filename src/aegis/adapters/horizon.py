@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import onnxruntime as ort  # type: ignore[import-untyped]
-from tokenizers import Tokenizer
+from tokenizers import Encoding, Tokenizer
 
 from aegis.adapters.onnx_contract import validate_onnx_contract
 from aegis.domain.contracts import EntitySpan
@@ -74,44 +74,56 @@ class HorizonDetector:
                 "input_ids": np.asarray([window.ids], dtype=np.int64),
                 "attention_mask": np.asarray([window.attention_mask], dtype=np.int64),
             }
-            names = {item.name for item in self._session.get_inputs()}
-            if not names <= inputs.keys():
-                raise ValueError("Unsupported ONNX model inputs")
-            logits = self._session.run(None, {name: inputs[name] for name in names})[0][
-                0
-            ]
-            if len(logits) != len(window.offsets) or not np.isfinite(logits).all():
-                raise ValueError("Unexpected model output")
-            active: EntitySpan | None = None
-            for scores, (start, end) in zip(logits, window.offsets, strict=True):
-                if start == end:
-                    continue
-                label_id = int(np.argmax(scores))
-                label = self._labels[str(label_id)]
-                probabilities = np.exp(scores - np.max(scores))
-                confidence = float(probabilities[label_id] / np.sum(probabilities))
-                if label != "O" and confidence >= self._threshold:
-                    entity_type = label[2:]
-                    if (
-                        active
-                        and label.startswith("I-")
-                        and entity_type == active.entity_type
-                        and start >= active.end
-                        and not text[active.end : start].strip()
-                    ):
-                        active = EntitySpan(
-                            active.start,
-                            end,
-                            entity_type,
-                            min(active.confidence, confidence),
-                        )
-                    else:
-                        if active:
-                            spans.append(active)
-                        active = EntitySpan(start, end, entity_type, confidence)
-                elif active:
+            logits = self._session.run(None, inputs)[0]
+            if logits.shape != (1, len(window.ids), len(self._labels)):
+                raise ValueError("Unexpected model output shape")
+            spans.extend(self._decode(text, window, logits[0]))
+        return tuple(spans)
+
+    def _decode(
+        self,
+        text: str,
+        window: Encoding,
+        logits: np.ndarray[tuple[int, int], np.dtype[np.float32]],
+    ) -> list[EntitySpan]:
+        if not np.isfinite(logits).all():
+            raise ValueError("Unexpected model output")
+        labels = logits.argmax(axis=1)
+        foreground = labels != 0  # Model contract pins label zero to O.
+        candidates = logits[foreground]
+        confidences = np.zeros(len(labels), dtype=logits.dtype)
+        confidences[foreground] = 1 / np.exp(
+            candidates - candidates.max(axis=1, keepdims=True)
+        ).sum(axis=1)
+        spans: list[EntitySpan] = []
+        active: EntitySpan | None = None
+        for label_id, probability, (start, end) in zip(
+            labels, confidences, window.offsets, strict=True
+        ):
+            if start == end:
+                continue
+            label = self._labels[str(label_id)]
+            confidence = float(probability)
+            if label == "O" or confidence < self._threshold:
+                if active:
                     spans.append(active)
                     active = None
-            if active:
-                spans.append(active)
-        return tuple(spans)
+                continue
+            entity_type = label[2:]
+            if (
+                active
+                and label.startswith("I-")
+                and entity_type == active.entity_type
+                and start >= active.end
+                and not text[active.end : start].strip()
+            ):
+                active = EntitySpan(
+                    active.start, end, entity_type, min(active.confidence, confidence)
+                )
+            else:
+                if active:
+                    spans.append(active)
+                active = EntitySpan(start, end, entity_type, confidence)
+        if active:
+            spans.append(active)
+        return spans

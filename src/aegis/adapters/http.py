@@ -34,12 +34,11 @@ from pydantic_settings import (
 )
 
 from aegis.adapters.bounded_executor import BoundedExecutor
-from aegis.adapters.detection import PatternDetector
 from aegis.adapters.gemini_provider import GeminiProvider
 from aegis.adapters.horizon import HorizonDetector
+from aegis.adapters.hybrid_detection import HybridDetector
 from aegis.adapters.local_models import LocalModelOptions, LocalModelRegistry
 from aegis.adapters.openai_provider import OpenAICompatibleProvider
-from aegis.adapters.presidio_detection import PresidioDetector
 from aegis.adapters.sqlite_audit import SqliteAudit
 from aegis.adapters.switchyard_router import SwitchyardRouter
 from aegis.adapters.tamarillo import TamarilloClassifier
@@ -111,6 +110,7 @@ class Settings(BaseSettings):
     max_pending_requests: int = Field(default=16, ge=0, le=1024)
     analysis_workers: int = Field(default=2, ge=1, le=32)
     analysis_pending_jobs: int = Field(default=16, ge=0, le=1024)
+    classifier_analysis_workers: int = Field(default=0, ge=0, le=31)
     privacy_model_threads: int = Field(default=1, ge=1, le=32)
     classifier_model_threads: int = Field(default=1, ge=1, le=32)
     max_request_body_bytes: int = Field(default=1_000_000, ge=1024)
@@ -144,11 +144,15 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_privacy_rules(self) -> "Settings":
+        if self.classifier_analysis_workers >= self.analysis_workers:
+            raise ValueError("The analysis pool must retain a privacy worker")
         normalized: dict[str, PrivacyAction] = {}
         for category, action in self.privacy_rules.items():
             key = category.upper().replace("-", "_").replace(" ", "_")
             if not re.fullmatch(r"[A-Z][A-Z0-9_]*", key):
                 raise ValueError("Invalid privacy rule category")
+            if key in normalized and normalized[key] != action:
+                raise ValueError("Conflicting rules for one privacy category")
             normalized[key] = action
         self.privacy_rules = normalized
         return self
@@ -281,8 +285,22 @@ def create_app(
         app.state.routing = None
         app.state.readiness_code = "startup_incomplete"
         client = httpx.AsyncClient()
+        classifier_workers = (
+            config.classifier_analysis_workers
+            if config.routing_strategy == "switchyard"
+            else 0
+        )
+        classifier_pending = (
+            config.analysis_pending_jobs * classifier_workers // config.analysis_workers
+        )
         executor = BoundedExecutor(
-            config.analysis_workers, config.analysis_pending_jobs
+            config.analysis_workers - classifier_workers,
+            config.analysis_pending_jobs - classifier_pending,
+        )
+        classifier_executor = (
+            BoundedExecutor(classifier_workers, classifier_pending)
+            if classifier_workers
+            else executor
         )
         try:
             stage = "audit_unavailable"
@@ -306,11 +324,7 @@ def create_app(
                 ),
             )
             app.state.processor = PrivacyProcessor(
-                (
-                    PresidioDetector(config.confidential_terms, executor),
-                    PatternDetector(config.confidential_terms, executor=executor),
-                    detector,
-                ),
+                (HybridDetector(detector, config.confidential_terms, executor),),
                 vault,
             )
             tier_router = None
@@ -321,7 +335,7 @@ def create_app(
                     config.classifier_model_adapter,
                     LocalModelOptions(
                         config.classifier_dir,
-                        executor,
+                        classifier_executor,
                         config.classifier_model_threads,
                         manifest_path=config.classifier_model_manifest,
                     ),
@@ -386,7 +400,11 @@ def create_app(
             with contextlib.suppress(asyncio.CancelledError):
                 await task
             await client.aclose()
-            executor.shutdown(wait=True, cancel_futures=True)
+            if classifier_executor is not executor:
+                await asyncio.to_thread(
+                    classifier_executor.shutdown, wait=True, cancel_futures=True
+                )
+            await asyncio.to_thread(executor.shutdown, wait=True, cancel_futures=True)
 
     application = FastAPI(title="Aegis", lifespan=lifespan)
 
@@ -594,6 +612,9 @@ def create_app(
                                             "completion_tokens": event.usage.output_tokens,
                                         }
                             yield f"data: {json.dumps(data)}\n\n"
+                except AnalysisOverloaded:
+                    failed = True
+                    yield 'data: {"error":{"code":"analysis_overloaded","message":"Local analysis capacity is full."}}\n\n'
                 except Exception:  # noqa: BLE001 - do not expose adapter errors to clients
                     failed = True
                     yield 'data: {"error":{"code":"stream_failed","message":"Inference stream failed."}}\n\n'

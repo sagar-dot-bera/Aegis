@@ -2,38 +2,14 @@
 
 import asyncio
 import re
-import unicodedata
 from concurrent.futures import Executor
 
 from presidio_analyzer import Pattern, PatternRecognizer
 
+from aegis.adapters.text_normalization import TextView, normalize_with_offsets
 from aegis.domain.contracts import EntitySpan
 
-
-def normalize_with_offsets(text: str) -> tuple[str, list[tuple[int, int]]]:
-    """Normalize interacting character clusters and retain original spans."""
-    clusters: list[tuple[str, int, int]] = []
-    for index, char in enumerate(text):
-        if char in "\u200b\u200c\u200d\ufeff":
-            continue
-        if clusters:
-            previous, start, _ = clusters[-1]
-            interacts = unicodedata.combining(char) != 0 or (
-                unicodedata.normalize("NFKC", previous + char)
-                != unicodedata.normalize("NFKC", previous)
-                + unicodedata.normalize("NFKC", char)
-            )
-            if interacts:
-                clusters[-1] = (previous + char, start, index + 1)
-                continue
-        clusters.append((char, index, index + 1))
-    normalized = []
-    offsets: list[tuple[int, int]] = []
-    for cluster, start, end in clusters:
-        value = unicodedata.normalize("NFKC", cluster)
-        normalized.append(value)
-        offsets.extend([(start, end)] * len(value))
-    return "".join(normalized), offsets
+__all__ = ("PresidioDetector", "normalize_with_offsets")
 
 
 class PresidioDetector:
@@ -66,19 +42,22 @@ class PresidioDetector:
         return self._detect(text)
 
     def _detect(self, text: str) -> tuple[EntitySpan, ...]:
-        normalized, offsets = normalize_with_offsets(text)
+        view = TextView.normalized(text)
+        return view.project(self.scan(view.text))
+
+    def scan(self, text: str) -> tuple[EntitySpan, ...]:
         results = []
         for recognizer in self._recognizers:
             for result in recognizer.analyze(
-                normalized,
+                text,
                 entities=[recognizer.supported_entities[0]],
                 regex_flags=re.IGNORECASE,
             ):
                 if result.start < result.end:
                     results.append(
                         EntitySpan(
-                            offsets[result.start][0],
-                            offsets[result.end - 1][1],
+                            result.start,
+                            result.end,
                             result.entity_type,
                             result.score,
                         )

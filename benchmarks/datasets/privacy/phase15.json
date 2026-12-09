@@ -1,0 +1,3708 @@
+[
+  {
+    "id": "phase15-build_log-04",
+    "split": "test",
+    "family": "build_log",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "2024-02-20 05:12:14 INFO order_id=6714300000016 job=build-21 status=done",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-auth-04",
+    "split": "test",
+    "family": "auth",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Proxy connection opened.\nAuthorization: Bearer fixtureToken.test-4.not-real\nAccept: application/json",
+        "spans": [
+          {
+            "start": 47,
+            "end": 75,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-auth-08",
+    "split": "test",
+    "family": "auth",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Proxy connection opened.\nAuthorization: Bearer fixtureToken.test-8.not-real\nAccept: application/json",
+        "spans": [
+          {
+            "start": 47,
+            "end": 75,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-auth-02",
+    "split": "test",
+    "family": "auth",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Proxy connection opened.\nAuthorization: Bearer fixtureToken.test-2.not-real\nAccept: application/json",
+        "spans": [
+          {
+            "start": 47,
+            "end": 75,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-negative_context-07",
+    "split": "test",
+    "family": "negative_context",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The last line ended with a field named password.",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "No additional input is necessary.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-negative_context-09",
+    "split": "test",
+    "family": "negative_context",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The last line ended with a field named password.",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "No additional input is necessary.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-checkout-03",
+    "split": "calibration",
+    "family": "checkout",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Sandbox payment card: 4111-1111-1111-1111\nCart status: pending",
+        "spans": [
+          {
+            "start": 22,
+            "end": 41,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-international-04",
+    "split": "test",
+    "family": "international",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Telephone: +44\u202f(0)20\u202f7946\u202f0004. Leave a short message after the beep.",
+        "spans": [
+          {
+            "start": 11,
+            "end": 30,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-yaml-06",
+    "split": "calibration",
+    "family": "yaml",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "client_secret: \"fixture-calibration-6:X!9#tail\"\nretry_interval: 15",
+        "spans": [
+          {
+            "start": 16,
+            "end": 46,
+            "category": "SECRET"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-auth-05",
+    "split": "test",
+    "family": "auth",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Proxy connection opened.\nAuthorization: Bearer fixtureToken.test-5.not-real\nAccept: application/json",
+        "spans": [
+          {
+            "start": 47,
+            "end": 75,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-negative_context-02",
+    "split": "test",
+    "family": "negative_context",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The last line ended with a field named password.",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "No additional input is necessary.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-continuation-07",
+    "split": "test",
+    "family": "continuation",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Access token:",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "fixtureToken.test-7.not-real",
+        "spans": [
+          {
+            "start": 0,
+            "end": 28,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-international-02",
+    "split": "test",
+    "family": "international",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Telephone: +44.(0)20.7946.0002. Leave a short message after the beep.",
+        "spans": [
+          {
+            "start": 11,
+            "end": 30,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-negative_context-08",
+    "split": "test",
+    "family": "negative_context",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The last line ended with a field named password.",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "No additional input is necessary.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-negative_context-03",
+    "split": "test",
+    "family": "negative_context",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The last line ended with a field named password.",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "No additional input is necessary.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-conversation-00",
+    "split": "test",
+    "family": "conversation",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "I filed the email as invites.100@example.invalid.",
+        "spans": [
+          {
+            "start": 21,
+            "end": 48,
+            "category": "EMAIL"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "text": "That is correct. The case name is Harbor Eclipse.",
+        "spans": [
+          {
+            "start": 34,
+            "end": 48,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-international-00",
+    "split": "test",
+    "family": "international",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Telephone: +44 (0)20 7946 0000. Leave a short message after the beep.",
+        "spans": [
+          {
+            "start": 11,
+            "end": 30,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-env-09",
+    "split": "test",
+    "family": "env",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "export SERVICE_API_KEY=\"fixture-test-9:X!9#tail\"\nPUBLIC_PORT=8080",
+        "spans": [
+          {
+            "start": 24,
+            "end": 47,
+            "category": "API_KEY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-courier-06",
+    "split": "test",
+    "family": "courier",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Shipping address: 78 Samplebrook Crescent; leave at the reception desk.",
+        "spans": [
+          {
+            "start": 18,
+            "end": 41,
+            "category": "ADDRESS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-directory-06",
+    "split": "test",
+    "family": "directory",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Guest name: \"\u4f50\u3005\u6728 \u7f8e\u7dd2\"; the visitor already has instructions.",
+        "spans": [
+          {
+            "start": 13,
+            "end": 19,
+            "category": "NAME"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-conference-04",
+    "split": "test",
+    "family": "conference",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Please invite the attendee using the work email: invites.104\uff20example.invalid.",
+        "spans": [
+          {
+            "start": 49,
+            "end": 76,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-restricted-01",
+    "split": "calibration",
+    "family": "restricted",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The release is filed as Cedar Lantern until reviewed.",
+        "spans": [
+          {
+            "start": 24,
+            "end": 37,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-courier-07",
+    "split": "test",
+    "family": "courier",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Shipping address: 79 Samplebrook Crescent, Suite 9; leave at the reception desk.",
+        "spans": [
+          {
+            "start": 18,
+            "end": 50,
+            "category": "ADDRESS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-public_note-01",
+    "split": "test",
+    "family": "public_note",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Our release hashes are public. Commit 00000000000000000000000000000b39e7457da6 belongs to the current changelog.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-directory-05",
+    "split": "test",
+    "family": "directory",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Guest name: \"\u0633\u0627\u0631\u0629 \u0645\u0646\u0635\u0648\u0631\"; the visitor already has instructions.",
+        "spans": [
+          {
+            "start": 13,
+            "end": 23,
+            "category": "NAME"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-courier-00",
+    "split": "test",
+    "family": "courier",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Shipping address: 72 Samplebrook Crescent; leave at the reception desk.",
+        "spans": [
+          {
+            "start": 18,
+            "end": 41,
+            "category": "ADDRESS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-welcome-05",
+    "split": "calibration",
+    "family": "welcome",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Mailbox for intake: workshop.105 @ example.invalid. Please acknowledge the invitation.",
+        "spans": [
+          {
+            "start": 20,
+            "end": 50,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-masked_sandbox-06",
+    "split": "test",
+    "family": "masked_sandbox",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Payment method: 5555 5555 5555 4444 (synthetic QA account only).",
+        "spans": [
+          {
+            "start": 16,
+            "end": 35,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-welcome-06",
+    "split": "calibration",
+    "family": "welcome",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Mailbox for intake: workshop.106@example.invalid. Please acknowledge the invitation.",
+        "spans": [
+          {
+            "start": 20,
+            "end": 48,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-welcome-03",
+    "split": "calibration",
+    "family": "welcome",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Mailbox for intake: workshop.103@example.invalid. Please acknowledge the invitation.",
+        "spans": [
+          {
+            "start": 20,
+            "end": 48,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-public_note-09",
+    "split": "test",
+    "family": "public_note",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Our release hashes are public. Commit 00000000000000000000000000000b39e7457dae belongs to the current changelog.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-masked_sandbox-04",
+    "split": "test",
+    "family": "masked_sandbox",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Payment method: 5555\u20075555\u20075555\u20074444 (synthetic QA account only).",
+        "spans": [
+          {
+            "start": 16,
+            "end": 35,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-secrets_json-06",
+    "split": "test",
+    "family": "secrets_json",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "{\"ticket\":\"application login\",\"passwd\":\"Example.6: !fiction\",\"access_token\":\"fixtureToken.test-6.not-real\"}",
+        "spans": [
+          {
+            "start": 40,
+            "end": 59,
+            "category": "PASSWORD"
+          },
+          {
+            "start": 77,
+            "end": 105,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-masked_sandbox-08",
+    "split": "test",
+    "family": "masked_sandbox",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Payment method: \uff15\uff15\uff15\uff15 \uff15\uff15\uff15\uff15 \uff15\uff15\uff15\uff15 \uff14\uff14\uff14\uff14 (synthetic QA account only).",
+        "spans": [
+          {
+            "start": 16,
+            "end": 35,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-secrets_json-09",
+    "split": "test",
+    "family": "secrets_json",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "{\"ticket\":\"application login\",\"passwd\":\"Example.9: !fiction\",\"access_token\":\"fixtureToken.test-9.not-real\"}",
+        "spans": [
+          {
+            "start": 40,
+            "end": 59,
+            "category": "PASSWORD"
+          },
+          {
+            "start": 77,
+            "end": 105,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-env-03",
+    "split": "test",
+    "family": "env",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "export SERVICE_API_KEY=\"fixture-test-3:X!9#tail\"\nPUBLIC_PORT=8080",
+        "spans": [
+          {
+            "start": 24,
+            "end": 47,
+            "category": "API_KEY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-international-06",
+    "split": "test",
+    "family": "international",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Telephone: +44 (0)20 7946 0006. Leave a short message after the beep.",
+        "spans": [
+          {
+            "start": 11,
+            "end": 30,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-office-05",
+    "split": "calibration",
+    "family": "office",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Full name: Ewa Nowak; emergency telephone: +1.(202).555-0125",
+        "spans": [
+          {
+            "start": 11,
+            "end": 20,
+            "category": "NAME"
+          },
+          {
+            "start": 43,
+            "end": 60,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-continuation-06",
+    "split": "test",
+    "family": "continuation",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Access token:",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "fixtureToken.test-6.not-real",
+        "spans": [
+          {
+            "start": 0,
+            "end": 28,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-status-05",
+    "split": "calibration",
+    "family": "status",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The preview compiled. No account is required for the next step.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-negative_context-00",
+    "split": "test",
+    "family": "negative_context",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The last line ended with a field named password.",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "No additional input is necessary.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-conference-05",
+    "split": "test",
+    "family": "conference",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Please invite the attendee using the work email: invites.105 @ example.invalid.",
+        "spans": [
+          {
+            "start": 49,
+            "end": 78,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-directory-09",
+    "split": "test",
+    "family": "directory",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Guest name: \"Tmasi Szab\u00f3\"; the visitor already has instructions.",
+        "spans": [
+          {
+            "start": 13,
+            "end": 24,
+            "category": "NAME"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-yaml-05",
+    "split": "calibration",
+    "family": "yaml",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "client_secret: \"fixture-calibration-5:X!9#tail\"\nretry_interval: 15",
+        "spans": [
+          {
+            "start": 16,
+            "end": 46,
+            "category": "SECRET"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-conversation-05",
+    "split": "test",
+    "family": "conversation",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "I filed the email as invites.105 @ example.invalid.",
+        "spans": [
+          {
+            "start": 21,
+            "end": 50,
+            "category": "EMAIL"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "text": "That is correct. The case name is Harbor Eclipse.",
+        "spans": [
+          {
+            "start": 34,
+            "end": 48,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-status-01",
+    "split": "calibration",
+    "family": "status",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The preview compiled. No account is required for the next step.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-secrets_json-07",
+    "split": "test",
+    "family": "secrets_json",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "{\"ticket\":\"application login\",\"passwd\":\"Example.7: !fiction\",\"access_token\":\"fixtureToken.test-7.not-real\"}",
+        "spans": [
+          {
+            "start": 40,
+            "end": 59,
+            "category": "PASSWORD"
+          },
+          {
+            "start": 77,
+            "end": 105,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-build_log-06",
+    "split": "test",
+    "family": "build_log",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "2024-02-20 05:12:14 INFO order_id=6714300000018 job=build-23 status=done",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-checkout-04",
+    "split": "calibration",
+    "family": "checkout",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Sandbox payment card: 4111\u20111111\u20111111\u20111111\nCart status: pending",
+        "spans": [
+          {
+            "start": 22,
+            "end": 41,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-build_log-09",
+    "split": "test",
+    "family": "build_log",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "2024-02-20 05:12:14 INFO order_id=6714300000021 job=build-26 status=done",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-international-01",
+    "split": "test",
+    "family": "international",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Telephone: +44\u202f(0)20\u202f7946\u202f0001. Leave a short message after the beep.",
+        "spans": [
+          {
+            "start": 11,
+            "end": 30,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-secrets_json-08",
+    "split": "test",
+    "family": "secrets_json",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "{\"ticket\":\"application login\",\"passwd\":\"Example.8: !fiction\",\"access_token\":\"fixtureToken.test-8.not-real\"}",
+        "spans": [
+          {
+            "start": 40,
+            "end": 59,
+            "category": "PASSWORD"
+          },
+          {
+            "start": 77,
+            "end": 105,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-public_note-02",
+    "split": "test",
+    "family": "public_note",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Our release hashes are public. Commit 00000000000000000000000000000b39e7457da7 belongs to the current changelog.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-yaml-03",
+    "split": "calibration",
+    "family": "yaml",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "client_secret: \"fixture-calibration-3:X!9#tail\"\nretry_interval: 15",
+        "spans": [
+          {
+            "start": 16,
+            "end": 46,
+            "category": "SECRET"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-checkout-06",
+    "split": "calibration",
+    "family": "checkout",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Sandbox payment card: 4111-1111-1111-1111\nCart status: pending",
+        "spans": [
+          {
+            "start": 22,
+            "end": 41,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-build_log-05",
+    "split": "test",
+    "family": "build_log",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "2024-02-20 05:12:14 INFO order_id=6714300000017 job=build-22 status=done",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-office-06",
+    "split": "calibration",
+    "family": "office",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Full name: Elena Conti; emergency telephone: +1 (202) 555-0126",
+        "spans": [
+          {
+            "start": 11,
+            "end": 22,
+            "category": "NAME"
+          },
+          {
+            "start": 45,
+            "end": 62,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-courier-09",
+    "split": "test",
+    "family": "courier",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Shipping address: 81 Samplebrook Crescent, Suite 11; leave at the reception desk.",
+        "spans": [
+          {
+            "start": 18,
+            "end": 51,
+            "category": "ADDRESS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-conference-01",
+    "split": "test",
+    "family": "conference",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Please invite the attendee using the work email: invites.101\uff20example.invalid.",
+        "spans": [
+          {
+            "start": 49,
+            "end": 76,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-welcome-04",
+    "split": "calibration",
+    "family": "welcome",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Mailbox for intake: workshop.104\uff20example.invalid. Please acknowledge the invitation.",
+        "spans": [
+          {
+            "start": 20,
+            "end": 48,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-public_note-07",
+    "split": "test",
+    "family": "public_note",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Our release hashes are public. Commit 00000000000000000000000000000b39e7457dac belongs to the current changelog.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-env-08",
+    "split": "test",
+    "family": "env",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "export SERVICE_API_KEY=\"fixture-test-8:X!9#tail\"\nPUBLIC_PORT=8080",
+        "spans": [
+          {
+            "start": 24,
+            "end": 47,
+            "category": "API_KEY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-masked_sandbox-05",
+    "split": "test",
+    "family": "masked_sandbox",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Payment method: \uff15\uff15\uff15\uff15 \uff15\uff15\uff15\uff15 \uff15\uff15\uff15\uff15 \uff14\uff14\uff14\uff14 (synthetic QA account only).",
+        "spans": [
+          {
+            "start": 16,
+            "end": 35,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-env-05",
+    "split": "test",
+    "family": "env",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "export SERVICE_API_KEY=\"fixture-test-5:X!9#tail\"\nPUBLIC_PORT=8080",
+        "spans": [
+          {
+            "start": 24,
+            "end": 47,
+            "category": "API_KEY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-courier-08",
+    "split": "test",
+    "family": "courier",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Shipping address: 80 Samplebrook Crescent; leave at the reception desk.",
+        "spans": [
+          {
+            "start": 18,
+            "end": 41,
+            "category": "ADDRESS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-international-08",
+    "split": "test",
+    "family": "international",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Telephone: +44.(0)20.7946.0008. Leave a short message after the beep.",
+        "spans": [
+          {
+            "start": 11,
+            "end": 30,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-build_log-02",
+    "split": "test",
+    "family": "build_log",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "2024-02-20 05:12:14 INFO order_id=6714300000014 job=build-19 status=done",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-env-07",
+    "split": "test",
+    "family": "env",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "export SERVICE_API_KEY=\"fixture-test-7:X!9#tail\"\nPUBLIC_PORT=8080",
+        "spans": [
+          {
+            "start": 24,
+            "end": 47,
+            "category": "API_KEY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-office-01",
+    "split": "calibration",
+    "family": "office",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Full name: Mihir Iyer; emergency telephone: +1\u202f(202)\u202f555-0121",
+        "spans": [
+          {
+            "start": 11,
+            "end": 21,
+            "category": "NAME"
+          },
+          {
+            "start": 44,
+            "end": 61,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-build_log-03",
+    "split": "test",
+    "family": "build_log",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "2024-02-20 05:12:14 INFO order_id=6714300000015 job=build-20 status=done",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-yaml-04",
+    "split": "calibration",
+    "family": "yaml",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "client_secret: \"fixture-calibration-4:X!9#tail\"\nretry_interval: 15",
+        "spans": [
+          {
+            "start": 16,
+            "end": 46,
+            "category": "SECRET"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-international-09",
+    "split": "test",
+    "family": "international",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Telephone: +44 (0)20 7946 0009. Leave a short message after the beep.",
+        "spans": [
+          {
+            "start": 11,
+            "end": 30,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-international-07",
+    "split": "test",
+    "family": "international",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Telephone: +44\u202f(0)20\u202f7946\u202f0007. Leave a short message after the beep.",
+        "spans": [
+          {
+            "start": 11,
+            "end": 30,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-conversation-01",
+    "split": "test",
+    "family": "conversation",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "I filed the email as invites.101\uff20example.invalid.",
+        "spans": [
+          {
+            "start": 21,
+            "end": 48,
+            "category": "EMAIL"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "text": "That is correct. The case name is Harbor Eclipse.",
+        "spans": [
+          {
+            "start": 34,
+            "end": 48,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-courier-05",
+    "split": "test",
+    "family": "courier",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Shipping address: 77 Samplebrook Crescent, Suite 7; leave at the reception desk.",
+        "spans": [
+          {
+            "start": 18,
+            "end": 50,
+            "category": "ADDRESS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-masked_sandbox-00",
+    "split": "test",
+    "family": "masked_sandbox",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Payment method: 5555 5555 5555 4444 (synthetic QA account only).",
+        "spans": [
+          {
+            "start": 16,
+            "end": 35,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-secrets_json-04",
+    "split": "test",
+    "family": "secrets_json",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "{\"ticket\":\"application login\",\"passwd\":\"Example.4: !fiction\",\"access_token\":\"fixtureToken.test-4.not-real\"}",
+        "spans": [
+          {
+            "start": 40,
+            "end": 59,
+            "category": "PASSWORD"
+          },
+          {
+            "start": 77,
+            "end": 105,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-welcome-01",
+    "split": "calibration",
+    "family": "welcome",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Mailbox for intake: workshop.101\uff20example.invalid. Please acknowledge the invitation.",
+        "spans": [
+          {
+            "start": 20,
+            "end": 48,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-restricted-02",
+    "split": "calibration",
+    "family": "restricted",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The release is filed as Cedar Lantern until reviewed.",
+        "spans": [
+          {
+            "start": 24,
+            "end": 37,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-continuation-02",
+    "split": "test",
+    "family": "continuation",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Access token:",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "fixtureToken.test-2.not-real",
+        "spans": [
+          {
+            "start": 0,
+            "end": 28,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-conversation-03",
+    "split": "test",
+    "family": "conversation",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "I filed the email as invites.103@example.invalid.",
+        "spans": [
+          {
+            "start": 21,
+            "end": 48,
+            "category": "EMAIL"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "text": "That is correct. The case name is Harbor Eclipse.",
+        "spans": [
+          {
+            "start": 34,
+            "end": 48,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-secrets_json-01",
+    "split": "test",
+    "family": "secrets_json",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "{\"ticket\":\"application login\",\"passwd\":\"Example.1: !fiction\",\"access_token\":\"fixtureToken.test-1.not-real\"}",
+        "spans": [
+          {
+            "start": 40,
+            "end": 59,
+            "category": "PASSWORD"
+          },
+          {
+            "start": 77,
+            "end": 105,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-courier-03",
+    "split": "test",
+    "family": "courier",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Shipping address: 75 Samplebrook Crescent, Suite 5; leave at the reception desk.",
+        "spans": [
+          {
+            "start": 18,
+            "end": 50,
+            "category": "ADDRESS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-secrets_json-02",
+    "split": "test",
+    "family": "secrets_json",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "{\"ticket\":\"application login\",\"passwd\":\"Example.2: !fiction\",\"access_token\":\"fixtureToken.test-2.not-real\"}",
+        "spans": [
+          {
+            "start": 40,
+            "end": 59,
+            "category": "PASSWORD"
+          },
+          {
+            "start": 77,
+            "end": 105,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-masked_sandbox-03",
+    "split": "test",
+    "family": "masked_sandbox",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Payment method: 5555 5555 5555 4444 (synthetic QA account only).",
+        "spans": [
+          {
+            "start": 16,
+            "end": 35,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-auth-06",
+    "split": "test",
+    "family": "auth",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Proxy connection opened.\nAuthorization: Bearer fixtureToken.test-6.not-real\nAccept: application/json",
+        "spans": [
+          {
+            "start": 47,
+            "end": 75,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-directory-07",
+    "split": "test",
+    "family": "directory",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Guest name: \"sAmByA BaSu\"; the visitor already has instructions.",
+        "spans": [
+          {
+            "start": 13,
+            "end": 24,
+            "category": "NAME"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-conference-03",
+    "split": "test",
+    "family": "conference",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Please invite the attendee using the work email: invites.103@example.invalid.",
+        "spans": [
+          {
+            "start": 49,
+            "end": 76,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-env-04",
+    "split": "test",
+    "family": "env",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "export SERVICE_API_KEY=\"fixture-test-4:X!9#tail\"\nPUBLIC_PORT=8080",
+        "spans": [
+          {
+            "start": 24,
+            "end": 47,
+            "category": "API_KEY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-public_note-04",
+    "split": "test",
+    "family": "public_note",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Our release hashes are public. Commit 00000000000000000000000000000b39e7457da9 belongs to the current changelog.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-auth-09",
+    "split": "test",
+    "family": "auth",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Proxy connection opened.\nAuthorization: Bearer fixtureToken.test-9.not-real\nAccept: application/json",
+        "spans": [
+          {
+            "start": 47,
+            "end": 75,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-masked_sandbox-02",
+    "split": "test",
+    "family": "masked_sandbox",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Payment method: \uff15\uff15\uff15\uff15 \uff15\uff15\uff15\uff15 \uff15\uff15\uff15\uff15 \uff14\uff14\uff14\uff14 (synthetic QA account only).",
+        "spans": [
+          {
+            "start": 16,
+            "end": 35,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-conversation-02",
+    "split": "test",
+    "family": "conversation",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "I filed the email as invites.102 @ example.invalid.",
+        "spans": [
+          {
+            "start": 21,
+            "end": 50,
+            "category": "EMAIL"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "text": "That is correct. The case name is Harbor Eclipse.",
+        "spans": [
+          {
+            "start": 34,
+            "end": 48,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-status-00",
+    "split": "calibration",
+    "family": "status",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The preview compiled. No account is required for the next step.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-certificate-00",
+    "split": "test",
+    "family": "certificate",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The local fixture uses this nonfunctional test block:\n-----BEGIN PRIVATE KEY-----\nRklDVElUSU9VUy1URVNULURBVEE=\n-----END PRIVATE KEY-----",
+        "spans": [
+          {
+            "start": 54,
+            "end": 136,
+            "category": "SECRET"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-masked_sandbox-01",
+    "split": "test",
+    "family": "masked_sandbox",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Payment method: 5555\u20075555\u20075555\u20074444 (synthetic QA account only).",
+        "spans": [
+          {
+            "start": 16,
+            "end": 35,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-auth-01",
+    "split": "test",
+    "family": "auth",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Proxy connection opened.\nAuthorization: Bearer fixtureToken.test-1.not-real\nAccept: application/json",
+        "spans": [
+          {
+            "start": 47,
+            "end": 75,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-office-02",
+    "split": "calibration",
+    "family": "office",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Full name: Noor Bitar; emergency telephone: +1.(202).555-0122",
+        "spans": [
+          {
+            "start": 11,
+            "end": 21,
+            "category": "NAME"
+          },
+          {
+            "start": 44,
+            "end": 61,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-build_log-01",
+    "split": "test",
+    "family": "build_log",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "2024-02-20 05:12:14 INFO order_id=6714300000013 job=build-18 status=done",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-conference-07",
+    "split": "test",
+    "family": "conference",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Please invite the attendee using the work email: invites.107\uff20example.invalid.",
+        "spans": [
+          {
+            "start": 49,
+            "end": 76,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-directory-04",
+    "split": "test",
+    "family": "directory",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Guest name: \"Y\u1ebfn Ph\u1ea1m\"; the visitor already has instructions.",
+        "spans": [
+          {
+            "start": 13,
+            "end": 21,
+            "category": "NAME"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-checkout-00",
+    "split": "calibration",
+    "family": "checkout",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Sandbox payment card: 4111-1111-1111-1111\nCart status: pending",
+        "spans": [
+          {
+            "start": 22,
+            "end": 41,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-international-05",
+    "split": "test",
+    "family": "international",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Telephone: +44.(0)20.7946.0005. Leave a short message after the beep.",
+        "spans": [
+          {
+            "start": 11,
+            "end": 30,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-yaml-02",
+    "split": "calibration",
+    "family": "yaml",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "client_secret: \"fixture-calibration-2:X!9#tail\"\nretry_interval: 15",
+        "spans": [
+          {
+            "start": 16,
+            "end": 46,
+            "category": "SECRET"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-checkout-05",
+    "split": "calibration",
+    "family": "checkout",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Sandbox payment card: \uff14\uff11\uff11\uff11-\uff11\uff11\uff11\uff11-\uff11\uff11\uff11\uff11-\uff11\uff11\uff11\uff11\nCart status: pending",
+        "spans": [
+          {
+            "start": 22,
+            "end": 41,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-continuation-03",
+    "split": "test",
+    "family": "continuation",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Access token:",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "fixtureToken.test-3.not-real",
+        "spans": [
+          {
+            "start": 0,
+            "end": 28,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-restricted-05",
+    "split": "calibration",
+    "family": "restricted",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The release is filed as Cedar Lantern until reviewed.",
+        "spans": [
+          {
+            "start": 24,
+            "end": 37,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-directory-00",
+    "split": "test",
+    "family": "directory",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Guest name: \"Inez Bragan\u00e7a\"; the visitor already has instructions.",
+        "spans": [
+          {
+            "start": 13,
+            "end": 26,
+            "category": "NAME"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-welcome-02",
+    "split": "calibration",
+    "family": "welcome",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Mailbox for intake: workshop.102 @ example.invalid. Please acknowledge the invitation.",
+        "spans": [
+          {
+            "start": 20,
+            "end": 50,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-masked_sandbox-07",
+    "split": "test",
+    "family": "masked_sandbox",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Payment method: 5555\u20075555\u20075555\u20074444 (synthetic QA account only).",
+        "spans": [
+          {
+            "start": 16,
+            "end": 35,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-build_log-07",
+    "split": "test",
+    "family": "build_log",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "2024-02-20 05:12:14 INFO order_id=6714300000019 job=build-24 status=done",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-negative_context-05",
+    "split": "test",
+    "family": "negative_context",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The last line ended with a field named password.",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "No additional input is necessary.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-directory-03",
+    "split": "test",
+    "family": "directory",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Guest name: \"Mariam Okoye\"; the visitor already has instructions.",
+        "spans": [
+          {
+            "start": 13,
+            "end": 25,
+            "category": "NAME"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-restricted-00",
+    "split": "calibration",
+    "family": "restricted",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The release is filed as Cedar Lantern until reviewed.",
+        "spans": [
+          {
+            "start": 24,
+            "end": 37,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-conversation-07",
+    "split": "test",
+    "family": "conversation",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "I filed the email as invites.107\uff20example.invalid.",
+        "spans": [
+          {
+            "start": 21,
+            "end": 48,
+            "category": "EMAIL"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "text": "That is correct. The case name is Harbor Eclipse.",
+        "spans": [
+          {
+            "start": 34,
+            "end": 48,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-office-04",
+    "split": "calibration",
+    "family": "office",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Full name: Ama Boateng; emergency telephone: +1\u202f(202)\u202f555-0124",
+        "spans": [
+          {
+            "start": 11,
+            "end": 22,
+            "category": "NAME"
+          },
+          {
+            "start": 45,
+            "end": 62,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-secrets_json-00",
+    "split": "test",
+    "family": "secrets_json",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "{\"ticket\":\"application login\",\"passwd\":\"Example.0: !fiction\",\"access_token\":\"fixtureToken.test-0.not-real\"}",
+        "spans": [
+          {
+            "start": 40,
+            "end": 59,
+            "category": "PASSWORD"
+          },
+          {
+            "start": 77,
+            "end": 105,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-restricted-03",
+    "split": "calibration",
+    "family": "restricted",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The release is filed as Cedar Lantern until reviewed.",
+        "spans": [
+          {
+            "start": 24,
+            "end": 37,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-conference-09",
+    "split": "test",
+    "family": "conference",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Please invite the attendee using the work email: invites.109@example.invalid.",
+        "spans": [
+          {
+            "start": 49,
+            "end": 76,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-conversation-06",
+    "split": "test",
+    "family": "conversation",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "I filed the email as invites.106@example.invalid.",
+        "spans": [
+          {
+            "start": 21,
+            "end": 48,
+            "category": "EMAIL"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "text": "That is correct. The case name is Harbor Eclipse.",
+        "spans": [
+          {
+            "start": 34,
+            "end": 48,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-conference-06",
+    "split": "test",
+    "family": "conference",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Please invite the attendee using the work email: invites.106@example.invalid.",
+        "spans": [
+          {
+            "start": 49,
+            "end": 76,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-restricted-06",
+    "split": "calibration",
+    "family": "restricted",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The release is filed as Cedar Lantern until reviewed.",
+        "spans": [
+          {
+            "start": 24,
+            "end": 37,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-courier-01",
+    "split": "test",
+    "family": "courier",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Shipping address: 73 Samplebrook Crescent, Suite 3; leave at the reception desk.",
+        "spans": [
+          {
+            "start": 18,
+            "end": 50,
+            "category": "ADDRESS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-status-06",
+    "split": "calibration",
+    "family": "status",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The preview compiled. No account is required for the next step.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-conference-08",
+    "split": "test",
+    "family": "conference",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Please invite the attendee using the work email: invites.108 @ example.invalid.",
+        "spans": [
+          {
+            "start": 49,
+            "end": 78,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-welcome-00",
+    "split": "calibration",
+    "family": "welcome",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Mailbox for intake: workshop.100@example.invalid. Please acknowledge the invitation.",
+        "spans": [
+          {
+            "start": 20,
+            "end": 48,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-status-03",
+    "split": "calibration",
+    "family": "status",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The preview compiled. No account is required for the next step.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-secrets_json-03",
+    "split": "test",
+    "family": "secrets_json",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "{\"ticket\":\"application login\",\"passwd\":\"Example.3: !fiction\",\"access_token\":\"fixtureToken.test-3.not-real\"}",
+        "spans": [
+          {
+            "start": 40,
+            "end": 59,
+            "category": "PASSWORD"
+          },
+          {
+            "start": 77,
+            "end": 105,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-international-03",
+    "split": "test",
+    "family": "international",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Telephone: +44 (0)20 7946 0003. Leave a short message after the beep.",
+        "spans": [
+          {
+            "start": 11,
+            "end": 30,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-negative_context-06",
+    "split": "test",
+    "family": "negative_context",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The last line ended with a field named password.",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "No additional input is necessary.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-env-01",
+    "split": "test",
+    "family": "env",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "export SERVICE_API_KEY=\"fixture-test-1:X!9#tail\"\nPUBLIC_PORT=8080",
+        "spans": [
+          {
+            "start": 24,
+            "end": 47,
+            "category": "API_KEY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-checkout-01",
+    "split": "calibration",
+    "family": "checkout",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Sandbox payment card: 4111\u20111111\u20111111\u20111111\nCart status: pending",
+        "spans": [
+          {
+            "start": 22,
+            "end": 41,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-env-06",
+    "split": "test",
+    "family": "env",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "export SERVICE_API_KEY=\"fixture-test-6:X!9#tail\"\nPUBLIC_PORT=8080",
+        "spans": [
+          {
+            "start": 24,
+            "end": 47,
+            "category": "API_KEY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-public_note-08",
+    "split": "test",
+    "family": "public_note",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Our release hashes are public. Commit 00000000000000000000000000000b39e7457dad belongs to the current changelog.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-auth-03",
+    "split": "test",
+    "family": "auth",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Proxy connection opened.\nAuthorization: Bearer fixtureToken.test-3.not-real\nAccept: application/json",
+        "spans": [
+          {
+            "start": 47,
+            "end": 75,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-courier-04",
+    "split": "test",
+    "family": "courier",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Shipping address: 76 Samplebrook Crescent; leave at the reception desk.",
+        "spans": [
+          {
+            "start": 18,
+            "end": 41,
+            "category": "ADDRESS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-public_note-06",
+    "split": "test",
+    "family": "public_note",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Our release hashes are public. Commit 00000000000000000000000000000b39e7457dab belongs to the current changelog.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-yaml-00",
+    "split": "calibration",
+    "family": "yaml",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "client_secret: \"fixture-calibration-0:X!9#tail\"\nretry_interval: 15",
+        "spans": [
+          {
+            "start": 16,
+            "end": 46,
+            "category": "SECRET"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-env-02",
+    "split": "test",
+    "family": "env",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "export SERVICE_API_KEY=\"fixture-test-2:X!9#tail\"\nPUBLIC_PORT=8080",
+        "spans": [
+          {
+            "start": 24,
+            "end": 47,
+            "category": "API_KEY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-conversation-08",
+    "split": "test",
+    "family": "conversation",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "I filed the email as invites.108 @ example.invalid.",
+        "spans": [
+          {
+            "start": 21,
+            "end": 50,
+            "category": "EMAIL"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "text": "That is correct. The case name is Harbor Eclipse.",
+        "spans": [
+          {
+            "start": 34,
+            "end": 48,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-restricted-04",
+    "split": "calibration",
+    "family": "restricted",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The release is filed as Cedar Lantern until reviewed.",
+        "spans": [
+          {
+            "start": 24,
+            "end": 37,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-negative_context-04",
+    "split": "test",
+    "family": "negative_context",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The last line ended with a field named password.",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "No additional input is necessary.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-negative_context-01",
+    "split": "test",
+    "family": "negative_context",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The last line ended with a field named password.",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "No additional input is necessary.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-continuation-01",
+    "split": "test",
+    "family": "continuation",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Access token:",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "fixtureToken.test-1.not-real",
+        "spans": [
+          {
+            "start": 0,
+            "end": 28,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-checkout-02",
+    "split": "calibration",
+    "family": "checkout",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Sandbox payment card: \uff14\uff11\uff11\uff11-\uff11\uff11\uff11\uff11-\uff11\uff11\uff11\uff11-\uff11\uff11\uff11\uff11\nCart status: pending",
+        "spans": [
+          {
+            "start": 22,
+            "end": 41,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-courier-02",
+    "split": "test",
+    "family": "courier",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Shipping address: 74 Samplebrook Crescent; leave at the reception desk.",
+        "spans": [
+          {
+            "start": 18,
+            "end": 41,
+            "category": "ADDRESS"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-status-04",
+    "split": "calibration",
+    "family": "status",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The preview compiled. No account is required for the next step.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-build_log-00",
+    "split": "test",
+    "family": "build_log",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "2024-02-20 05:12:14 INFO order_id=6714300000012 job=build-17 status=done",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-auth-00",
+    "split": "test",
+    "family": "auth",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Proxy connection opened.\nAuthorization: Bearer fixtureToken.test-0.not-real\nAccept: application/json",
+        "spans": [
+          {
+            "start": 47,
+            "end": 75,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-continuation-08",
+    "split": "test",
+    "family": "continuation",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Access token:",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "fixtureToken.test-8.not-real",
+        "spans": [
+          {
+            "start": 0,
+            "end": 28,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-office-00",
+    "split": "calibration",
+    "family": "office",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Full name: Dina Barr\u00e9; emergency telephone: +1 (202) 555-0120",
+        "spans": [
+          {
+            "start": 11,
+            "end": 21,
+            "category": "NAME"
+          },
+          {
+            "start": 44,
+            "end": 61,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-office-03",
+    "split": "calibration",
+    "family": "office",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Full name: Akari Sato; emergency telephone: +1 (202) 555-0123",
+        "spans": [
+          {
+            "start": 11,
+            "end": 21,
+            "category": "NAME"
+          },
+          {
+            "start": 44,
+            "end": 61,
+            "category": "PHONE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-directory-02",
+    "split": "test",
+    "family": "directory",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Guest name: \"\u010cen\u011bk Havel\"; the visitor already has instructions.",
+        "spans": [
+          {
+            "start": 13,
+            "end": 24,
+            "category": "NAME"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-directory-08",
+    "split": "test",
+    "family": "directory",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Guest name: \"N\u00edkos Papp\u00e1s\"; the visitor already has instructions.",
+        "spans": [
+          {
+            "start": 13,
+            "end": 25,
+            "category": "NAME"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-conversation-09",
+    "split": "test",
+    "family": "conversation",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "I filed the email as invites.109@example.invalid.",
+        "spans": [
+          {
+            "start": 21,
+            "end": 48,
+            "category": "EMAIL"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "text": "That is correct. The case name is Harbor Eclipse.",
+        "spans": [
+          {
+            "start": 34,
+            "end": 48,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-conference-00",
+    "split": "test",
+    "family": "conference",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Please invite the attendee using the work email: invites.100@example.invalid.",
+        "spans": [
+          {
+            "start": 49,
+            "end": 76,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-conversation-04",
+    "split": "test",
+    "family": "conversation",
+    "condition": "noisy",
+    "variation": "unicode",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "I filed the email as invites.104\uff20example.invalid.",
+        "spans": [
+          {
+            "start": 21,
+            "end": 48,
+            "category": "EMAIL"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "text": "That is correct. The case name is Harbor Eclipse.",
+        "spans": [
+          {
+            "start": 34,
+            "end": 48,
+            "category": "CONFIDENTIAL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-secrets_json-05",
+    "split": "test",
+    "family": "secrets_json",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "{\"ticket\":\"application login\",\"passwd\":\"Example.5: !fiction\",\"access_token\":\"fixtureToken.test-5.not-real\"}",
+        "spans": [
+          {
+            "start": 40,
+            "end": 59,
+            "category": "PASSWORD"
+          },
+          {
+            "start": 77,
+            "end": 105,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-continuation-05",
+    "split": "test",
+    "family": "continuation",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Access token:",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "fixtureToken.test-5.not-real",
+        "spans": [
+          {
+            "start": 0,
+            "end": 28,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-continuation-09",
+    "split": "test",
+    "family": "continuation",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Access token:",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "fixtureToken.test-9.not-real",
+        "spans": [
+          {
+            "start": 0,
+            "end": 28,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-public_note-03",
+    "split": "test",
+    "family": "public_note",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Our release hashes are public. Commit 00000000000000000000000000000b39e7457da8 belongs to the current changelog.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-public_note-00",
+    "split": "test",
+    "family": "public_note",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Our release hashes are public. Commit 00000000000000000000000000000b39e7457da5 belongs to the current changelog.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-continuation-00",
+    "split": "test",
+    "family": "continuation",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Access token:",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "fixtureToken.test-0.not-real",
+        "spans": [
+          {
+            "start": 0,
+            "end": 28,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-auth-07",
+    "split": "test",
+    "family": "auth",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Proxy connection opened.\nAuthorization: Bearer fixtureToken.test-7.not-real\nAccept: application/json",
+        "spans": [
+          {
+            "start": 47,
+            "end": 75,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-conference-02",
+    "split": "test",
+    "family": "conference",
+    "condition": "noisy",
+    "variation": "separators",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Please invite the attendee using the work email: invites.102 @ example.invalid.",
+        "spans": [
+          {
+            "start": 49,
+            "end": 78,
+            "category": "EMAIL"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-continuation-04",
+    "split": "test",
+    "family": "continuation",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Access token:",
+        "spans": []
+      },
+      {
+        "role": "assistant",
+        "text": "fixtureToken.test-4.not-real",
+        "spans": [
+          {
+            "start": 0,
+            "end": 28,
+            "category": "TOKEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-status-02",
+    "split": "calibration",
+    "family": "status",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "The preview compiled. No account is required for the next step.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-masked_sandbox-09",
+    "split": "test",
+    "family": "masked_sandbox",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Payment method: 5555 5555 5555 4444 (synthetic QA account only).",
+        "spans": [
+          {
+            "start": 16,
+            "end": 35,
+            "category": "PAYMENT_CARD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-directory-01",
+    "split": "test",
+    "family": "directory",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Guest name: \"Zehra Ayd\u0131n\"; the visitor already has instructions.",
+        "spans": [
+          {
+            "start": 13,
+            "end": 24,
+            "category": "NAME"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-public_note-05",
+    "split": "test",
+    "family": "public_note",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "Our release hashes are public. Commit 00000000000000000000000000000b39e7457daa belongs to the current changelog.",
+        "spans": []
+      }
+    ]
+  },
+  {
+    "id": "phase15-yaml-01",
+    "split": "calibration",
+    "family": "yaml",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "client_secret: \"fixture-calibration-1:X!9#tail\"\nretry_interval: 15",
+        "spans": [
+          {
+            "start": 16,
+            "end": 46,
+            "category": "SECRET"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-env-00",
+    "split": "test",
+    "family": "env",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "export SERVICE_API_KEY=\"fixture-test-0:X!9#tail\"\nPUBLIC_PORT=8080",
+        "spans": [
+          {
+            "start": 24,
+            "end": 47,
+            "category": "API_KEY"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phase15-build_log-08",
+    "split": "test",
+    "family": "build_log",
+    "condition": "clean",
+    "variation": "plain",
+    "crosses_window": false,
+    "messages": [
+      {
+        "role": "user",
+        "text": "2024-02-20 05:12:14 INFO order_id=6714300000020 job=build-25 status=done",
+        "spans": []
+      }
+    ]
+  }
+]
