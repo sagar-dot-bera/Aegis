@@ -1,0 +1,111 @@
+{
+  "starting_commit": "8a0438098ccc3c1d163590b8d683b1112f70cda7",
+  "version": "phase2-v1",
+  "seed": 20261208,
+  "datasets": {
+    "routing": {
+      "samples": 40,
+      "sha256": "7ca04bac87029ddea2722cb59a1dff26b948513d26cb8835799a20ee83387e1a"
+    },
+    "privacy": {
+      "samples": 10,
+      "sha256": "6f1464b25133c0be385641b781ad4ca383a4ca5a4b038dc27a9674771d9e2985"
+    }
+  },
+  "config": {
+    "experiment": {
+      "name": "phase2-free-tier-pilot",
+      "max_attempts_per_run": 160,
+      "routing_samples": 40,
+      "privacy_samples": 10,
+      "consistency_samples": 4,
+      "max_attempts_per_request": 2,
+      "project_free_tier_confirmed": true,
+      "pricing_verified_on": "2026-12-11",
+      "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "quotas_source": "https://aistudio.google.com/rate-limit"
+    },
+    "limits": {
+      "daily": 300,
+      "rpm": 30,
+      "tpm": 100000
+    },
+    "generation": {
+      "max_output_tokens": 1024,
+      "temperature": 0.0
+    },
+    "models": {
+      "efficient": {
+        "id": "gemini-3.5-flash-lite",
+        "version": "3.5-flash-lite-07-2026",
+        "free_standard_text": true,
+        "features": [
+          "text_chat",
+          "streaming",
+          "thinking",
+          "structured_output"
+        ],
+        "input_per_million": 0.3,
+        "output_per_million": 2.5,
+        "cached_input_per_million": 0.03
+      },
+      "capable": {
+        "id": "gemini-3.8-flash",
+        "version": "3.0",
+        "free_standard_text": true,
+        "features": [
+          "text_chat",
+          "streaming",
+          "thinking",
+          "structured_output"
+        ],
+        "input_per_million": 0.75,
+        "output_per_million": 3.75,
+        "cached_input_per_million": 0.075,
+        "prices_valid_through": "2026-12-31"
+      }
+    },
+    "calibration": {
+      "strong_thresholds": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "confidence_thresholds": [
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ]
+    }
+  },
+  "planned_first_attempts": {
+    "smoke": 0,
+    "routing": 80,
+    "privacy": 0,
+    "latency": 0,
+    "consistency": 0
+  },
+  "max_attempts_per_session": 80,
+  "max_attempts_including_retries": 80,
+  "hard_pilot_ceiling": 160,
+  "experiment_allocations": {
+    "smoke": 10,
+    "routing": 80,
+    "privacy": 30,
+    "latency": 20,
+    "consistency": 20
+  },
+  "planning_token_reservations_first_attempts": 97304,
+  "planned_zero_attempt_controls": 0,
+  "estimated_actual_expenditure_usd": 0
+}

@@ -3,6 +3,7 @@
 import asyncio
 from collections.abc import AsyncGenerator
 from contextlib import aclosing, asynccontextmanager, suppress
+from dataclasses import replace
 
 from aegis.application.ports import AuditStore, EntityVault, Provider
 from aegis.application.privacy import (
@@ -14,6 +15,7 @@ from aegis.application.privacy import (
     restore_response,
 )
 from aegis.application.stream_reconstruction import StreamReconstructor
+from aegis.application.timing import measure
 from aegis.domain.contracts import (
     InferenceRequest,
     InferenceResponse,
@@ -116,8 +118,9 @@ class GuardedExecutor:
                 await self._record(context, "outbound_failure")
                 raise
             await self._record(context, "outbound_success")
-            restored = await restore_response(context, result.content, self._vault)
-            return InferenceResponse(result.model, restored, result.usage)
+            with measure("reconstruction_ms"):
+                restored = await restore_response(context, result.content, self._vault)
+            return replace(result, content=restored)
 
     async def stream(
         self,
@@ -138,16 +141,18 @@ class GuardedExecutor:
                 async with aclosing(provider.stream(prepared.request)) as events:
                     async for event in events:
                         if event.kind == "content":
-                            content = await reconstructor.push(event.content)
+                            with measure("reconstruction_ms"):
+                                content = await reconstructor.push(event.content)
                             if content:
                                 yield StreamEvent("content", content)
                         elif event.kind == "done":
-                            content = await reconstructor.finish()
+                            with measure("reconstruction_ms"):
+                                content = await reconstructor.finish()
                             if content:
                                 yield StreamEvent("content", content)
                             await self._record(context, "outbound_success")
                             completed = True
-                            yield StreamEvent("done", usage=event.usage)
+                            yield event
                             return
                         else:
                             raise PrivacyError("Unsupported stream event")

@@ -2,6 +2,134 @@
 
 Early prototype of a self-hosted privacy-aware inference gateway. Text requests can be forwarded through configured OpenAI-compatible providers after local privacy processing and destination authorization.
 
+## What is Aegis?
+
+Aegis is a gateway that sits between an application and one or more hosted AI
+providers. It lets an organization keep privacy decisions in infrastructure it
+controls while still using external inference services. Aegis is designed for
+text chat and inference requests, not as a complete replacement for a provider
+API or a guarantee that sensitive information can never be disclosed.
+
+Typical uses include:
+
+- Putting one privacy and authorization boundary in front of several AI providers.
+- Redacting, tokenizing, blocking, or restricting requests that contain detected
+  personal or confidential information.
+- Routing requests between configured models based on privacy eligibility,
+  capability, price weights, or the local complexity classifier.
+- Exposing an OpenAI-compatible subset so existing clients can use a configured
+  Aegis model alias with limited integration work.
+- Keeping a small local audit trail of routing and outbound-attempt metadata
+  without storing prompts, credentials, or model output in that audit trail.
+
+## How it works
+
+For each authenticated inference request, Aegis follows this general flow:
+
+1. **Validate the request.** The gateway accepts the documented text-message
+   subset, rejects unknown or unsupported fields, and assigns a request ID.
+2. **Analyze locally.** The local Horizon privacy model, deterministic Presidio
+   recognizers, Unicode/text normalization, and—when enabled—the Tamarillo
+   complexity classifier inspect the request before it is sent anywhere.
+3. **Apply policy.** Detected categories are mapped to configured actions such
+   as `allow`, `redact`, `tokenize`, `local_only`, or `block`. The strongest
+   overlapping action wins, and destination allowlists are checked for every
+   provider attempt.
+4. **Select an eligible destination.** Switchyard can choose between capable
+   and efficient model tiers. Alternatively, `lowest_cost` orders eligible
+   providers using configured price weights. A provider is excluded when it is
+   not authorized, does not support the requested roles, or cannot stream when
+   streaming was requested.
+5. **Forward the protected request.** Only the policy-approved representation
+   is sent to the selected OpenAI-compatible provider. Aegis supports a
+   constrained response and streaming format and can fall back before output is
+   emitted when the configured retry/fallback policy allows it.
+6. **Record operational results.** Optional process-local metrics expose request
+   outcomes and timing. Optional SQLite auditing records fixed metadata such as
+   request IDs and event names; it does not record prompt contents or outputs.
+
+The privacy model is probabilistic. A detector can miss sensitive content, so
+explicit sensitivity labels and conservative policy settings are still needed
+for confidential workflows. Normalization is used for analysis while edits are
+mapped back to the original text so outbound redaction and tokenization preserve
+message offsets.
+
+## How people can use it
+
+### 1. Run it locally for development
+
+Install Python 3.13 and [uv](https://docs.astral.sh/uv/), download the pinned
+local models, configure a gateway key and a provider, then start the service:
+
+```bash
+uv sync --dev
+uv run python scripts/download_model.py
+uv run aegis
+```
+
+Copy [aegis.example.toml](aegis.example.toml) to `aegis.toml` and replace the
+placeholder values. Keep real keys in environment variables or a secret
+manager. The server binds to localhost by default. Use `/health` for process
+liveness and `/ready` for local model/configuration readiness.
+
+Then call the gateway using the configured alias:
+
+```bash
+curl http://127.0.0.1:8000/v1/inference \
+  -H "Authorization: Bearer $AEGIS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"auto","messages":[{"role":"user","content":"Hello"}]}'
+```
+
+Use non-sensitive prompts while testing. The complete request and response
+contract is in [doc/api.md](doc/api.md).
+
+### 2. Put it in front of an existing application
+
+Configure the application to send its text requests to Aegis instead of directly
+to a provider. Register one or more provider adapters, expose only the model
+aliases clients are allowed to use, and set the global privacy action and
+destination allowlist explicitly. Clients can use `POST /v1/inference`, the
+supported subset of `POST /v1/chat/completions`, and authenticated
+`GET /v1/models`.
+
+For content that is confidential even when no detector recognizes it, clients
+can send `sensitivity: "confidential"`; this restricts the request to configured
+private destinations. `sensitivity: "restricted"` blocks the request. These
+labels only add restrictions and cannot weaken the configured policy.
+
+### 3. Deploy it as a private service
+
+Build the supplied container, inject configuration at runtime, and publish port
+8000 only through a trusted network or reverse proxy with TLS:
+
+```bash
+docker build -t aegis .
+docker run --rm -p 127.0.0.1:8000:8000 \
+  --env-file .env \
+  -v "$(pwd)/aegis.toml:/app/aegis.toml:ro" \
+  aegis
+```
+
+For production, mount durable storage if `AEGIS_AUDIT_DB` is enabled, set a
+reverse-proxy body limit, use a shared rate limiter for multiple replicas, and
+keep the previous image available for rollback. The detailed deployment and
+troubleshooting guidance is in [doc/operations.md](doc/operations.md).
+
+## Current status and validation
+
+Aegis is an early prototype and its API may change before V1. The Phase 1
+offline validation measured a hybrid detection F1 of 92.02% and 113 automated
+tests in its documented environment, but those figures are historical and are
+not a production accuracy or availability guarantee. Reproduce the baseline
+before comparing changes. [doc/validation_phase_1_5.md](doc/validation_phase_1_5.md)
+describes the next validation and optimization work: stronger normalization and
+credential/financial detection, fresh held-out evaluation data, local inference
+profiling, ONNX/window-batching experiments, and concurrent resource tuning.
+
+Do not treat the validation dataset as an untouched final evaluation set, and do
+not send real secrets or personal data to the sample scripts or test providers.
+
 Install Python 3.13 and [uv](https://docs.astral.sh/uv/), then run `uv sync --dev` and `uv run aegis`. Configure the client key using the file or the `AEGIS_API_KEY` environment variable; do not commit it. The server binds to localhost by default. `/health` reports process liveness, while `/ready` indicates whether inference is usable. The preliminary `POST /v1/inference` requires `Authorization: Bearer <key>` and rejects unknown fields. Its contract may change after the feasibility gate.
 
 `cost_mode = "token_estimate"` optionally ranks eligible models using configured per-million input and output prices. Input tokens are approximated as UTF-8 bytes plus eight tokens per message; output tokens use `estimated_output_tokens`. This is not provider billing or a guaranteed context-window bound: provider tokenization and formatting vary. Models with incomplete pricing sort after priced models; if all prices are unknown their order is deterministic. The default `price_weight` mode retains the existing ranking. Set `context_window` on each provider to filter clearly oversized estimates in token-estimate mode.

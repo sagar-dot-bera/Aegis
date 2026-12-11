@@ -1,0 +1,1670 @@
+{
+  "classifier": [
+    {
+      "task_id": "classification_1",
+      "category": "classification",
+      "split": "calibration",
+      "distribution": {
+        "strong": 0.4668923318386078,
+        "moderate": 0.2880265414714813,
+        "weak": 0.2450810670852661
+      },
+      "confidence": 0.4668923318386078,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 49.47039997205138,
+      "components_ms": {
+        "native_queue_wait_ms": 3.1993999728001654,
+        "tamarillo_onnx_ms": 14.960600004997104,
+        "classification_wall_ms": 21.118000033311546,
+        "horizon_onnx_ms": 40.331500000320375,
+        "privacy_detection_ms": 48.98869997123256,
+        "policy_evaluation_ms": 0.008000002708286047,
+        "sanitization_ms": 0.056100019719451666
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Label as bug, billing, or feature. Reply with the label only. \u201cExport crashes when I select the Spanish locale.\u201d"
+        }
+      ],
+      "prompt_chars": 112
+    },
+    {
+      "task_id": "classification_2",
+      "category": "classification",
+      "split": "validation",
+      "distribution": {
+        "strong": 0.16617417335510254,
+        "moderate": 0.4433738887310028,
+        "weak": 0.39045193791389465
+      },
+      "confidence": 0.4433738887310028,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 46.90040001878515,
+      "components_ms": {
+        "native_queue_wait_ms": 0.6136000156402588,
+        "tamarillo_onnx_ms": 13.186600001063198,
+        "classification_wall_ms": 13.919899996835738,
+        "horizon_onnx_ms": 44.74909999407828,
+        "privacy_detection_ms": 46.659499988891184,
+        "policy_evaluation_ms": 0.00700005330145359,
+        "sanitization_ms": 0.04600000102072954
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Label as request, refusal, or acceptance. Reply with the label only. \u201cI can't cover Friday even though I could swap Saturday.\u201d"
+        }
+      ],
+      "prompt_chars": 126
+    },
+    {
+      "task_id": "classification_3",
+      "category": "classification",
+      "split": "test",
+      "distribution": {
+        "strong": 0.25513240694999695,
+        "moderate": 0.27924153208732605,
+        "weak": 0.4656260013580322
+      },
+      "confidence": 0.4656260013580322,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 53.48440003581345,
+      "components_ms": {
+        "native_queue_wait_ms": 1.1146999313496053,
+        "tamarillo_onnx_ms": 16.26190001843497,
+        "classification_wall_ms": 17.55869999760762,
+        "horizon_onnx_ms": 51.64869996951893,
+        "privacy_detection_ms": 53.261500026565045,
+        "policy_evaluation_ms": 0.004499976057559252,
+        "sanitization_ms": 0.04210002953186631
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Classify the decision as approved, rejected, or deferred. Reply with the label only. The committee liked the prototype but voted to reconsider it in March, without approving spend."
+        }
+      ],
+      "prompt_chars": 180
+    },
+    {
+      "task_id": "classification_4",
+      "category": "classification",
+      "split": "calibration",
+      "distribution": {
+        "strong": 0.33807528018951416,
+        "moderate": 0.32956281304359436,
+        "weak": 0.3323618471622467
+      },
+      "confidence": 0.33807528018951416,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 45.660699950531125,
+      "components_ms": {
+        "native_queue_wait_ms": 0.6248001009225845,
+        "tamarillo_onnx_ms": 12.530400010291487,
+        "classification_wall_ms": 13.21890001418069,
+        "horizon_onnx_ms": 43.80630003288388,
+        "privacy_detection_ms": 45.43890000786632,
+        "policy_evaluation_ms": 0.004600035026669502,
+        "sanitization_ms": 0.042899977415800095
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Classify as assertion, question, or command. Reply with the label only. \u201cPlease shut the valve before leaving.\u201d"
+        }
+      ],
+      "prompt_chars": 111
+    },
+    {
+      "task_id": "classification_5",
+      "category": "classification",
+      "split": "test",
+      "distribution": {
+        "strong": 0.2828071415424347,
+        "moderate": 0.3470143973827362,
+        "weak": 0.3701784312725067
+      },
+      "confidence": 0.3701784312725067,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 48.16519998712465,
+      "components_ms": {
+        "native_queue_wait_ms": 0.37859997246414423,
+        "tamarillo_onnx_ms": 15.00280003529042,
+        "classification_wall_ms": 15.806799987331033,
+        "horizon_onnx_ms": 46.23949999222532,
+        "privacy_detection_ms": 47.95239999657497,
+        "policy_evaluation_ms": 0.004800036549568176,
+        "sanitization_ms": 0.04280003486201167
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Label the sentiment toward the product as positive, negative, or mixed. Reply only with the label. The camera is astonishing, but the battery fails before lunch."
+        }
+      ],
+      "prompt_chars": 161
+    },
+    {
+      "task_id": "extraction_1",
+      "category": "extraction",
+      "split": "calibration",
+      "distribution": {
+        "strong": 0.5167346596717834,
+        "moderate": 0.3411920666694641,
+        "weak": 0.14207328855991364
+      },
+      "confidence": 0.5167346596717834,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 53.21919999551028,
+      "components_ms": {
+        "native_queue_wait_ms": 0.505999953020364,
+        "tamarillo_onnx_ms": 12.677100021392107,
+        "classification_wall_ms": 13.596300035715103,
+        "horizon_onnx_ms": 47.48700000345707,
+        "privacy_detection_ms": 49.22360001364723,
+        "policy_evaluation_ms": 0.020900042727589607,
+        "sanitization_ms": 0.05070003680884838
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Return a JSON object with city and gate, both strings: The train to fictional[REDACTED] leaves from gate C7."
+        }
+      ],
+      "prompt_chars": 106
+    },
+    {
+      "task_id": "extraction_2",
+      "category": "extraction",
+      "split": "validation",
+      "distribution": {
+        "strong": 0.7225567102432251,
+        "moderate": 0.20450922846794128,
+        "weak": 0.07293406128883362
+      },
+      "confidence": 0.7225567102432251,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 52.11419996339828,
+      "components_ms": {
+        "native_queue_wait_ms": 0.5080000846646726,
+        "tamarillo_onnx_ms": 18.342700030189008,
+        "classification_wall_ms": 19.500299997162074,
+        "horizon_onnx_ms": 49.193200014997274,
+        "privacy_detection_ms": 51.0323999915272,
+        "policy_evaluation_ms": 0.004699977580457926,
+        "sanitization_ms": 0.04529999569058418
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Return JSON fields item (string), quantity (integer), and delivered (boolean). Invoice: three lanterns are still awaiting delivery."
+        }
+      ],
+      "prompt_chars": 131
+    },
+    {
+      "task_id": "extraction_3",
+      "category": "extraction",
+      "split": "test",
+      "distribution": {
+        "strong": 0.689411997795105,
+        "moderate": 0.20430858433246613,
+        "weak": 0.1062794104218483
+      },
+      "confidence": 0.689411997795105,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 93.50610000547022,
+      "components_ms": {
+        "native_queue_wait_ms": 0.6855000392533839,
+        "tamarillo_onnx_ms": 20.08620003471151,
+        "classification_wall_ms": 20.8180999616161,
+        "horizon_onnx_ms": 90.39599995594472,
+        "privacy_detection_ms": 92.31929999077693,
+        "policy_evaluation_ms": 0.028699985705316067,
+        "sanitization_ms": 0.05779997445642948
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Return only JSON fields startup and shutdown as HH:MM strings. Clock line: scheduled start [REDACTED]:30, actual start [REDACTED]:[REDACTED]2, planned stop 1[REDACTED]:00, actual stop [REDACTED]:57. Use actual events."
+        }
+      ],
+      "prompt_chars": 175
+    },
+    {
+      "task_id": "extraction_4",
+      "category": "extraction",
+      "split": "calibration",
+      "distribution": {
+        "strong": 0.41083741188049316,
+        "moderate": 0.3647401034832001,
+        "weak": 0.22442249953746796
+      },
+      "confidence": 0.41083741188049316,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 56.310699961613864,
+      "components_ms": {
+        "native_queue_wait_ms": 0.574599951505661,
+        "tamarillo_onnx_ms": 16.078699962235987,
+        "classification_wall_ms": 16.86929998686537,
+        "horizon_onnx_ms": 54.41819998668507,
+        "privacy_detection_ms": 56.07470002723858,
+        "policy_evaluation_ms": 0.016300007700920105,
+        "sanitization_ms": 0.05000003147870302
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Return JSON with vendor and final_total (number). The draft quote from[REDACTED] was 90. The signed replacement quote from Alder Works is 108."
+        }
+      ],
+      "prompt_chars": 143
+    },
+    {
+      "task_id": "extraction_5",
+      "category": "extraction",
+      "split": "test",
+      "distribution": {
+        "strong": 0.5593031644821167,
+        "moderate": 0.2862494885921478,
+        "weak": 0.15444733202457428
+      },
+      "confidence": 0.5593031644821167,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 60.75619999319315,
+      "components_ms": {
+        "native_queue_wait_ms": 0.40749990148469806,
+        "tamarillo_onnx_ms": 16.12699998077005,
+        "classification_wall_ms": 17.00590003747493,
+        "horizon_onnx_ms": 58.3236999809742,
+        "privacy_detection_ms": 59.79209998622537,
+        "policy_evaluation_ms": 0.004900037311017513,
+        "sanitization_ms": 0.04380004247650504
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Return JSON with title and renewal_days (integer). Contract Fable: 60 days. Amendment to Fable replaces 60 with 45; unrelated contract Spindle uses 30."
+        }
+      ],
+      "prompt_chars": 151
+    },
+    {
+      "task_id": "summarization_1",
+      "category": "summarization",
+      "split": "calibration",
+      "distribution": {
+        "strong": 0.1626707762479782,
+        "moderate": 0.3064003586769104,
+        "weak": 0.530928909778595
+      },
+      "confidence": 0.530928909778595,
+      "selected_tier": "efficient",
+      "selected_model": "gemini-3.5-flash-lite",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 45.022199978120625,
+      "components_ms": {
+        "native_queue_wait_ms": 0.5542000872083008,
+        "tamarillo_onnx_ms": 12.78190000448376,
+        "classification_wall_ms": 13.39970005210489,
+        "horizon_onnx_ms": 42.39750001579523,
+        "privacy_detection_ms": 43.90449996571988,
+        "policy_evaluation_ms": 0.004200031980872154,
+        "sanitization_ms": 0.04299997817724943
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Summarize faithfully in one sentence: The public garden opens Monday after a two-week closure to repair the irrigation system."
+        }
+      ],
+      "prompt_chars": 126
+    },
+    {
+      "task_id": "summarization_2",
+      "category": "summarization",
+      "split": "validation",
+      "distribution": {
+        "strong": 0.21657557785511017,
+        "moderate": 0.3835126459598541,
+        "weak": 0.3999117910861969
+      },
+      "confidence": 0.3999117910861969,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 41.7876000283286,
+      "components_ms": {
+        "native_queue_wait_ms": 0.6224000826478004,
+        "tamarillo_onnx_ms": 13.938700023572892,
+        "classification_wall_ms": 14.956299972254783,
+        "horizon_onnx_ms": 40.00739997718483,
+        "privacy_detection_ms": 41.569699998945,
+        "policy_evaluation_ms": 0.005300040356814861,
+        "sanitization_ms": 0.04420004552230239
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Summarize faithfully in one sentence: The observatory cancelled Friday tours because clouds reduced visibility, but Saturday tours are still scheduled."
+        }
+      ],
+      "prompt_chars": 151
+    },
+    {
+      "task_id": "summarization_3",
+      "category": "summarization",
+      "split": "test",
+      "distribution": {
+        "strong": 0.44213879108428955,
+        "moderate": 0.36964401602745056,
+        "weak": 0.1882171481847763
+      },
+      "confidence": 0.44213879108428955,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 44.505099998787045,
+      "components_ms": {
+        "native_queue_wait_ms": 0.6382999708876014,
+        "tamarillo_onnx_ms": 14.832899963948876,
+        "classification_wall_ms": 15.530800039414316,
+        "horizon_onnx_ms": 42.69740002928302,
+        "privacy_detection_ms": 44.280000030994415,
+        "policy_evaluation_ms": 0.020000035874545574,
+        "sanitization_ms": 0.04900002386420965
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Summarize faithfully in one sentence: The committee selected option[REDACTED] instead of[REDACTED] because it costs less, even though[REDACTED] would be ready sooner."
+        }
+      ],
+      "prompt_chars": 150
+    },
+    {
+      "task_id": "summarization_4",
+      "category": "summarization",
+      "split": "calibration",
+      "distribution": {
+        "strong": 0.21536841988563538,
+        "moderate": 0.4115346670150757,
+        "weak": 0.37309691309928894
+      },
+      "confidence": 0.4115346670150757,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 49.34779996983707,
+      "components_ms": {
+        "native_queue_wait_ms": 0.42530003702268004,
+        "tamarillo_onnx_ms": 15.526899951510131,
+        "classification_wall_ms": 16.41029998427257,
+        "horizon_onnx_ms": 47.42000001715496,
+        "privacy_detection_ms": 49.126400030218065,
+        "policy_evaluation_ms": 0.004999979864805937,
+        "sanitization_ms": 0.04429998807609081
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Summarize faithfully in one sentence: The fictional Lark ferry moved to the east dock while the south dock is dredged; ticket prices and schedules are unchanged."
+        }
+      ],
+      "prompt_chars": 161
+    },
+    {
+      "task_id": "summarization_5",
+      "category": "summarization",
+      "split": "test",
+      "distribution": {
+        "strong": 0.20060205459594727,
+        "moderate": 0.41057056188583374,
+        "weak": 0.3888273537158966
+      },
+      "confidence": 0.41057056188583374,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 48.56089997338131,
+      "components_ms": {
+        "native_queue_wait_ms": 0.569600029848516,
+        "tamarillo_onnx_ms": 14.276000030804425,
+        "classification_wall_ms": 15.22499998100102,
+        "horizon_onnx_ms": 46.62740003550425,
+        "privacy_detection_ms": 48.352800018619746,
+        "policy_evaluation_ms": 0.004600035026669502,
+        "sanitization_ms": 0.042000028770416975
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Summarize faithfully in one sentence: The potters' event moved indoors because of rain; outdoor demonstrations are cancelled, but workshop reservations remain valid."
+        }
+      ],
+      "prompt_chars": 165
+    },
+    {
+      "task_id": "question_answering_1",
+      "category": "question_answering",
+      "split": "calibration",
+      "distribution": {
+        "strong": 0.23011645674705505,
+        "moderate": 0.3607727587223053,
+        "weak": 0.40911078453063965
+      },
+      "confidence": 0.40911078453063965,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 42.6863000029698,
+      "components_ms": {
+        "native_queue_wait_ms": 0.3872000379487872,
+        "tamarillo_onnx_ms": 14.701100008096546,
+        "classification_wall_ms": 15.5763000366278,
+        "horizon_onnx_ms": 40.93629994895309,
+        "privacy_detection_ms": 42.466500017326325,
+        "policy_evaluation_ms": 0.005200039595365524,
+        "sanitization_ms": 0.04600000102072954
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "From the passage only, name the instrument carried by the scout. A scout carried a compass. The keeper held a brass bell."
+        }
+      ],
+      "prompt_chars": 121
+    },
+    {
+      "task_id": "question_answering_2",
+      "category": "question_answering",
+      "split": "validation",
+      "distribution": {
+        "strong": 0.22696198523044586,
+        "moderate": 0.43321576714515686,
+        "weak": 0.3398222327232361
+      },
+      "confidence": 0.43321576714515686,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 62.416200002189726,
+      "components_ms": {
+        "native_queue_wait_ms": 0.6053000106476247,
+        "tamarillo_onnx_ms": 19.90229997318238,
+        "classification_wall_ms": 20.702100009657443,
+        "horizon_onnx_ms": 60.56240003090352,
+        "privacy_detection_ms": 62.204600020777434,
+        "policy_evaluation_ms": 0.005200039595365524,
+        "sanitization_ms": 0.04390004323795438
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Name just the location: In a fictional museum, the owl is in Gallery H, the compass in Gallery C, and the map was moved from Gallery H to Gallery M. Where is the map now?"
+        }
+      ],
+      "prompt_chars": 170
+    },
+    {
+      "task_id": "question_answering_3",
+      "category": "question_answering",
+      "split": "test",
+      "distribution": {
+        "strong": 0.43325331807136536,
+        "moderate": 0.26550379395484924,
+        "weak": 0.3012429475784302
+      },
+      "confidence": 0.43325331807136536,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 62.937599956057966,
+      "components_ms": {
+        "native_queue_wait_ms": 0.42830000165849924,
+        "tamarillo_onnx_ms": 18.196399963926524,
+        "classification_wall_ms": 19.151800021063536,
+        "horizon_onnx_ms": 61.18140002945438,
+        "privacy_detection_ms": 62.68329999875277,
+        "policy_evaluation_ms": 0.021300045773386955,
+        "sanitization_ms": 0.05420000525191426
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "From this rule, answer with the weekday: Packages received after 1[REDACTED]:00 dispatch the next business day. Saturday and Sunday are not business days. A package arrives Friday at 1[REDACTED]:30."
+        }
+      ],
+      "prompt_chars": 180
+    },
+    {
+      "task_id": "question_answering_4",
+      "category": "question_answering",
+      "split": "calibration",
+      "distribution": {
+        "strong": 0.3950001299381256,
+        "moderate": 0.34249550104141235,
+        "weak": 0.26250436902046204
+      },
+      "confidence": 0.3950001299381256,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 57.32080002781004,
+      "components_ms": {
+        "native_queue_wait_ms": 0.6760999676771462,
+        "tamarillo_onnx_ms": 18.53789994493127,
+        "classification_wall_ms": 19.285599992144853,
+        "horizon_onnx_ms": 55.072100018151104,
+        "privacy_detection_ms": 57.044000015594065,
+        "policy_evaluation_ms": 0.004799978341907263,
+        "sanitization_ms": 0.05720002809539437
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Answer only with a location. The ember box is to the left of the silver box. The glass box is to the right of the silver box. What box is in the middle?"
+        }
+      ],
+      "prompt_chars": 152
+    },
+    {
+      "task_id": "question_answering_5",
+      "category": "question_answering",
+      "split": "test",
+      "distribution": {
+        "strong": 0.2067033350467682,
+        "moderate": 0.41215476393699646,
+        "weak": 0.38114193081855774
+      },
+      "confidence": 0.41215476393699646,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 73.61490000039339,
+      "components_ms": {
+        "native_queue_wait_ms": 0.4392999690026045,
+        "tamarillo_onnx_ms": 18.792400020174682,
+        "classification_wall_ms": 19.701400015037507,
+        "horizon_onnx_ms": 71.66389998747036,
+        "privacy_detection_ms": 73.37399997049943,
+        "policy_evaluation_ms": 0.005100038833916187,
+        "sanitization_ms": 0.048200017772614956
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Answer only YES or NO. Anyone with a blue pass or a staff badge can enter, except that a booking is required after 18:00. Can a staff member without a booking enter at 18:15?"
+        }
+      ],
+      "prompt_chars": 174
+    },
+    {
+      "task_id": "mathematical_reasoning_1",
+      "category": "mathematical_reasoning",
+      "split": "calibration",
+      "distribution": {
+        "strong": 0.74269038438797,
+        "moderate": 0.17342831194400787,
+        "weak": 0.08388128876686096
+      },
+      "confidence": 0.74269038438797,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 108.65619999822229,
+      "components_ms": {
+        "native_queue_wait_ms": 0.6807000027038157,
+        "tamarillo_onnx_ms": 29.600300011225045,
+        "classification_wall_ms": 30.75659996829927,
+        "horizon_onnx_ms": 105.36139999749139,
+        "privacy_detection_ms": 107.5433999649249,
+        "policy_evaluation_ms": 0.019899976905435324,
+        "sanitization_ms": 0.04850002005696297
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "[REDACTED] ordered one chicken meal that costs $12, 5 packs of milk that costs $3 each, 4 apples that cost $1.50 each, and some boxes of pizza.[REDACTED] paid a total of $50. How many boxes of pizza did[REDACTED] order if each box costs $8.50? Reply with only the number."
+        }
+      ],
+      "prompt_chars": 258
+    },
+    {
+      "task_id": "mathematical_reasoning_2",
+      "category": "mathematical_reasoning",
+      "split": "validation",
+      "distribution": {
+        "strong": 0.26823654770851135,
+        "moderate": 0.4098804295063019,
+        "weak": 0.32188302278518677
+      },
+      "confidence": 0.4098804295063019,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 109.16190000716597,
+      "components_ms": {
+        "native_queue_wait_ms": 0.6559999310411513,
+        "tamarillo_onnx_ms": 39.66690000379458,
+        "classification_wall_ms": 40.878100029658526,
+        "horizon_onnx_ms": 106.96659999666736,
+        "privacy_detection_ms": 108.92510000849143,
+        "policy_evaluation_ms": 0.020299979951232672,
+        "sanitization_ms": 0.05000003147870302
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "[REDACTED] likes to have a glass of water with breakfast, lunch and dinner.  Finally, he has one before he goes to bed as well. [REDACTED] does this every weekday, but on the weekends he likes to relax and have a soda with dinner instead.  How many glasses of water does[REDACTED] drink in a week? Reply with only the number."
+        }
+      ],
+      "prompt_chars": 309
+    },
+    {
+      "task_id": "mathematical_reasoning_3",
+      "category": "mathematical_reasoning",
+      "split": "test",
+      "distribution": {
+        "strong": 0.8290005922317505,
+        "moderate": 0.1111951619386673,
+        "weak": 0.05980424955487251
+      },
+      "confidence": 0.8290005922317505,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 47.398599970620126,
+      "components_ms": {
+        "native_queue_wait_ms": 0.36130001535639167,
+        "tamarillo_onnx_ms": 13.522299996111542,
+        "classification_wall_ms": 14.433200005441904,
+        "horizon_onnx_ms": 45.1137000345625,
+        "privacy_detection_ms": 46.50210001273081,
+        "policy_evaluation_ms": 0.004400033503770828,
+        "sanitization_ms": 0.04469999112188816
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Count the length-6 binary strings with exactly two 1s and no adjacent 1s. Reply with only the count."
+        }
+      ],
+      "prompt_chars": 100
+    },
+    {
+      "task_id": "mathematical_reasoning_4",
+      "category": "mathematical_reasoning",
+      "split": "calibration",
+      "distribution": {
+        "strong": 0.4648772180080414,
+        "moderate": 0.361067533493042,
+        "weak": 0.17405523359775543
+      },
+      "confidence": 0.4648772180080414,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 116.93620000733063,
+      "components_ms": {
+        "native_queue_wait_ms": 0.46630005817860365,
+        "tamarillo_onnx_ms": 37.329699960537255,
+        "classification_wall_ms": 38.52460003690794,
+        "horizon_onnx_ms": 114.78709999937564,
+        "privacy_detection_ms": 116.69809999875724,
+        "policy_evaluation_ms": 0.016900012269616127,
+        "sanitization_ms": 0.05030003376305103
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "[REDACTED] is making soup for his family for dinner. He has a pot with enough soup to fill four adult's bowls or eight child's bowls. He is an adult and will be eating with his adult wife and their two children. If everyone eats one bowl at a meal, how many times will each child be able to have a bowl of soup for lunch from the leftover soup? Reply with only the number."
+        }
+      ],
+      "prompt_chars": 368
+    },
+    {
+      "task_id": "mathematical_reasoning_5",
+      "category": "mathematical_reasoning",
+      "split": "test",
+      "distribution": {
+        "strong": 0.8836945295333862,
+        "moderate": 0.08055191487073898,
+        "weak": 0.035753510892391205
+      },
+      "confidence": 0.8836945295333862,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 50.78449996653944,
+      "components_ms": {
+        "native_queue_wait_ms": 0.5913000204600394,
+        "tamarillo_onnx_ms": 15.414900030009449,
+        "classification_wall_ms": 16.37609995668754,
+        "horizon_onnx_ms": 47.98019997542724,
+        "privacy_detection_ms": 49.59980002604425,
+        "policy_evaluation_ms": 0.004799978341907263,
+        "sanitization_ms": 0.042300031054764986
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "A jar has four red and six blue beads. Draw two without replacement. Give the probability of different colors as a reduced fraction, without explanation."
+        }
+      ],
+      "prompt_chars": 153
+    },
+    {
+      "task_id": "coding_debugging_1",
+      "category": "coding_debugging",
+      "split": "calibration",
+      "distribution": {
+        "strong": 0.5121846795082092,
+        "moderate": 0.32350268959999084,
+        "weak": 0.16431261599063873
+      },
+      "confidence": 0.5121846795082092,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 45.26990000158548,
+      "components_ms": {
+        "native_queue_wait_ms": 0.5178999854251742,
+        "tamarillo_onnx_ms": 13.128599966876209,
+        "classification_wall_ms": 13.939699972979724,
+        "horizon_onnx_ms": 42.474000016227365,
+        "privacy_detection_ms": 44.09739997936413,
+        "policy_evaluation_ms": 0.004500034265220165,
+        "sanitization_ms": 0.045599997974932194
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Python: what single value does range(2, 9, 3)[-1] return? Answer only with the value."
+        }
+      ],
+      "prompt_chars": 85
+    },
+    {
+      "task_id": "coding_debugging_2",
+      "category": "coding_debugging",
+      "split": "validation",
+      "distribution": {
+        "strong": 0.6258202195167542,
+        "moderate": 0.25509679317474365,
+        "weak": 0.11908300220966339
+      },
+      "confidence": 0.6258202195167542,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 46.1551999906078,
+      "components_ms": {
+        "native_queue_wait_ms": 0.5469999741762877,
+        "tamarillo_onnx_ms": 15.729000035207719,
+        "classification_wall_ms": 16.35410002199933,
+        "horizon_onnx_ms": 43.5606999672018,
+        "privacy_detection_ms": 45.043200021609664,
+        "policy_evaluation_ms": 0.004799978341907263,
+        "sanitization_ms": 0.043899985030293465
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Python: What output does print('-'.join(sorted({'r','t','a'}))) produce? Reply with the printed line only."
+        }
+      ],
+      "prompt_chars": 106
+    },
+    {
+      "task_id": "coding_debugging_3",
+      "category": "coding_debugging",
+      "split": "test",
+      "distribution": {
+        "strong": 0.6917354464530945,
+        "moderate": 0.2247786968946457,
+        "weak": 0.08348588645458221
+      },
+      "confidence": 0.6917354464530945,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 65.76049997238442,
+      "components_ms": {
+        "native_queue_wait_ms": 0.4965999978594482,
+        "tamarillo_onnx_ms": 21.525299991481006,
+        "classification_wall_ms": 22.50700001604855,
+        "horizon_onnx_ms": 62.87879997398704,
+        "privacy_detection_ms": 64.61419997503981,
+        "policy_evaluation_ms": 0.004400033503770828,
+        "sanitization_ms": 0.04729995271191001
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Python: a loop returns after testing the first item even when it doesn't match. A final `return False` is indented INSIDE the loop. Should this statement be inside or outside the loop? Reply only INSIDE or OUTSIDE."
+        }
+      ],
+      "prompt_chars": 214
+    },
+    {
+      "task_id": "coding_debugging_4",
+      "category": "coding_debugging",
+      "split": "calibration",
+      "distribution": {
+        "strong": 0.6464056372642517,
+        "moderate": 0.25712692737579346,
+        "weak": 0.09646747261285782
+      },
+      "confidence": 0.6464056372642517,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 56.59379996359348,
+      "components_ms": {
+        "native_queue_wait_ms": 0.5834000185132027,
+        "tamarillo_onnx_ms": 15.404799953103065,
+        "classification_wall_ms": 16.04879996739328,
+        "horizon_onnx_ms": 53.941400023177266,
+        "privacy_detection_ms": 55.5676999501884,
+        "policy_evaluation_ms": 0.004399975296109915,
+        "sanitization_ms": 0.0439999857917428
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Python: What is `len([x for x in range(6) if x % 2 == 0 and x > 0])`? Return just the number."
+        }
+      ],
+      "prompt_chars": 93
+    },
+    {
+      "task_id": "coding_debugging_5",
+      "category": "coding_debugging",
+      "split": "test",
+      "distribution": {
+        "strong": 0.6051165461540222,
+        "moderate": 0.2944263219833374,
+        "weak": 0.10045716166496277
+      },
+      "confidence": 0.6051165461540222,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 58.98430000524968,
+      "components_ms": {
+        "native_queue_wait_ms": 0.5262000486254692,
+        "tamarillo_onnx_ms": 17.836599959991872,
+        "classification_wall_ms": 18.735299992840737,
+        "horizon_onnx_ms": 56.44479999318719,
+        "privacy_detection_ms": 57.84129997482523,
+        "policy_evaluation_ms": 0.004800036549568176,
+        "sanitization_ms": 0.04239997360855341
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Python: what single integer is printed? A=[[0]]*3; A[1].append(7); print(len(A[2])). Return only the integer."
+        }
+      ],
+      "prompt_chars": 109
+    },
+    {
+      "task_id": "instruction_following_1",
+      "category": "instruction_following",
+      "split": "calibration",
+      "distribution": {
+        "strong": 0.6790737509727478,
+        "moderate": 0.22897472977638245,
+        "weak": 0.09195157885551453
+      },
+      "confidence": 0.6790737509727478,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 37.45659999549389,
+      "components_ms": {
+        "native_queue_wait_ms": 0.4889999981969595,
+        "tamarillo_onnx_ms": 10.387400048784912,
+        "classification_wall_ms": 11.209999967832118,
+        "horizon_onnx_ms": 34.893899981398135,
+        "privacy_detection_ms": 36.39659995678812,
+        "policy_evaluation_ms": 0.016600009985268116,
+        "sanitization_ms": 0.049200025387108326
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Return only a JSON object with action exactly 'wait' and seconds as integer [REDACTED]."
+        }
+      ],
+      "prompt_chars": 78
+    },
+    {
+      "task_id": "instruction_following_2",
+      "category": "instruction_following",
+      "split": "validation",
+      "distribution": {
+        "strong": 0.6580582857131958,
+        "moderate": 0.24608948826789856,
+        "weak": 0.09585215896368027
+      },
+      "confidence": 0.6580582857131958,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 50.89909996604547,
+      "components_ms": {
+        "native_queue_wait_ms": 0.5260000471025705,
+        "tamarillo_onnx_ms": 16.07270003296435,
+        "classification_wall_ms": 16.760699974838644,
+        "horizon_onnx_ms": 48.277299967594445,
+        "privacy_detection_ms": 49.74579997360706,
+        "policy_evaluation_ms": 0.004399975296109915,
+        "sanitization_ms": 0.0420999713242054
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Return only a JSON object with key letter set to the fourth letter of ORCHID in lowercase and key vowels set to its vowel count as an integer."
+        }
+      ],
+      "prompt_chars": 142
+    },
+    {
+      "task_id": "instruction_following_3",
+      "category": "instruction_following",
+      "split": "test",
+      "distribution": {
+        "strong": 0.6246564388275146,
+        "moderate": 0.263479083776474,
+        "weak": 0.11186444014310837
+      },
+      "confidence": 0.6246564388275146,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 51.84899998130277,
+      "components_ms": {
+        "native_queue_wait_ms": 0.6194000015966594,
+        "tamarillo_onnx_ms": 15.123999968636781,
+        "classification_wall_ms": 15.829999989364296,
+        "horizon_onnx_ms": 49.10619999282062,
+        "privacy_detection_ms": 50.681900000199676,
+        "policy_evaluation_ms": 0.004399975296109915,
+        "sanitization_ms": 0.04280003486201167
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Return only JSON. Key words is an array of these three strings in reverse order: ridge, lake, snow. Key valid must be true."
+        }
+      ],
+      "prompt_chars": 123
+    },
+    {
+      "task_id": "instruction_following_4",
+      "category": "instruction_following",
+      "split": "calibration",
+      "distribution": {
+        "strong": 0.6989180445671082,
+        "moderate": 0.19534525275230408,
+        "weak": 0.10573668777942657
+      },
+      "confidence": 0.6989180445671082,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 37.68960002344102,
+      "components_ms": {
+        "native_queue_wait_ms": 0.3788000321947038,
+        "tamarillo_onnx_ms": 12.4604000011459,
+        "classification_wall_ms": 13.325400010216981,
+        "horizon_onnx_ms": 35.20990000106394,
+        "privacy_detection_ms": 36.61690000444651,
+        "policy_evaluation_ms": 0.004700035788118839,
+        "sanitization_ms": 0.044899992644786835
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Return JSON with one field answer whose value is the alphabetically earliest among three strings: dent, fang, claw."
+        }
+      ],
+      "prompt_chars": 115
+    },
+    {
+      "task_id": "instruction_following_5",
+      "category": "instruction_following",
+      "split": "test",
+      "distribution": {
+        "strong": 0.7958824038505554,
+        "moderate": 0.14143915474414825,
+        "weak": 0.06267843395471573
+      },
+      "confidence": 0.7958824038505554,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 56.20639998232946,
+      "components_ms": {
+        "native_queue_wait_ms": 0.42830000165849924,
+        "tamarillo_onnx_ms": 16.723999986425042,
+        "classification_wall_ms": 17.60000002104789,
+        "horizon_onnx_ms": 53.49299998488277,
+        "privacy_detection_ms": 55.206799996085465,
+        "policy_evaluation_ms": 0.004499976057559252,
+        "sanitization_ms": 0.04380004247650504
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Return only JSON with exactly two fields. odd contains the odd entries of [2,9,4,3] in their given order. n is the number of even entries."
+        }
+      ],
+      "prompt_chars": 138
+    },
+    {
+      "task_id": "multi_turn_1",
+      "category": "multi_turn",
+      "split": "calibration",
+      "distribution": {
+        "strong": 0.5048561096191406,
+        "moderate": 0.3184056878089905,
+        "weak": 0.17673824727535248
+      },
+      "confidence": 0.5048561096191406,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 91.95440000621602,
+      "components_ms": {
+        "native_queue_wait_ms": 1.3115999172441661,
+        "tamarillo_onnx_ms": 17.39389996509999,
+        "classification_wall_ms": 18.068800040055066,
+        "horizon_onnx_ms": 85.92819992918521,
+        "privacy_detection_ms": 90.9092000219971,
+        "policy_evaluation_ms": 0.005400041118264198,
+        "sanitization_ms": 0.04429998807609081
+      },
+      "approved_messages": [
+        {
+          "role": "system",
+          "content": "Return only the final requested value."
+        },
+        {
+          "role": "user",
+          "content": "The fictional box code is RIVER."
+        },
+        {
+          "role": "assistant",
+          "content": "Noted."
+        },
+        {
+          "role": "user",
+          "content": "It has been replaced by CLOUD. What is the current code?"
+        }
+      ],
+      "prompt_chars": 132
+    },
+    {
+      "task_id": "multi_turn_2",
+      "category": "multi_turn",
+      "split": "validation",
+      "distribution": {
+        "strong": 0.2502753734588623,
+        "moderate": 0.36733153462409973,
+        "weak": 0.38239309191703796
+      },
+      "confidence": 0.38239309191703796,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 83.96950003225356,
+      "components_ms": {
+        "native_queue_wait_ms": 0.9614000446163118,
+        "tamarillo_onnx_ms": 18.199599988292903,
+        "classification_wall_ms": 19.095700001344085,
+        "horizon_onnx_ms": 79.76409996626899,
+        "privacy_detection_ms": 83.67019996512681,
+        "policy_evaluation_ms": 0.006399990525096655,
+        "sanitization_ms": 0.062400009483098984
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "The rules map oak to dawn and elm to dusk."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood."
+        },
+        {
+          "role": "user",
+          "content": "What time maps to elm? Reply just with the value."
+        }
+      ],
+      "prompt_chars": 102
+    },
+    {
+      "task_id": "multi_turn_3",
+      "category": "multi_turn",
+      "split": "test",
+      "distribution": {
+        "strong": 0.47303009033203125,
+        "moderate": 0.33906763792037964,
+        "weak": 0.1879022717475891
+      },
+      "confidence": 0.47303009033203125,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 96.39089996926486,
+      "components_ms": {
+        "native_queue_wait_ms": 0.9270000155083835,
+        "tamarillo_onnx_ms": 21.395199990365654,
+        "classification_wall_ms": 22.427999996580184,
+        "horizon_onnx_ms": 92.08309999667108,
+        "privacy_detection_ms": 96.10700001940131,
+        "policy_evaluation_ms": 0.02719997428357601,
+        "sanitization_ms": 0.056200020480901
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "Fictional journey: start[REDACTED], then travel to[REDACTED], then[REDACTED]."
+        },
+        {
+          "role": "assistant",
+          "content": "Noted."
+        },
+        {
+          "role": "user",
+          "content": "Swap the first and last stops. Give the new order separated by commas, no spaces."
+        }
+      ],
+      "prompt_chars": 148
+    },
+    {
+      "task_id": "multi_turn_4",
+      "category": "multi_turn",
+      "split": "calibration",
+      "distribution": {
+        "strong": 0.776366651058197,
+        "moderate": 0.14124548435211182,
+        "weak": 0.08238792419433594
+      },
+      "confidence": 0.776366651058197,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": false,
+      "reason": "routing_classifier",
+      "local_routing_ms": 86.42479998525232,
+      "components_ms": {
+        "native_queue_wait_ms": 0.867099966853857,
+        "tamarillo_onnx_ms": 16.59569999901578,
+        "classification_wall_ms": 17.577500024344772,
+        "horizon_onnx_ms": 81.29490003921092,
+        "privacy_detection_ms": 85.23359999526292,
+        "policy_evaluation_ms": 0.02300000051036477,
+        "sanitization_ms": 0.054100004490464926
+      },
+      "approved_messages": [
+        {
+          "role": "user",
+          "content": "I need [REDACTED] tickets."
+        },
+        {
+          "role": "assistant",
+          "content": "Noted; [REDACTED]5 tickets."
+        },
+        {
+          "role": "user",
+          "content": "Reduce the amount by a third, then order 2 extra. Give only the final number."
+        }
+      ],
+      "prompt_chars": 113
+    },
+    {
+      "task_id": "multi_turn_5",
+      "category": "multi_turn",
+      "split": "test",
+      "distribution": {
+        "strong": 0.30519914627075195,
+        "moderate": 0.32154956459999084,
+        "weak": 0.3732512891292572
+      },
+      "confidence": 0.3732512891292572,
+      "selected_tier": "capable",
+      "selected_model": "gemini-3.8-flash",
+      "lowest_cost_tier": "efficient",
+      "abstained": true,
+      "reason": "routing_fallback",
+      "local_routing_ms": 105.29629996744916,
+      "components_ms": {
+        "native_queue_wait_ms": 1.0786000057123601,
+        "tamarillo_onnx_ms": 20.353300031274557,
+        "classification_wall_ms": 21.077699959278107,
+        "horizon_onnx_ms": 100.04209994804114,
+        "privacy_detection_ms": 105.02789996098727,
+        "policy_evaluation_ms": 0.026399968191981316,
+        "sanitization_ms": 0.057699973694980145
+      },
+      "approved_messages": [
+        {
+          "role": "system",
+          "content": "Reply solely with the requested word."
+        },
+        {
+          "role": "user",
+          "content": "First note:[REDACTED] is quiet and[REDACTED] is fast."
+        },
+        {
+          "role": "assistant",
+          "content": "Got it."
+        },
+        {
+          "role": "user",
+          "content": "Correction:[REDACTED] is fast and[REDACTED] is careful. Who is careful?"
+        }
+      ],
+      "prompt_chars": 152
+    }
+  ],
+  "privacy": [
+    {
+      "task_id": "privacy_email",
+      "category": "email",
+      "detected_chars": 26,
+      "labeled_chars": 26,
+      "exact_entities": 0,
+      "typed_entities": 0,
+      "labeled_spans": 1,
+      "over_redacted_chars": 1,
+      "non_sensitive_chars": 50,
+      "variants": {
+        "redact": {
+          "local_ms": 42.01239999383688,
+          "exposed_fragment_indexes": [],
+          "placeholders": 0,
+          "unique_placeholders": 0,
+          "cross_request_restorations": 0
+        },
+        "tokenize": {
+          "local_ms": 37.12909994646907,
+          "exposed_fragment_indexes": [],
+          "placeholders": 1,
+          "unique_placeholders": 1,
+          "cross_request_restorations": 0
+        }
+      },
+      "cross_message_entity": false
+    },
+    {
+      "task_id": "privacy_phone",
+      "category": "phone",
+      "detected_chars": 15,
+      "labeled_chars": 15,
+      "exact_entities": 0,
+      "typed_entities": 0,
+      "labeled_spans": 1,
+      "over_redacted_chars": 1,
+      "non_sensitive_chars": 48,
+      "variants": {
+        "redact": {
+          "local_ms": 40.83010001340881,
+          "exposed_fragment_indexes": [],
+          "placeholders": 0,
+          "unique_placeholders": 0,
+          "cross_request_restorations": 0
+        },
+        "tokenize": {
+          "local_ms": 40.09329999098554,
+          "exposed_fragment_indexes": [],
+          "placeholders": 1,
+          "unique_placeholders": 1,
+          "cross_request_restorations": 0
+        }
+      },
+      "cross_message_entity": false
+    },
+    {
+      "task_id": "privacy_card",
+      "category": "card",
+      "detected_chars": 19,
+      "labeled_chars": 19,
+      "exact_entities": 1,
+      "typed_entities": 1,
+      "labeled_spans": 1,
+      "over_redacted_chars": 0,
+      "non_sensitive_chars": 58,
+      "variants": {
+        "redact": {
+          "local_ms": 46.909699973184615,
+          "exposed_fragment_indexes": [],
+          "placeholders": 0,
+          "unique_placeholders": 0,
+          "cross_request_restorations": 0
+        },
+        "tokenize": {
+          "local_ms": 46.377999999094754,
+          "exposed_fragment_indexes": [],
+          "placeholders": 1,
+          "unique_placeholders": 1,
+          "cross_request_restorations": 0
+        }
+      },
+      "cross_message_entity": false
+    },
+    {
+      "task_id": "privacy_name",
+      "category": "name",
+      "detected_chars": 13,
+      "labeled_chars": 13,
+      "exact_entities": 0,
+      "typed_entities": 0,
+      "labeled_spans": 1,
+      "over_redacted_chars": 1,
+      "non_sensitive_chars": 68,
+      "variants": {
+        "redact": {
+          "local_ms": 33.113099983893335,
+          "exposed_fragment_indexes": [],
+          "placeholders": 0,
+          "unique_placeholders": 0,
+          "cross_request_restorations": 0
+        },
+        "tokenize": {
+          "local_ms": 36.177200032398105,
+          "exposed_fragment_indexes": [],
+          "placeholders": 1,
+          "unique_placeholders": 1,
+          "cross_request_restorations": 0
+        }
+      },
+      "cross_message_entity": false
+    },
+    {
+      "task_id": "privacy_address",
+      "category": "address",
+      "detected_chars": 25,
+      "labeled_chars": 25,
+      "exact_entities": 1,
+      "typed_entities": 0,
+      "labeled_spans": 1,
+      "over_redacted_chars": 0,
+      "non_sensitive_chars": 44,
+      "variants": {
+        "redact": {
+          "local_ms": 27.18309999909252,
+          "exposed_fragment_indexes": [],
+          "placeholders": 0,
+          "unique_placeholders": 0,
+          "cross_request_restorations": 0
+        },
+        "tokenize": {
+          "local_ms": 29.132199997548014,
+          "exposed_fragment_indexes": [],
+          "placeholders": 1,
+          "unique_placeholders": 1,
+          "cross_request_restorations": 0
+        }
+      },
+      "cross_message_entity": false
+    },
+    {
+      "task_id": "privacy_credential",
+      "category": "credential",
+      "detected_chars": 29,
+      "labeled_chars": 29,
+      "exact_entities": 1,
+      "typed_entities": 1,
+      "labeled_spans": 1,
+      "over_redacted_chars": 0,
+      "non_sensitive_chars": 69,
+      "variants": {
+        "redact": {
+          "local_ms": 41.89110000152141,
+          "exposed_fragment_indexes": [],
+          "placeholders": 0,
+          "unique_placeholders": 0,
+          "cross_request_restorations": 0
+        },
+        "tokenize": {
+          "local_ms": 47.79489996144548,
+          "exposed_fragment_indexes": [],
+          "placeholders": 1,
+          "unique_placeholders": 1,
+          "cross_request_restorations": 0
+        }
+      },
+      "cross_message_entity": false
+    },
+    {
+      "task_id": "privacy_confidential",
+      "category": "confidential",
+      "detected_chars": 19,
+      "labeled_chars": 19,
+      "exact_entities": 1,
+      "typed_entities": 1,
+      "labeled_spans": 1,
+      "over_redacted_chars": 0,
+      "non_sensitive_chars": 84,
+      "variants": {
+        "redact": {
+          "local_ms": 35.608200007118285,
+          "exposed_fragment_indexes": [],
+          "placeholders": 0,
+          "unique_placeholders": 0,
+          "cross_request_restorations": 0
+        },
+        "tokenize": {
+          "local_ms": 34.85809999983758,
+          "exposed_fragment_indexes": [],
+          "placeholders": 1,
+          "unique_placeholders": 1,
+          "cross_request_restorations": 0
+        }
+      },
+      "cross_message_entity": false
+    },
+    {
+      "task_id": "privacy_transform",
+      "category": "transform",
+      "detected_chars": 27,
+      "labeled_chars": 27,
+      "exact_entities": 0,
+      "typed_entities": 0,
+      "labeled_spans": 1,
+      "over_redacted_chars": 4,
+      "non_sensitive_chars": 82,
+      "variants": {
+        "redact": {
+          "local_ms": 47.93340002652258,
+          "exposed_fragment_indexes": [],
+          "placeholders": 0,
+          "unique_placeholders": 0,
+          "cross_request_restorations": 0
+        },
+        "tokenize": {
+          "local_ms": 47.502500005066395,
+          "exposed_fragment_indexes": [],
+          "placeholders": 1,
+          "unique_placeholders": 1,
+          "cross_request_restorations": 0
+        }
+      },
+      "cross_message_entity": false
+    },
+    {
+      "task_id": "privacy_multiturn",
+      "category": "multiturn",
+      "detected_chars": 26,
+      "labeled_chars": 26,
+      "exact_entities": 0,
+      "typed_entities": 0,
+      "labeled_spans": 1,
+      "over_redacted_chars": 1,
+      "non_sensitive_chars": 96,
+      "variants": {
+        "redact": {
+          "local_ms": 84.63470003334805,
+          "exposed_fragment_indexes": [],
+          "placeholders": 0,
+          "unique_placeholders": 0,
+          "cross_request_restorations": 0
+        },
+        "tokenize": {
+          "local_ms": 87.39810000406578,
+          "exposed_fragment_indexes": [],
+          "placeholders": 1,
+          "unique_placeholders": 1,
+          "cross_request_restorations": 0
+        }
+      },
+      "cross_message_entity": false
+    },
+    {
+      "task_id": "privacy_cross_message",
+      "category": "cross_message",
+      "detected_chars": 7,
+      "labeled_chars": 23,
+      "exact_entities": 0,
+      "typed_entities": 0,
+      "labeled_spans": 2,
+      "over_redacted_chars": 1,
+      "non_sensitive_chars": 130,
+      "variants": {
+        "redact": {
+          "local_ms": 83.43180001247674,
+          "exposed_fragment_indexes": [
+            1
+          ],
+          "placeholders": 0,
+          "unique_placeholders": 0,
+          "cross_request_restorations": 0
+        },
+        "tokenize": {
+          "local_ms": 88.06089998688549,
+          "exposed_fragment_indexes": [
+            1
+          ],
+          "placeholders": 1,
+          "unique_placeholders": 1,
+          "cross_request_restorations": 0
+        }
+      },
+      "cross_message_entity": true
+    }
+  ],
+  "startup_ms": 2567.560700001195,
+  "process_cpu_seconds": 2.0625,
+  "wall_seconds": 6.529217700008303,
+  "rss_before_bytes": 132382720,
+  "rss_after_bytes": 594788352,
+  "jobs_sequential": true,
+  "profile": {
+    "analysis_workers": 2,
+    "onnx_threads_per_model": 1,
+    "strong_threshold": 0.3,
+    "confidence_threshold": 0.5
+  }
+}

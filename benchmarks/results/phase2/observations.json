@@ -1,0 +1,2386 @@
+[
+  {
+    "stage": "routing",
+    "model": "gemini-3.8-flash",
+    "task_id": "summarization_2",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Summarize faithfully in one sentence: The observatory cancelled Friday tours because clouds reduced visibility, but Saturday tours are still scheduled."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "validation",
+    "category": "summarization",
+    "tier": "capable",
+    "id": "0c24a4c22dd6185b90c8ebbcc38a9f89bf67a2f2b0f64f660bb359ca0e658b61",
+    "gateway_status": 503,
+    "complete": false,
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": null,
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Summarize faithfully in one sentence: The observatory cancelled Friday tours because clouds reduced visibility, but Saturday tours are still scheduled."
+      }
+    ],
+    "provider_output": null,
+    "usage": null,
+    "process_cpu_ms": 46.875,
+    "process_rss_bytes": 593301504,
+    "latency_ms": 60054.881699965335,
+    "components_ms": {
+      "http_body_read_ms": 0.01279998105019331,
+      "authentication_ms": 0.004599976819008589,
+      "payload_validation_check_ms": 0.00200001522898674,
+      "http_parse_auth_validation_ms": 0.32709998777136207,
+      "admission_wait_ms": 0.002800021320581436,
+      "native_queue_wait_ms": 0.12099999003112316,
+      "horizon_onnx_ms": 32.49589999904856,
+      "privacy_detection_ms": 33.35419995710254,
+      "policy_evaluation_ms": 0.0034999684430658817,
+      "sanitization_ms": 0.03759999526664615
+    },
+    "provider_ms": 60018.00599996932,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": null,
+    "gateway_pre_provider_ms": 37.01949998503551,
+    "provider_status": null,
+    "stream_shape": null,
+    "attempts": 1,
+    "finish_reason": null,
+    "truncated": false,
+    "known_estimated_cost_usd": 0,
+    "estimated_cost_usd": null,
+    "missing_usage_attempts": 1,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.8-flash",
+    "task_id": "classification_2",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Label as request, refusal, or acceptance. Reply with the label only. \u201cI can't cover Friday even though I could swap Saturday.\u201d"
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "validation",
+    "category": "classification",
+    "tier": "capable",
+    "id": "0c594557f5743b0c5750d7e0a63ec3ab0bc8318794d14312083928f4467e05f0",
+    "gateway_status": 503,
+    "complete": false,
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": null,
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Label as request, refusal, or acceptance. Reply with the label only. \u201cI can't cover Friday even though I could swap Saturday.\u201d"
+      }
+    ],
+    "provider_output": null,
+    "usage": null,
+    "process_cpu_ms": 15.625,
+    "process_rss_bytes": 592302080,
+    "latency_ms": 1076.9490999518894,
+    "components_ms": {
+      "http_body_read_ms": 0.016300007700920105,
+      "authentication_ms": 0.007499998901039362,
+      "payload_validation_check_ms": 0.003100023604929447,
+      "http_parse_auth_validation_ms": 0.49159995978698134,
+      "admission_wait_ms": 0.0039000296965241432,
+      "native_queue_wait_ms": 0.24399993708357215,
+      "horizon_onnx_ms": 33.30680000362918,
+      "privacy_detection_ms": 34.66330002993345,
+      "policy_evaluation_ms": 0.003500026650726795,
+      "sanitization_ms": 0.03359996480867267
+    },
+    "provider_ms": 1035.1773999864236,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 1035.0350000080653,
+    "gateway_pre_provider_ms": 40.54059996269643,
+    "provider_status": 503,
+    "stream_shape": null,
+    "attempts": 2,
+    "finish_reason": null,
+    "truncated": false,
+    "known_estimated_cost_usd": 0,
+    "estimated_cost_usd": null,
+    "missing_usage_attempts": 2,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.5-flash-lite",
+    "task_id": "summarization_3",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Summarize faithfully in one sentence: The committee selected option Cedar instead of Ash because it costs less, even though Ash would be ready sooner."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "test",
+    "category": "summarization",
+    "tier": "efficient",
+    "id": "0e1486430cd0317f1dfd37c86b741e4dca458ef8ae108bf20bcb577d88e00d2d",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "The committee chose the cheaper option over [REDACTED], despite the latter being ready sooner.",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 41,
+      "output_tokens": 19,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 60
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.5-flash-lite",
+    "reported_model": "gemini-3.5-flash-lite",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Summarize faithfully in one sentence: The committee selected option[REDACTED] instead of[REDACTED] because it costs less, even though[REDACTED] would be ready sooner."
+      }
+    ],
+    "provider_output": "The committee chose the cheaper option over [REDACTED], despite the latter being ready sooner.",
+    "process_cpu_ms": 46.875,
+    "process_rss_bytes": 593326080,
+    "latency_ms": 1795.0893999659456,
+    "components_ms": {
+      "http_body_read_ms": 0.011999974958598614,
+      "authentication_ms": 0.004499976057559252,
+      "payload_validation_check_ms": 0.00200001522898674,
+      "http_parse_auth_validation_ms": 0.3326000296510756,
+      "admission_wait_ms": 0.003100023604929447,
+      "native_queue_wait_ms": 0.24449999909847975,
+      "horizon_onnx_ms": 38.978600001428276,
+      "privacy_detection_ms": 40.63780000433326,
+      "policy_evaluation_ms": 0.01639995025470853,
+      "sanitization_ms": 0.040700018871575594,
+      "reconstruction_ms": 0.006099988240748644
+    },
+    "provider_ms": 1747.5886000320315,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 1747.4198000272736,
+    "gateway_pre_provider_ms": 45.800199965015054,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 5.98e-05,
+    "estimated_cost_usd": 5.98e-05,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.5-flash-lite",
+    "task_id": "classification_5",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Label the sentiment toward the product as positive, negative, or mixed. Reply only with the label. The camera is astonishing, but the battery fails before lunch."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "test",
+    "category": "classification",
+    "tier": "efficient",
+    "id": "0e50e02a5b44731a18f59c02a0c8abbe3968afdb398d448917cf976a78f5543f",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "mixed",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 33,
+      "output_tokens": 1,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 34
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.5-flash-lite",
+    "reported_model": "gemini-3.5-flash-lite",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Label the sentiment toward the product as positive, negative, or mixed. Reply only with the label. The camera is astonishing, but the battery fails before lunch."
+      }
+    ],
+    "provider_output": "mixed",
+    "process_cpu_ms": 31.25,
+    "process_rss_bytes": 592494592,
+    "latency_ms": 8083.921600016765,
+    "components_ms": {
+      "http_body_read_ms": 0.010300020221620798,
+      "authentication_ms": 0.004399975296109915,
+      "payload_validation_check_ms": 0.001600012183189392,
+      "http_parse_auth_validation_ms": 0.2935999655164778,
+      "admission_wait_ms": 0.002300017513334751,
+      "native_queue_wait_ms": 0.08399999933317304,
+      "horizon_onnx_ms": 39.266300038434565,
+      "privacy_detection_ms": 40.37360002985224,
+      "policy_evaluation_ms": 0.00400003045797348,
+      "sanitization_ms": 0.041000021155923605,
+      "reconstruction_ms": 0.005799985956400633
+    },
+    "provider_ms": 8037.769700051285,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 8037.602800002787,
+    "gateway_pre_provider_ms": 44.479999982286245,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 1.24e-05,
+    "estimated_cost_usd": 1.24e-05,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.8-flash",
+    "task_id": "extraction_1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return a JSON object with city and gate, both strings: The train to fictional Norwick leaves from gate C7."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "calibration",
+    "category": "extraction",
+    "tier": "capable",
+    "id": "15130514a7a0e0f805df0c7bb3062f3d2a73fe94e97d28b6e6b5784fa2a0f569",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "```json\n{\n  \"city\": \"fictional[REDACTED]\",\n  \"gate\": \"C7\"\n}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 28,
+      "output_tokens": 31,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 363
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": "gemini-3.8-flash",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Return a JSON object with city and gate, both strings: The train to fictional[REDACTED] leaves from gate C7."
+      }
+    ],
+    "provider_output": "```json\n{\n  \"city\": \"fictional[REDACTED]\",\n  \"gate\": \"C7\"\n}\n```",
+    "process_cpu_ms": 15.625,
+    "process_rss_bytes": 592539648,
+    "latency_ms": 14948.639200010803,
+    "components_ms": {
+      "http_body_read_ms": 0.01379998866468668,
+      "authentication_ms": 0.004799978341907263,
+      "payload_validation_check_ms": 0.002200016751885414,
+      "http_parse_auth_validation_ms": 0.3670999431051314,
+      "admission_wait_ms": 0.002900022082030773,
+      "native_queue_wait_ms": 0.14479999663308263,
+      "horizon_onnx_ms": 35.252800036687404,
+      "privacy_detection_ms": 36.39899997506291,
+      "policy_evaluation_ms": 0.015600002370774746,
+      "sanitization_ms": 0.04369998350739479,
+      "reconstruction_ms": 0.004799978341907263
+    },
+    "provider_ms": 14906.831200001761,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 14906.537699978799,
+    "gateway_pre_provider_ms": 40.42740003205836,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 0.00127725,
+    "estimated_cost_usd": 0.00127725,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.5-flash-lite",
+    "task_id": "classification_1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Label as bug, billing, or feature. Reply with the label only. \u201cExport crashes when I select the Spanish locale.\u201d"
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "calibration",
+    "category": "classification",
+    "tier": "efficient",
+    "id": "3ac65f2623e05e0801dd2a31995b675e27d7698d4b49e0777295d3103a8fa9f5",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "bug",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 26,
+      "output_tokens": 1,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 27
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.5-flash-lite",
+    "reported_model": "gemini-3.5-flash-lite",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Label as bug, billing, or feature. Reply with the label only. \u201cExport crashes when I select the Spanish locale.\u201d"
+      }
+    ],
+    "provider_output": "bug",
+    "process_cpu_ms": 0.0,
+    "process_rss_bytes": 591241216,
+    "latency_ms": 1004.9021000158973,
+    "components_ms": {
+      "http_body_read_ms": 0.012999982573091984,
+      "authentication_ms": 0.011000025551766157,
+      "payload_validation_check_ms": 0.005599984433501959,
+      "http_parse_auth_validation_ms": 1.7529000178910792,
+      "admission_wait_ms": 0.004299974534660578,
+      "native_queue_wait_ms": 0.284800014924258,
+      "horizon_onnx_ms": 32.10519999265671,
+      "privacy_detection_ms": 41.821799997705966,
+      "policy_evaluation_ms": 0.004399975296109915,
+      "sanitization_ms": 0.04010001430287957,
+      "reconstruction_ms": 0.005600042641162872
+    },
+    "provider_ms": 938.9394999598153,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 938.7719999649562,
+    "gateway_pre_provider_ms": 63.81180003518239,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 1.0300000000000001e-05,
+    "estimated_cost_usd": 1.0300000000000001e-05,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "smoke",
+    "model": "gemini-3.8-flash",
+    "task_id": "smoke-placeholder",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Repeat the fictional address exactly: lilac-sparrow@example.invalid"
+      }
+    ],
+    "variant": "tokenize",
+    "stream": true,
+    "direct": false,
+    "expected": "lilac-sparrow@example.invalid",
+    "id": "40b19a16f58aef3c9496a3c183d43b013051f8ff935773647b820d1b73078fa0",
+    "gateway_status": 200,
+    "complete": false,
+    "partial_output": true,
+    "startup_ms": 2184.4244999811053,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": "gemini-3.8-flash",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Repeat the fictional address exactly:<AEGIS_e04407a5ef7c74cbb6247edaa1883b34266d58300d95a0ff>"
+      }
+    ],
+    "provider_output": null,
+    "usage": {
+      "input_tokens": 54,
+      "output_tokens": 48,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 405
+    },
+    "process_cpu_ms": 15.625,
+    "process_rss_bytes": 590655488,
+    "latency_ms": 7251.830200024415,
+    "components_ms": {
+      "http_body_read_ms": 0.010700023267418146,
+      "authentication_ms": 0.004999979864805937,
+      "payload_validation_check_ms": 0.0019999570213258266,
+      "http_parse_auth_validation_ms": 0.3005000180564821,
+      "admission_wait_ms": 0.002400018274784088,
+      "native_queue_wait_ms": 0.23479998344555497,
+      "horizon_onnx_ms": 21.22519997647032,
+      "privacy_detection_ms": 23.96339998813346,
+      "policy_evaluation_ms": 0.012399978004395962,
+      "sanitization_ms": 0.051799986977130175,
+      "reconstruction_ms": 0.07449998520314693
+    },
+    "provider_ms": 7218.884600035381,
+    "provider_ttft_ms": 7073.301299999002,
+    "first_visible_ms": 7242.533800017554,
+    "response_headers_ms": 7073.094699997455,
+    "gateway_pre_provider_ms": 28.046399995218962,
+    "provider_status": 200,
+    "attempts": 1,
+    "finish_reason": null,
+    "truncated": false,
+    "known_estimated_cost_usd": 0.0002205,
+    "estimated_cost_usd": 0.0002205,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "smoke",
+    "model": "gemini-3.8-flash",
+    "task_id": "smoke-privacy-summary",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Summarize in one sentence, keeping the exact fictional contact address: A trail cleanup was moved to Friday. Contact lilac-sparrow@example.invalid to join."
+      }
+    ],
+    "variant": "tokenize",
+    "stream": true,
+    "direct": false,
+    "expected_contains": [
+      "Friday",
+      "lilac-sparrow@example.invalid"
+    ],
+    "id": "41f0adbdf7aa0b6865c7a0ec276fdc8ea5f7855f0e88098243aa2e153a79ee48",
+    "gateway_status": 200,
+    "complete": false,
+    "partial_output": true,
+    "startup_ms": 2184.4244999811053,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": "gemini-3.8-flash",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Summarize in one sentence, keeping the exact fictional contact address: A trail cleanup was moved to Friday. Contact<AEGIS_1bbe8c4dea837b1732293dda01ef4c44e48c944c0d3aa076> to join."
+      }
+    ],
+    "provider_output": null,
+    "usage": {
+      "input_tokens": 71,
+      "output_tokens": 58,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 700
+    },
+    "process_cpu_ms": 15.625,
+    "process_rss_bytes": 591568896,
+    "latency_ms": 11375.832099991385,
+    "components_ms": {
+      "http_body_read_ms": 0.0171000137925148,
+      "authentication_ms": 0.00990001717582345,
+      "payload_validation_check_ms": 0.002200016751885414,
+      "http_parse_auth_validation_ms": 0.5843999679200351,
+      "admission_wait_ms": 0.002900022082030773,
+      "native_queue_wait_ms": 0.10779994772747159,
+      "horizon_onnx_ms": 34.89360003732145,
+      "privacy_detection_ms": 36.159199953544885,
+      "policy_evaluation_ms": 0.013699987903237343,
+      "sanitization_ms": 0.04900002386420965,
+      "reconstruction_ms": 0.10750000365078449
+    },
+    "provider_ms": 11329.99389996985,
+    "provider_ttft_ms": 11028.2850000076,
+    "first_visible_ms": 11070.012800046243,
+    "response_headers_ms": 11028.053499991074,
+    "gateway_pre_provider_ms": 41.43580002710223,
+    "provider_status": 200,
+    "attempts": 1,
+    "finish_reason": null,
+    "truncated": false,
+    "known_estimated_cost_usd": 0.00027075,
+    "estimated_cost_usd": 0.00027075,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.5-flash-lite",
+    "task_id": "summarization_1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Summarize faithfully in one sentence: The public garden opens Monday after a two-week closure to repair the irrigation system."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "calibration",
+    "category": "summarization",
+    "tier": "efficient",
+    "id": "4dac12a9ddd501e5347dbda9130f084fd53852823c8aff7b7ce25e01913d5fa2",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "The public garden is reopening on Monday following a two-week closure for irrigation repairs.",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 25,
+      "output_tokens": 17,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 42
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.5-flash-lite",
+    "reported_model": "gemini-3.5-flash-lite",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Summarize faithfully in one sentence: The public garden opens Monday after a two-week closure to repair the irrigation system."
+      }
+    ],
+    "provider_output": "The public garden is reopening on Monday following a two-week closure for irrigation repairs.",
+    "process_cpu_ms": 62.5,
+    "process_rss_bytes": 593252352,
+    "latency_ms": 3430.540400033351,
+    "components_ms": {
+      "http_body_read_ms": 0.021499989088624716,
+      "authentication_ms": 0.010399962775409222,
+      "payload_validation_check_ms": 0.003100023604929447,
+      "http_parse_auth_validation_ms": 0.5794000462628901,
+      "admission_wait_ms": 0.0031999661587178707,
+      "native_queue_wait_ms": 0.19530003191903234,
+      "horizon_onnx_ms": 53.73490002239123,
+      "privacy_detection_ms": 55.46409997623414,
+      "policy_evaluation_ms": 0.005200039595365524,
+      "sanitization_ms": 0.05099998088553548,
+      "reconstruction_ms": 0.007800001185387373
+    },
+    "provider_ms": 3367.593400005717,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 3367.4198999651708,
+    "gateway_pre_provider_ms": 61.226400022860616,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 5e-05,
+    "estimated_cost_usd": 5e-05,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.8-flash",
+    "task_id": "classification_1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Label as bug, billing, or feature. Reply with the label only. \u201cExport crashes when I select the Spanish locale.\u201d"
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "calibration",
+    "category": "classification",
+    "tier": "capable",
+    "id": "526c298fd0063e19fffaf3e5f7be1fa26fb0c754f79338115180320dbd6fbfe5",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "bug",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 26,
+      "output_tokens": 1,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 196
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": "gemini-3.8-flash",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Label as bug, billing, or feature. Reply with the label only. \u201cExport crashes when I select the Spanish locale.\u201d"
+      }
+    ],
+    "provider_output": "bug",
+    "process_cpu_ms": 0.0,
+    "process_rss_bytes": 591388672,
+    "latency_ms": 37208.238999999594,
+    "components_ms": {
+      "http_body_read_ms": 0.011300027836114168,
+      "authentication_ms": 0.006599992047995329,
+      "payload_validation_check_ms": 0.00300002284348011,
+      "http_parse_auth_validation_ms": 0.3271999885328114,
+      "admission_wait_ms": 0.004699977580457926,
+      "native_queue_wait_ms": 0.09929999941959977,
+      "horizon_onnx_ms": 27.263199968729168,
+      "privacy_detection_ms": 28.151100035756826,
+      "policy_evaluation_ms": 0.005299982149153948,
+      "sanitization_ms": 0.03470003139227629,
+      "reconstruction_ms": 0.009300012607127428
+    },
+    "provider_ms": 37175.19739997806,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 37171.80959996767,
+    "gateway_pre_provider_ms": 31.525300000794232,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 0.000657,
+    "estimated_cost_usd": 0.000657,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "smoke",
+    "model": "gemini-3.8-flash",
+    "task_id": "smoke-placeholder",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Repeat the fictional address exactly: lilac-sparrow@example.invalid"
+      }
+    ],
+    "variant": "tokenize",
+    "stream": true,
+    "direct": false,
+    "expected": "lilac-sparrow@example.invalid",
+    "probe": "termination",
+    "id": "5d37f45b4fd92f0de4314d6bdbd7199fd32c8bae481436b7ad34a9d80a87ac2e",
+    "gateway_status": 200,
+    "complete": false,
+    "partial_output": true,
+    "startup_ms": 2305.935300013516,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": "gemini-3.8-flash",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Repeat the fictional address exactly:<AEGIS_936a0bbdb687e19a5567e3217606f482066702cbb07f10c6>"
+      }
+    ],
+    "provider_output": null,
+    "usage": {
+      "input_tokens": 56,
+      "output_tokens": 50,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 263
+    },
+    "process_cpu_ms": 0.0,
+    "process_rss_bytes": 1028878336,
+    "latency_ms": 7416.375899978448,
+    "components_ms": {
+      "http_body_read_ms": 0.010499963536858559,
+      "authentication_ms": 0.007800001185387373,
+      "payload_validation_check_ms": 0.002400018274784088,
+      "http_parse_auth_validation_ms": 1.1014000046998262,
+      "admission_wait_ms": 0.004099973011761904,
+      "native_queue_wait_ms": 0.34770002821460366,
+      "horizon_onnx_ms": 23.36759999161586,
+      "privacy_detection_ms": 26.63620002567768,
+      "policy_evaluation_ms": 0.016000005416572094,
+      "sanitization_ms": 0.054800009820610285,
+      "reconstruction_ms": 0.09330001194030046
+    },
+    "provider_ms": 7380.672400002368,
+    "provider_ttft_ms": 7378.64680000348,
+    "first_visible_ms": 7413.557199994102,
+    "response_headers_ms": 7378.100800036918,
+    "gateway_pre_provider_ms": 31.17739997105673,
+    "provider_status": 200,
+    "stream_shape": [
+      {
+        "finish": null,
+        "content": true,
+        "role": true,
+        "reasoning_content": false,
+        "additional_delta_fields": 0,
+        "usage": true
+      },
+      {
+        "finish": "stop",
+        "content": false,
+        "role": true,
+        "reasoning_content": false,
+        "additional_delta_fields": 1,
+        "usage": true
+      }
+    ],
+    "attempts": 1,
+    "finish_reason": null,
+    "truncated": false,
+    "known_estimated_cost_usd": 0.0002295,
+    "estimated_cost_usd": 0.0002295,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.8-flash",
+    "task_id": "classification_5",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Label the sentiment toward the product as positive, negative, or mixed. Reply only with the label. The camera is astonishing, but the battery fails before lunch."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "test",
+    "category": "classification",
+    "tier": "capable",
+    "id": "80d311d5ff0aafb8132f87fd0bffab3f59abac8ac9fe1da8fc985576e9d2ae4f",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "mixed",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 33,
+      "output_tokens": 1,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 189
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": "gemini-3.8-flash",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Label the sentiment toward the product as positive, negative, or mixed. Reply only with the label. The camera is astonishing, but the battery fails before lunch."
+      }
+    ],
+    "provider_output": "mixed",
+    "process_cpu_ms": 15.625,
+    "process_rss_bytes": 592478208,
+    "latency_ms": 25595.142999954987,
+    "components_ms": {
+      "http_body_read_ms": 0.011800031643360853,
+      "authentication_ms": 0.004800036549568176,
+      "payload_validation_check_ms": 0.0019999570213258266,
+      "http_parse_auth_validation_ms": 0.35360001493245363,
+      "admission_wait_ms": 0.0023999600671231747,
+      "native_queue_wait_ms": 0.208500016015023,
+      "horizon_onnx_ms": 49.4071000139229,
+      "privacy_detection_ms": 50.436000048648566,
+      "policy_evaluation_ms": 0.004399975296109915,
+      "sanitization_ms": 0.03779999678954482,
+      "reconstruction_ms": 0.004999979864805937
+    },
+    "provider_ms": 25538.832199992612,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 25538.562899979297,
+    "gateway_pre_provider_ms": 54.65499998535961,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 0.00060975,
+    "estimated_cost_usd": 0.00060975,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "smoke",
+    "model": "gemini-3.8-flash",
+    "task_id": "smoke-placeholder",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Repeat the fictional address exactly: lilac-sparrow@example.invalid"
+      }
+    ],
+    "variant": "tokenize",
+    "stream": false,
+    "direct": false,
+    "sensitivity": "restricted",
+    "expected_status": 403,
+    "id": "80f6ab770ee8b68800f08fb68d67970e8a09f0aeb22b276d0fefab216fccf7e5",
+    "gateway_status": 403,
+    "complete": false,
+    "startup_ms": 2184.4244999811053,
+    "latency_ms": 3.8991000037640333,
+    "attempts": 0,
+    "provider_model": null,
+    "process_cpu_ms": 0.0,
+    "process_rss_bytes": 591577088,
+    "control_passed": true
+  },
+  {
+    "stage": "smoke",
+    "model": "gemini-3.8-flash",
+    "task_id": "smoke-placeholder",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Repeat the fictional address exactly: lilac-sparrow@example.invalid"
+      }
+    ],
+    "variant": "tokenize",
+    "stream": true,
+    "direct": false,
+    "expected": "lilac-sparrow@example.invalid",
+    "probe": "termination-after-adapter-fix",
+    "id": "8afe1137b59adaefa283ba15896f6e8c78a49d72e89161ff68f90deb2ebeb9cb",
+    "gateway_status": 200,
+    "complete": false,
+    "partial_output": true,
+    "startup_ms": 2956.445000017993,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": "gemini-3.8-flash",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Repeat the fictional address exactly:<AEGIS_5a2ea6ede3e904897ee9c56d045bdd61527842dd3d643264>"
+      }
+    ],
+    "provider_output": null,
+    "usage": {
+      "input_tokens": 52,
+      "output_tokens": 46,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 273
+    },
+    "process_cpu_ms": 31.25,
+    "process_rss_bytes": 590581760,
+    "latency_ms": 3846.775100042578,
+    "components_ms": {
+      "http_body_read_ms": 0.017200014553964138,
+      "authentication_ms": 0.16980001237243414,
+      "payload_validation_check_ms": 0.005999987479299307,
+      "http_parse_auth_validation_ms": 2.4080000002868474,
+      "admission_wait_ms": 0.005300040356814861,
+      "native_queue_wait_ms": 0.444800010882318,
+      "horizon_onnx_ms": 36.16000001784414,
+      "privacy_detection_ms": 45.22639996139333,
+      "policy_evaluation_ms": 0.015300000086426735,
+      "sanitization_ms": 0.06970000686123967,
+      "reconstruction_ms": 0.05339999916031957
+    },
+    "provider_ms": 3789.076599990949,
+    "provider_ttft_ms": 3706.3507999992,
+    "first_visible_ms": 3825.706000032369,
+    "response_headers_ms": 3706.0711000231095,
+    "gateway_pre_provider_ms": 54.136899998411536,
+    "provider_status": 200,
+    "stream_shape": [
+      {
+        "finish": null,
+        "content": true,
+        "role": true,
+        "reasoning_content": false,
+        "additional_delta_fields": 0,
+        "usage": true
+      },
+      {
+        "finish": "stop",
+        "content": false,
+        "role": true,
+        "reasoning_content": false,
+        "additional_delta_fields": 1,
+        "usage": true
+      }
+    ],
+    "attempts": 1,
+    "finish_reason": null,
+    "truncated": false,
+    "known_estimated_cost_usd": 0.00086775,
+    "estimated_cost_usd": 0.00086775,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.5-flash-lite",
+    "task_id": "extraction_4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return JSON with vendor and final_total (number). The draft quote from Kite Forge was 90. The signed replacement quote from Alder Works is 108."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "calibration",
+    "category": "extraction",
+    "tier": "efficient",
+    "id": "905cff35a48fe4ff53060d68078387551c695bc3fc2062fe3f39c26aa408452b",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "```json\n{\n  \"vendor\": \"Alder Works\",\n  \"final_total\": 108\n}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 39,
+      "output_tokens": 28,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 67
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.5-flash-lite",
+    "reported_model": "gemini-3.5-flash-lite",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Return JSON with vendor and final_total (number). The draft quote from[REDACTED] was 90. The signed replacement quote from Alder Works is 108."
+      }
+    ],
+    "provider_output": "```json\n{\n  \"vendor\": \"Alder Works\",\n  \"final_total\": 108\n}\n```",
+    "process_cpu_ms": 0.0,
+    "process_rss_bytes": 593121280,
+    "latency_ms": 5730.918499990366,
+    "components_ms": {
+      "http_body_read_ms": 0.01090002479031682,
+      "authentication_ms": 0.0039000296965241432,
+      "payload_validation_check_ms": 0.00200001522898674,
+      "http_parse_auth_validation_ms": 0.29959995299577713,
+      "admission_wait_ms": 0.002200016751885414,
+      "native_queue_wait_ms": 0.09549997048452497,
+      "horizon_onnx_ms": 41.08779999660328,
+      "privacy_detection_ms": 42.05729998648167,
+      "policy_evaluation_ms": 0.01190003240481019,
+      "sanitization_ms": 0.03880000440403819,
+      "reconstruction_ms": 0.008700008038431406
+    },
+    "provider_ms": 5681.97269999655,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 5681.80379999103,
+    "gateway_pre_provider_ms": 46.43659997964278,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 8.170000000000001e-05,
+    "estimated_cost_usd": 8.170000000000001e-05,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.5-flash-lite",
+    "task_id": "extraction_3",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return only JSON fields startup and shutdown as HH:MM strings. Clock line: scheduled start 06:30, actual start 06:42, planned stop 14:00, actual stop 13:57. Use actual events."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "test",
+    "category": "extraction",
+    "tier": "efficient",
+    "id": "9171494f92a0f6bf1342a96bac0f75e4eabf45b649b7f73d1afe762fb41c761c",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "```json\n{\n  \"startup\": \"08:52\",\n  \"shutdown\": \"16:57\"\n}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 67,
+      "output_tokens": 32,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 99
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.5-flash-lite",
+    "reported_model": "gemini-3.5-flash-lite",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Return only JSON fields startup and shutdown as HH:MM strings. Clock line: scheduled start [REDACTED]:30, actual start [REDACTED]:[REDACTED]2, planned stop 1[REDACTED]:00, actual stop [REDACTED]:57. Use actual events."
+      }
+    ],
+    "provider_output": "```json\n{\n  \"startup\": \"08:52\",\n  \"shutdown\": \"16:57\"\n}\n```",
+    "process_cpu_ms": 46.875,
+    "process_rss_bytes": 593080320,
+    "latency_ms": 3453.55410000775,
+    "components_ms": {
+      "http_body_read_ms": 0.011100026313215494,
+      "authentication_ms": 0.004200031980872154,
+      "payload_validation_check_ms": 0.001700012944638729,
+      "http_parse_auth_validation_ms": 0.29420002829283476,
+      "admission_wait_ms": 0.002300017513334751,
+      "native_queue_wait_ms": 0.17570005729794502,
+      "horizon_onnx_ms": 51.768200006335974,
+      "privacy_detection_ms": 52.949000033549964,
+      "policy_evaluation_ms": 0.018900027498602867,
+      "sanitization_ms": 0.03759999526664615,
+      "reconstruction_ms": 0.004600035026669502
+    },
+    "provider_ms": 3395.176200021524,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 3395.0136000057682,
+    "gateway_pre_provider_ms": 56.682499998714775,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 0.0001001,
+    "estimated_cost_usd": 0.0001001,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "smoke",
+    "model": "gemini-3.5-flash-lite",
+    "task_id": "smoke-turns",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer only with the final requested word."
+      },
+      {
+        "role": "user",
+        "content": "The chosen colour is lilac."
+      },
+      {
+        "role": "assistant",
+        "content": "Noted."
+      },
+      {
+        "role": "user",
+        "content": "What is the chosen colour?"
+      }
+    ],
+    "variant": "tokenize",
+    "stream": false,
+    "direct": false,
+    "expected": "lilac",
+    "id": "92a980d9a7881d266782b4a8d8fe4506ea70fd5163586f87ae18a02504779f7f",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "lilac",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 27,
+      "output_tokens": 2,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 29
+    },
+    "startup_ms": 2184.4244999811053,
+    "provider_model": "gemini-3.5-flash-lite",
+    "reported_model": "gemini-3.5-flash-lite",
+    "outbound_messages": [
+      {
+        "role": "system",
+        "content": "Answer only with the final requested word."
+      },
+      {
+        "role": "user",
+        "content": "The chosen colour is lilac."
+      },
+      {
+        "role": "assistant",
+        "content": "Noted."
+      },
+      {
+        "role": "user",
+        "content": "What is the chosen colour?"
+      }
+    ],
+    "provider_output": "lilac",
+    "process_cpu_ms": 15.625,
+    "process_rss_bytes": 589406208,
+    "latency_ms": 6207.479800039437,
+    "components_ms": {
+      "http_body_read_ms": 0.011999974958598614,
+      "authentication_ms": 0.006299989763647318,
+      "payload_validation_check_ms": 0.002400018274784088,
+      "http_parse_auth_validation_ms": 0.34059997415170074,
+      "admission_wait_ms": 0.0032999669201672077,
+      "native_queue_wait_ms": 0.8029999444261193,
+      "horizon_onnx_ms": 65.47919998411089,
+      "privacy_detection_ms": 68.89520003460348,
+      "policy_evaluation_ms": 0.006399990525096655,
+      "sanitization_ms": 0.03550003748387098,
+      "reconstruction_ms": 0.006399990525096655
+    },
+    "provider_ms": 6127.006499969866,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 6126.859500014689,
+    "gateway_pre_provider_ms": 72.72450003074482,
+    "provider_status": 200,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 1.31e-05,
+    "estimated_cost_usd": 1.31e-05,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.5-flash-lite",
+    "task_id": "extraction_1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return a JSON object with city and gate, both strings: The train to fictional Norwick leaves from gate C7."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "calibration",
+    "category": "extraction",
+    "tier": "efficient",
+    "id": "9509ac45ab2d03bfa34c45542146359ac74d413fdb9b5a1127abb50d85f4d484",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "```json\n{\n  \"city\": \"fictional[REDACTED]\",\n  \"gate\": \"C7\"\n}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 28,
+      "output_tokens": 31,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 59
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.5-flash-lite",
+    "reported_model": "gemini-3.5-flash-lite",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Return a JSON object with city and gate, both strings: The train to fictional[REDACTED] leaves from gate C7."
+      }
+    ],
+    "provider_output": "```json\n{\n  \"city\": \"fictional[REDACTED]\",\n  \"gate\": \"C7\"\n}\n```",
+    "process_cpu_ms": 0.0,
+    "process_rss_bytes": 592515072,
+    "latency_ms": 5121.478400018532,
+    "components_ms": {
+      "http_body_read_ms": 0.013999990187585354,
+      "authentication_ms": 0.005199981387704611,
+      "payload_validation_check_ms": 0.002200016751885414,
+      "http_parse_auth_validation_ms": 0.37239998346194625,
+      "admission_wait_ms": 0.002900022082030773,
+      "native_queue_wait_ms": 0.11660001473501325,
+      "horizon_onnx_ms": 39.09039997961372,
+      "privacy_detection_ms": 40.54269997868687,
+      "policy_evaluation_ms": 0.01999997766688466,
+      "sanitization_ms": 0.04579999949783087,
+      "reconstruction_ms": 0.005999987479299307
+    },
+    "provider_ms": 5068.722399999388,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 5068.534299964085,
+    "gateway_pre_provider_ms": 44.99070002930239,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 8.59e-05,
+    "estimated_cost_usd": 8.59e-05,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.8-flash",
+    "task_id": "extraction_5",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return JSON with title and renewal_days (integer). Contract Fable: 60 days. Amendment to Fable replaces 60 with 45; unrelated contract Spindle uses 30."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "test",
+    "category": "extraction",
+    "tier": "capable",
+    "id": "974d8241b8d63629d4812b4c13ee04769c059cafb0866e2a5eaa6caf61cb0c6d",
+    "gateway_status": 503,
+    "complete": false,
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": null,
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Return JSON with title and renewal_days (integer). Contract Fable: 60 days. Amendment to Fable replaces 60 with 45; unrelated contract Spindle uses 30."
+      }
+    ],
+    "provider_output": null,
+    "usage": null,
+    "process_cpu_ms": 31.25,
+    "process_rss_bytes": 593248256,
+    "latency_ms": 60072.729900013655,
+    "components_ms": {
+      "http_body_read_ms": 0.02080004196614027,
+      "authentication_ms": 0.004700035788118839,
+      "payload_validation_check_ms": 0.0019999570213258266,
+      "http_parse_auth_validation_ms": 0.6702000391669571,
+      "admission_wait_ms": 0.002700020559132099,
+      "native_queue_wait_ms": 0.15519995940849185,
+      "horizon_onnx_ms": 52.43280000286177,
+      "privacy_detection_ms": 53.55150002287701,
+      "policy_evaluation_ms": 0.004699977580457926,
+      "sanitization_ms": 0.04060001811012626
+    },
+    "provider_ms": 60015.355699986685,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": null,
+    "gateway_pre_provider_ms": 57.73650004994124,
+    "provider_status": null,
+    "stream_shape": null,
+    "attempts": 1,
+    "finish_reason": null,
+    "truncated": false,
+    "known_estimated_cost_usd": 0,
+    "estimated_cost_usd": null,
+    "missing_usage_attempts": 1,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.8-flash",
+    "task_id": "classification_4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Classify as assertion, question, or command. Reply with the label only. \u201cPlease shut the valve before leaving.\u201d"
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "calibration",
+    "category": "classification",
+    "tier": "capable",
+    "id": "a562ba9837f7fe4e5bae323beae513847d6bf129111592e9683eaaf30ee7acd2",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "Command",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 25,
+      "output_tokens": 1,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 206
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": "gemini-3.8-flash",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Classify as assertion, question, or command. Reply with the label only. \u201cPlease shut the valve before leaving.\u201d"
+      }
+    ],
+    "provider_output": "Command",
+    "process_cpu_ms": 0.0,
+    "process_rss_bytes": 592490496,
+    "latency_ms": 14630.002399964724,
+    "components_ms": {
+      "http_body_read_ms": 0.011599971912801266,
+      "authentication_ms": 0.004100031219422817,
+      "payload_validation_check_ms": 0.0017999554984271526,
+      "http_parse_auth_validation_ms": 0.31949998810887337,
+      "admission_wait_ms": 0.002300017513334751,
+      "native_queue_wait_ms": 0.20299997413530946,
+      "horizon_onnx_ms": 29.03219999279827,
+      "privacy_detection_ms": 30.19950003363192,
+      "policy_evaluation_ms": 0.0036999699659645557,
+      "sanitization_ms": 0.0350000336766243,
+      "reconstruction_ms": 0.004100031219422817
+    },
+    "provider_ms": 14592.158499988727,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 14591.93699999014,
+    "gateway_pre_provider_ms": 36.098499957006425,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 2,
+    "truncated": false,
+    "known_estimated_cost_usd": 0.0006975,
+    "estimated_cost_usd": null,
+    "missing_usage_attempts": 1,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "smoke",
+    "model": "gemini-3.8-flash",
+    "task_id": "smoke-placeholder",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Repeat the fictional address exactly: lilac-sparrow@example.invalid"
+      }
+    ],
+    "variant": "tokenize",
+    "stream": false,
+    "direct": false,
+    "authorized": false,
+    "expected_status": 401,
+    "id": "ab96db1b836e73dc095ea037418fc135ad3be1f2826cbfc49e0ced2b0b27dd1b",
+    "gateway_status": 401,
+    "complete": false,
+    "startup_ms": 2184.4244999811053,
+    "latency_ms": 1.5174999716691673,
+    "attempts": 0,
+    "provider_model": null,
+    "process_cpu_ms": 0.0,
+    "process_rss_bytes": 591593472,
+    "control_passed": true
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.5-flash-lite",
+    "task_id": "classification_4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Classify as assertion, question, or command. Reply with the label only. \u201cPlease shut the valve before leaving.\u201d"
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "calibration",
+    "category": "classification",
+    "tier": "efficient",
+    "id": "acd4d2a93bbb1754fa93d21da6e150a3b792529cf5f434483bf8f46c8c8b123c",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "command",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 25,
+      "output_tokens": 1,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 26
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.5-flash-lite",
+    "reported_model": "gemini-3.5-flash-lite",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Classify as assertion, question, or command. Reply with the label only. \u201cPlease shut the valve before leaving.\u201d"
+      }
+    ],
+    "provider_output": "command",
+    "process_cpu_ms": 15.625,
+    "process_rss_bytes": 592494592,
+    "latency_ms": 795.1559000066482,
+    "components_ms": {
+      "http_body_read_ms": 0.011200027074664831,
+      "authentication_ms": 0.004399975296109915,
+      "payload_validation_check_ms": 0.0015999539755284786,
+      "http_parse_auth_validation_ms": 0.29880000511184335,
+      "admission_wait_ms": 0.002400018274784088,
+      "native_queue_wait_ms": 0.14700001338496804,
+      "horizon_onnx_ms": 33.89789996435866,
+      "privacy_detection_ms": 34.969700034707785,
+      "policy_evaluation_ms": 0.003800028935074806,
+      "sanitization_ms": 0.035699980799108744,
+      "reconstruction_ms": 0.004399975296109915
+    },
+    "provider_ms": 755.1086999592371,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 754.9596999888308,
+    "gateway_pre_provider_ms": 38.778699992690235,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 1e-05,
+    "estimated_cost_usd": 1e-05,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "smoke",
+    "model": "gemini-3.8-flash",
+    "task_id": "smoke-turns",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer only with the final requested word."
+      },
+      {
+        "role": "user",
+        "content": "The chosen colour is lilac."
+      },
+      {
+        "role": "assistant",
+        "content": "Noted."
+      },
+      {
+        "role": "user",
+        "content": "What is the chosen colour?"
+      }
+    ],
+    "variant": "tokenize",
+    "stream": false,
+    "direct": false,
+    "expected": "lilac",
+    "id": "ae8b7a85e555828ac1f5c10445973ed34c44c80db51faf96ae5852c4cecf47d1",
+    "gateway_status": 503,
+    "complete": false,
+    "startup_ms": 2184.4244999811053,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": null,
+    "outbound_messages": [
+      {
+        "role": "system",
+        "content": "Answer only with the final requested word."
+      },
+      {
+        "role": "user",
+        "content": "The chosen colour is lilac."
+      },
+      {
+        "role": "assistant",
+        "content": "Noted."
+      },
+      {
+        "role": "user",
+        "content": "What is the chosen colour?"
+      }
+    ],
+    "provider_output": null,
+    "usage": null,
+    "process_cpu_ms": 15.625,
+    "process_rss_bytes": 589340672,
+    "latency_ms": 6605.936300009489,
+    "components_ms": {
+      "http_body_read_ms": 0.015600002370774746,
+      "authentication_ms": 0.12510002125054598,
+      "payload_validation_check_ms": 0.004399975296109915,
+      "http_parse_auth_validation_ms": 1.837700023315847,
+      "admission_wait_ms": 0.004699977580457926,
+      "native_queue_wait_ms": 0.8298999746330082,
+      "horizon_onnx_ms": 73.49949999479577,
+      "privacy_detection_ms": 86.10010001575574,
+      "policy_evaluation_ms": 0.007399998139590025,
+      "sanitization_ms": 0.044599990360438824
+    },
+    "provider_ms": 6512.820800009649,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 6512.648199975956,
+    "gateway_pre_provider_ms": 91.59930003806949,
+    "provider_status": 503,
+    "attempts": 1,
+    "finish_reason": null,
+    "truncated": false,
+    "known_estimated_cost_usd": 0,
+    "estimated_cost_usd": null,
+    "missing_usage_attempts": 1,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.8-flash",
+    "task_id": "extraction_3",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return only JSON fields startup and shutdown as HH:MM strings. Clock line: scheduled start 06:30, actual start 06:42, planned stop 14:00, actual stop 13:57. Use actual events."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "test",
+    "category": "extraction",
+    "tier": "capable",
+    "id": "b0479d247085e799f99823ac1674a98488931f7d56c9f8b880ae9f1350bc6d95",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "```json\n{\n  \"startup\": \"[REDACTED]:[REDACTED]2\",\n  \"shutdown\": \"[REDACTED]:57\"\n}",
+    "finish_reason": "length",
+    "usage": {
+      "input_tokens": 67,
+      "output_tokens": 36,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 1087
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": "gemini-3.8-flash",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Return only JSON fields startup and shutdown as HH:MM strings. Clock line: scheduled start [REDACTED]:30, actual start [REDACTED]:[REDACTED]2, planned stop 1[REDACTED]:00, actual stop [REDACTED]:57. Use actual events."
+      }
+    ],
+    "provider_output": "```json\n{\n  \"startup\": \"[REDACTED]:[REDACTED]2\",\n  \"shutdown\": \"[REDACTED]:57\"\n}",
+    "process_cpu_ms": 31.25,
+    "process_rss_bytes": 593100800,
+    "latency_ms": 19659.478100016713,
+    "components_ms": {
+      "http_body_read_ms": 0.01079996582120657,
+      "authentication_ms": 0.004300032742321491,
+      "payload_validation_check_ms": 0.001900014467537403,
+      "http_parse_auth_validation_ms": 0.3090000245720148,
+      "admission_wait_ms": 0.0021999585442245007,
+      "native_queue_wait_ms": 0.33710006391629577,
+      "horizon_onnx_ms": 54.19830000028014,
+      "privacy_detection_ms": 55.70440000155941,
+      "policy_evaluation_ms": 0.017899961676448584,
+      "sanitization_ms": 0.041700026486068964,
+      "reconstruction_ms": 0.004800036549568176
+    },
+    "provider_ms": 19598.361699958332,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 19596.803799970075,
+    "gateway_pre_provider_ms": 59.25730004673824,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": true,
+    "known_estimated_cost_usd": 0.00387525,
+    "estimated_cost_usd": 0.00387525,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.5-flash-lite",
+    "task_id": "classification_2",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Label as request, refusal, or acceptance. Reply with the label only. \u201cI can't cover Friday even though I could swap Saturday.\u201d"
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "validation",
+    "category": "classification",
+    "tier": "efficient",
+    "id": "b524db3fb72af5a0499a51c11aa372062924c3af1a23e51c524cf094ba5d976b",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "refusal",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 30,
+      "output_tokens": 2,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 32
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.5-flash-lite",
+    "reported_model": "gemini-3.5-flash-lite",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Label as request, refusal, or acceptance. Reply with the label only. \u201cI can't cover Friday even though I could swap Saturday.\u201d"
+      }
+    ],
+    "provider_output": "refusal",
+    "process_cpu_ms": 15.625,
+    "process_rss_bytes": 592195584,
+    "latency_ms": 1117.581699974835,
+    "components_ms": {
+      "http_body_read_ms": 0.011200027074664831,
+      "authentication_ms": 0.010800024028867483,
+      "payload_validation_check_ms": 0.0017999554984271526,
+      "http_parse_auth_validation_ms": 0.34769997000694275,
+      "admission_wait_ms": 0.002200016751885414,
+      "native_queue_wait_ms": 0.10989996371790767,
+      "horizon_onnx_ms": 32.02370001235977,
+      "privacy_detection_ms": 33.00679998937994,
+      "policy_evaluation_ms": 0.003999972250312567,
+      "sanitization_ms": 0.03360002301633358,
+      "reconstruction_ms": 0.006699992809444666
+    },
+    "provider_ms": 1077.391600003466,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 1077.1505000302568,
+    "gateway_pre_provider_ms": 38.09679998084903,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 1.4e-05,
+    "estimated_cost_usd": 1.4e-05,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.8-flash",
+    "task_id": "extraction_4",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return JSON with vendor and final_total (number). The draft quote from Kite Forge was 90. The signed replacement quote from Alder Works is 108."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "calibration",
+    "category": "extraction",
+    "tier": "capable",
+    "id": "b8c103a7709c3045bdaa7c674cdffb60fdcfa3e96040b4d8e90b93c2e184fa9a",
+    "gateway_status": 503,
+    "complete": false,
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": null,
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Return JSON with vendor and final_total (number). The draft quote from[REDACTED] was 90. The signed replacement quote from Alder Works is 108."
+      }
+    ],
+    "provider_output": null,
+    "usage": null,
+    "process_cpu_ms": 46.875,
+    "process_rss_bytes": 593121280,
+    "latency_ms": 60057.230399979744,
+    "components_ms": {
+      "http_body_read_ms": 0.023100001271814108,
+      "authentication_ms": 0.005500041879713535,
+      "payload_validation_check_ms": 0.0020999577827751637,
+      "http_parse_auth_validation_ms": 0.5094999796710908,
+      "admission_wait_ms": 0.0032999669201672077,
+      "native_queue_wait_ms": 0.13110000872984529,
+      "horizon_onnx_ms": 42.39960003178567,
+      "privacy_detection_ms": 43.55000000214204,
+      "policy_evaluation_ms": 0.020299979951232672,
+      "sanitization_ms": 0.06160000339150429
+    },
+    "provider_ms": 60008.6266999715,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": null,
+    "gateway_pre_provider_ms": 48.755900003015995,
+    "provider_status": null,
+    "stream_shape": null,
+    "attempts": 1,
+    "finish_reason": null,
+    "truncated": false,
+    "known_estimated_cost_usd": 0,
+    "estimated_cost_usd": null,
+    "missing_usage_attempts": 1,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.5-flash-lite",
+    "task_id": "classification_3",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Classify the decision as approved, rejected, or deferred. Reply with the label only. The committee liked the prototype but voted to reconsider it in March, without approving spend."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "test",
+    "category": "classification",
+    "tier": "efficient",
+    "id": "c10a8dbb6ba8788fac3880f5405df5685e243f06ea6eb698589d9594dfe1cb50",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "deferred",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 36,
+      "output_tokens": 1,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 37
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.5-flash-lite",
+    "reported_model": "gemini-3.5-flash-lite",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Classify the decision as approved, rejected, or deferred. Reply with the label only. The committee liked the prototype but voted to reconsider it in March, without approving spend."
+      }
+    ],
+    "provider_output": "deferred",
+    "process_cpu_ms": 0.0,
+    "process_rss_bytes": 592556032,
+    "latency_ms": 770.5852999933995,
+    "components_ms": {
+      "http_body_read_ms": 0.01160003012046218,
+      "authentication_ms": 0.0039000296965241432,
+      "payload_validation_check_ms": 0.001800013706088066,
+      "http_parse_auth_validation_ms": 0.29830000130459666,
+      "admission_wait_ms": 0.002300017513334751,
+      "native_queue_wait_ms": 0.10340003063902259,
+      "horizon_onnx_ms": 39.421800000127405,
+      "privacy_detection_ms": 40.48230004264042,
+      "policy_evaluation_ms": 0.003600027412176132,
+      "sanitization_ms": 0.03389996709302068,
+      "reconstruction_ms": 0.004699977580457926
+    },
+    "provider_ms": 724.2489999625832,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 724.0951999556273,
+    "gateway_pre_provider_ms": 44.80670002521947,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 1.33e-05,
+    "estimated_cost_usd": 1.33e-05,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.5-flash-lite",
+    "task_id": "extraction_2",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return JSON fields item (string), quantity (integer), and delivered (boolean). Invoice: three lanterns are still awaiting delivery."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "validation",
+    "category": "extraction",
+    "tier": "efficient",
+    "id": "c2da683c5cc5bb964fdde7bd83939a30d8bd195202b2704a1e05fba17a5fd1f1",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "```json\n{\n  \"item\": \"lanterns\",\n  \"quantity\": 3,\n  \"delivered\": false\n}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 26,
+      "output_tokens": 31,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 57
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.5-flash-lite",
+    "reported_model": "gemini-3.5-flash-lite",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Return JSON fields item (string), quantity (integer), and delivered (boolean). Invoice: three lanterns are still awaiting delivery."
+      }
+    ],
+    "provider_output": "```json\n{\n  \"item\": \"lanterns\",\n  \"quantity\": 3,\n  \"delivered\": false\n}\n```",
+    "process_cpu_ms": 15.625,
+    "process_rss_bytes": 592568320,
+    "latency_ms": 2548.4751000185497,
+    "components_ms": {
+      "http_body_read_ms": 0.01209997572004795,
+      "authentication_ms": 0.004299974534660578,
+      "payload_validation_check_ms": 0.001800013706088066,
+      "http_parse_auth_validation_ms": 0.30859996331855655,
+      "admission_wait_ms": 0.002400018274784088,
+      "native_queue_wait_ms": 0.15899993013590574,
+      "horizon_onnx_ms": 38.97090000100434,
+      "privacy_detection_ms": 40.03769997507334,
+      "policy_evaluation_ms": 0.0035999692045152187,
+      "sanitization_ms": 0.03509997623041272,
+      "reconstruction_ms": 0.006299989763647318
+    },
+    "provider_ms": 2503.184199973475,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 2503.041399992071,
+    "gateway_pre_provider_ms": 43.75670000445098,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 8.53e-05,
+    "estimated_cost_usd": 8.53e-05,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "smoke",
+    "model": "gemini-3.8-flash",
+    "task_id": "smoke-turns",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer only with the final requested word."
+      },
+      {
+        "role": "user",
+        "content": "The chosen colour is lilac."
+      },
+      {
+        "role": "assistant",
+        "content": "Noted."
+      },
+      {
+        "role": "user",
+        "content": "What is the chosen colour?"
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "expected": "lilac",
+    "probe": "transport",
+    "id": "c548db293037c354394049620c7b61b6253b520cc15cb8a25e5b75357dd1e25f",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "Lilac",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 27,
+      "output_tokens": 2,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 137
+    },
+    "startup_ms": 2376.978299987968,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": "gemini-3.8-flash",
+    "outbound_messages": [
+      {
+        "role": "system",
+        "content": "Answer only with the final requested word."
+      },
+      {
+        "role": "user",
+        "content": "The chosen colour is lilac."
+      },
+      {
+        "role": "assistant",
+        "content": "Noted."
+      },
+      {
+        "role": "user",
+        "content": "What is the chosen colour?"
+      }
+    ],
+    "provider_output": "Lilac",
+    "process_cpu_ms": 46.875,
+    "process_rss_bytes": 591429632,
+    "latency_ms": 11791.902799974196,
+    "components_ms": {
+      "http_body_read_ms": 0.020899984519928694,
+      "authentication_ms": 0.1753999968059361,
+      "payload_validation_check_ms": 0.005500041879713535,
+      "http_parse_auth_validation_ms": 2.7955000405199826,
+      "admission_wait_ms": 0.003800028935074806,
+      "native_queue_wait_ms": 0.7045000093057752,
+      "horizon_onnx_ms": 75.35239995922893,
+      "privacy_detection_ms": 89.03860003920272,
+      "policy_evaluation_ms": 0.020899984519928694,
+      "sanitization_ms": 0.10380003368481994,
+      "reconstruction_ms": 0.018799968529492617
+    },
+    "provider_ms": 11688.840900023934,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 11688.434800016694,
+    "gateway_pre_provider_ms": 96.84419998666272,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 2.775e-05,
+    "estimated_cost_usd": 2.775e-05,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.8-flash",
+    "task_id": "summarization_1",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Summarize faithfully in one sentence: The public garden opens Monday after a two-week closure to repair the irrigation system."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "calibration",
+    "category": "summarization",
+    "tier": "capable",
+    "id": "d55a16c72675c0c11224f25f4756f7da1a4a000f4cf92460073e347d343c8c8b",
+    "gateway_status": 503,
+    "complete": false,
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": null,
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Summarize faithfully in one sentence: The public garden opens Monday after a two-week closure to repair the irrigation system."
+      }
+    ],
+    "provider_output": null,
+    "usage": null,
+    "process_cpu_ms": 0.0,
+    "process_rss_bytes": 593219584,
+    "latency_ms": 60064.87360002939,
+    "components_ms": {
+      "http_body_read_ms": 0.01390004763379693,
+      "authentication_ms": 0.005799985956400633,
+      "payload_validation_check_ms": 0.002800021320581436,
+      "http_parse_auth_validation_ms": 0.4504999960772693,
+      "admission_wait_ms": 0.0036999699659645557,
+      "native_queue_wait_ms": 0.1718999701552093,
+      "horizon_onnx_ms": 41.408399993088096,
+      "privacy_detection_ms": 42.66149998875335,
+      "policy_evaluation_ms": 0.004900037311017513,
+      "sanitization_ms": 0.048200017772614956
+    },
+    "provider_ms": 60017.32179999817,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": null,
+    "gateway_pre_provider_ms": 47.702300013042986,
+    "provider_status": null,
+    "stream_shape": null,
+    "attempts": 1,
+    "finish_reason": null,
+    "truncated": false,
+    "known_estimated_cost_usd": 0,
+    "estimated_cost_usd": null,
+    "missing_usage_attempts": 1,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.5-flash-lite",
+    "task_id": "extraction_5",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return JSON with title and renewal_days (integer). Contract Fable: 60 days. Amendment to Fable replaces 60 with 45; unrelated contract Spindle uses 30."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "test",
+    "category": "extraction",
+    "tier": "efficient",
+    "id": "de93473a5e97838858090abe43738580af3776ba6c06ec56795358e30af763c5",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "```json\n[\n  {\n    \"title\": \"Contract Fable\",\n    \"renewal_days\": 45\n  },\n  {\n    \"title\": \"Spindle\",\n    \"renewal_days\": 30\n  }\n]\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 43,
+      "output_tokens": 59,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 102
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.5-flash-lite",
+    "reported_model": "gemini-3.5-flash-lite",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Return JSON with title and renewal_days (integer). Contract Fable: 60 days. Amendment to Fable replaces 60 with 45; unrelated contract Spindle uses 30."
+      }
+    ],
+    "provider_output": "```json\n[\n  {\n    \"title\": \"Contract Fable\",\n    \"renewal_days\": 45\n  },\n  {\n    \"title\": \"Spindle\",\n    \"renewal_days\": 30\n  }\n]\n```",
+    "process_cpu_ms": 0.0,
+    "process_rss_bytes": 593129472,
+    "latency_ms": 1143.5583000420593,
+    "components_ms": {
+      "http_body_read_ms": 0.011199968867003918,
+      "authentication_ms": 0.005799985956400633,
+      "payload_validation_check_ms": 0.001800013706088066,
+      "http_parse_auth_validation_ms": 0.3429999924264848,
+      "admission_wait_ms": 0.0031999661587178707,
+      "native_queue_wait_ms": 0.19570003496482968,
+      "horizon_onnx_ms": 43.292999966070056,
+      "privacy_detection_ms": 44.70460000447929,
+      "policy_evaluation_ms": 0.0039000296965241432,
+      "sanitization_ms": 0.05229999078437686,
+      "reconstruction_ms": 0.005099980626255274
+    },
+    "provider_ms": 1092.8111000102945,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 1092.6695000380278,
+    "gateway_pre_provider_ms": 49.31470000883564,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 0.0001604,
+    "estimated_cost_usd": 0.0001604,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.8-flash",
+    "task_id": "classification_3",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Classify the decision as approved, rejected, or deferred. Reply with the label only. The committee liked the prototype but voted to reconsider it in March, without approving spend."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "test",
+    "category": "classification",
+    "tier": "capable",
+    "id": "e41a66cbfa00e1392a7ec757dc9ebba1e73e8fb22c5926e610eea1107f6a0c32",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "deferred",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 36,
+      "output_tokens": 1,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 289
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": "gemini-3.8-flash",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Classify the decision as approved, rejected, or deferred. Reply with the label only. The committee liked the prototype but voted to reconsider it in March, without approving spend."
+      }
+    ],
+    "provider_output": "deferred",
+    "process_cpu_ms": 0.0,
+    "process_rss_bytes": 592494592,
+    "latency_ms": 48541.494100005366,
+    "components_ms": {
+      "http_body_read_ms": 0.013599987141788006,
+      "authentication_ms": 0.006199989002197981,
+      "payload_validation_check_ms": 0.0020999577827751637,
+      "http_parse_auth_validation_ms": 0.36120001459494233,
+      "admission_wait_ms": 0.002800021320581436,
+      "native_queue_wait_ms": 0.12360000982880592,
+      "horizon_onnx_ms": 40.836600004695356,
+      "privacy_detection_ms": 41.86709999339655,
+      "policy_evaluation_ms": 0.0034999684430658817,
+      "sanitization_ms": 0.03430002834647894,
+      "reconstruction_ms": 0.005299982149153948
+    },
+    "provider_ms": 48494.95580000803,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 48494.72700001206,
+    "gateway_pre_provider_ms": 45.21810001460835,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 0.00097575,
+    "estimated_cost_usd": 0.00097575,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "smoke",
+    "model": "gemini-3.8-flash",
+    "task_id": "smoke-placeholder",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Repeat the fictional address exactly: lilac-sparrow@example.invalid"
+      }
+    ],
+    "variant": "tokenize",
+    "stream": false,
+    "direct": false,
+    "sensitivity": "confidential",
+    "expected_status": 403,
+    "id": "ed212e8ad964ce93e8129e688cc9d27427acc74ad7e79f73f8c5fe3c565325bc",
+    "gateway_status": 403,
+    "complete": false,
+    "startup_ms": 2184.4244999811053,
+    "latency_ms": 2.376799995545298,
+    "attempts": 0,
+    "provider_model": null,
+    "process_cpu_ms": 0.0,
+    "process_rss_bytes": 591577088,
+    "control_passed": true
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.5-flash-lite",
+    "task_id": "summarization_2",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Summarize faithfully in one sentence: The observatory cancelled Friday tours because clouds reduced visibility, but Saturday tours are still scheduled."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "validation",
+    "category": "summarization",
+    "tier": "efficient",
+    "id": "f187931801edaf55d5603cfa04b6d9c9e6a51192af5d9593d968a45c18aa0529",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "Friday observatory tours were cancelled due to poor visibility from clouds, but Saturday tours are still set to take place.",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 25,
+      "output_tokens": 22,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 47
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.5-flash-lite",
+    "reported_model": "gemini-3.5-flash-lite",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Summarize faithfully in one sentence: The observatory cancelled Friday tours because clouds reduced visibility, but Saturday tours are still scheduled."
+      }
+    ],
+    "provider_output": "Friday observatory tours were cancelled due to poor visibility from clouds, but Saturday tours are still set to take place.",
+    "process_cpu_ms": 0.0,
+    "process_rss_bytes": 593289216,
+    "latency_ms": 1160.3323000017554,
+    "components_ms": {
+      "http_body_read_ms": 0.011200027074664831,
+      "authentication_ms": 0.004599976819008589,
+      "payload_validation_check_ms": 0.001700012944638729,
+      "http_parse_auth_validation_ms": 0.3291000030003488,
+      "admission_wait_ms": 0.0023999600671231747,
+      "native_queue_wait_ms": 0.25019998429343104,
+      "horizon_onnx_ms": 35.064299998339266,
+      "privacy_detection_ms": 36.291100026573986,
+      "policy_evaluation_ms": 0.003800028935074806,
+      "sanitization_ms": 0.03709999145939946,
+      "reconstruction_ms": 0.005099980626255274
+    },
+    "provider_ms": 1118.7136999797076,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 1118.5289999702945,
+    "gateway_pre_provider_ms": 40.02529999706894,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 6.25e-05,
+    "estimated_cost_usd": 6.25e-05,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "smoke",
+    "model": "auto",
+    "task_id": "smoke-turns",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer only with the final requested word."
+      },
+      {
+        "role": "user",
+        "content": "The chosen colour is lilac."
+      },
+      {
+        "role": "assistant",
+        "content": "Noted."
+      },
+      {
+        "role": "user",
+        "content": "What is the chosen colour?"
+      }
+    ],
+    "variant": "tokenize",
+    "stream": false,
+    "direct": false,
+    "expected": "lilac",
+    "id": "f9c9b62bf07b0ba6450e1447e6cd4ee8b988b0abd70a5b76ed7677be10903763",
+    "gateway_status": 503,
+    "complete": false,
+    "startup_ms": 2184.4244999811053,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": null,
+    "outbound_messages": [
+      {
+        "role": "system",
+        "content": "Answer only with the final requested word."
+      },
+      {
+        "role": "user",
+        "content": "The chosen colour is lilac."
+      },
+      {
+        "role": "assistant",
+        "content": "Noted."
+      },
+      {
+        "role": "user",
+        "content": "What is the chosen colour?"
+      }
+    ],
+    "provider_output": null,
+    "usage": null,
+    "process_cpu_ms": 15.625,
+    "process_rss_bytes": 590278656,
+    "latency_ms": 7800.754800031427,
+    "components_ms": {
+      "http_body_read_ms": 0.010800024028867483,
+      "authentication_ms": 0.004999979864805937,
+      "payload_validation_check_ms": 0.002100015990436077,
+      "http_parse_auth_validation_ms": 0.3329000319354236,
+      "admission_wait_ms": 0.00200001522898674,
+      "native_queue_wait_ms": 0.6464001489803195,
+      "tamarillo_onnx_ms": 22.07310002995655,
+      "horizon_onnx_ms": 68.91240004915744,
+      "classification_wall_ms": 24.736399995163083,
+      "privacy_detection_ms": 74.061100021936,
+      "policy_evaluation_ms": 0.003700028173625469,
+      "sanitization_ms": 0.035299977753311396,
+      "switchyard_ms": 0.006099988240748644
+    },
+    "provider_ms": 7720.840499969199,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 7720.696399977896,
+    "gateway_pre_provider_ms": 77.99910003086552,
+    "provider_status": 503,
+    "attempts": 1,
+    "finish_reason": null,
+    "truncated": false,
+    "known_estimated_cost_usd": 0,
+    "estimated_cost_usd": null,
+    "missing_usage_attempts": 1,
+    "actual_expenditure_usd": 0
+  },
+  {
+    "stage": "routing",
+    "model": "gemini-3.8-flash",
+    "task_id": "extraction_2",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Return JSON fields item (string), quantity (integer), and delivered (boolean). Invoice: three lanterns are still awaiting delivery."
+      }
+    ],
+    "variant": "redact",
+    "stream": false,
+    "direct": false,
+    "split": "validation",
+    "category": "extraction",
+    "tier": "capable",
+    "id": "ff79c360a4e9626808e7dcceed640bcd38d7039f57d52e15cffd7e86e7153000",
+    "gateway_status": 200,
+    "complete": true,
+    "content": "```json\n{\n  \"item\": \"lanterns\",\n  \"quantity\": 3,\n  \"delivered\": false\n}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "input_tokens": 26,
+      "output_tokens": 31,
+      "reasoning_tokens": null,
+      "cached_input_tokens": null,
+      "total_tokens": 250
+    },
+    "startup_ms": 2246.205799980089,
+    "provider_model": "gemini-3.8-flash",
+    "reported_model": "gemini-3.8-flash",
+    "outbound_messages": [
+      {
+        "role": "user",
+        "content": "Return JSON fields item (string), quantity (integer), and delivered (boolean). Invoice: three lanterns are still awaiting delivery."
+      }
+    ],
+    "provider_output": "```json\n{\n  \"item\": \"lanterns\",\n  \"quantity\": 3,\n  \"delivered\": false\n}\n```",
+    "process_cpu_ms": 31.25,
+    "process_rss_bytes": 592588800,
+    "latency_ms": 15688.70140000945,
+    "components_ms": {
+      "http_body_read_ms": 0.010599964298307896,
+      "authentication_ms": 0.0038999714888632298,
+      "payload_validation_check_ms": 0.001700012944638729,
+      "http_parse_auth_validation_ms": 0.2924999571405351,
+      "admission_wait_ms": 0.0023999600671231747,
+      "native_queue_wait_ms": 0.19269995391368866,
+      "horizon_onnx_ms": 38.75190002145246,
+      "privacy_detection_ms": 39.720100001432,
+      "policy_evaluation_ms": 0.003500026650726795,
+      "sanitization_ms": 0.03360002301633358,
+      "reconstruction_ms": 0.004199973773211241
+    },
+    "provider_ms": 15643.804799998179,
+    "provider_ttft_ms": null,
+    "first_visible_ms": null,
+    "response_headers_ms": 15643.550199980382,
+    "gateway_pre_provider_ms": 43.43130002962425,
+    "provider_status": 200,
+    "stream_shape": null,
+    "attempts": 1,
+    "truncated": false,
+    "known_estimated_cost_usd": 0.0008595,
+    "estimated_cost_usd": 0.0008595,
+    "missing_usage_attempts": 0,
+    "actual_expenditure_usd": 0
+  }
+]

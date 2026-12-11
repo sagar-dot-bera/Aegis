@@ -1,0 +1,29 @@
+{
+  "utc": "2026-12-11T14:09:13.886205+00:00",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "logical_cpus": 16,
+  "physical_cpus": 10,
+  "system_ram_bytes": 16849256448,
+  "python": "3.13.5",
+  "onnxruntime": "1.32.0",
+  "execution_provider": "CPUExecutionProvider",
+  "horizon": {
+    "revision": "d68e6d89698de9bd91c1dadc49d16479024b7213",
+    "artifact_sha256": {
+      "config.json": "9dcc63e7feee779caf79932f9e400b22aab11dcbd4d173453071a139b2603a62",
+      "tokenizer.json": "ac6fc8196d1db9ef82e68f6088e8d77d711b8c6f07589cec7d9d59c4adfc9a1e",
+      "model_quantized.onnx": "0866ce86f352b1a1149049e87511aa68b1cb87958a3a4fa5ef5f63536d94ffa0"
+    }
+  },
+  "tamarillo": {
+    "revision": "1a6c1f8b5bafee6516dff9408c8616291c91deb5",
+    "artifact_sha256": {
+      "config.json": "67ef0834c3089c9d0ecbc3a3108c524a095ee83c9d593f7cd8d4cbf4a62b0af2",
+      "tokenizer.json": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+      "model_quantized.onnx": "a3147a6cd8f15b25944d5bf7de7006708205bd51208e0961e38cb02e1e08a3f8"
+    }
+  },
+  "seed": 20261208,
+  "starting_commit": "8a0438098ccc3c1d163590b8d683b1112f70cda7"
+}

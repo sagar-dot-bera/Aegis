@@ -12,6 +12,7 @@ from tokenizers import Tokenizer
 
 from aegis.adapters.onnx_contract import validate_onnx_contract
 from aegis.application.parallel_analysis import ComplexityDistribution
+from aegis.application.timing import measure
 
 REVISION = "1a6c1f8b5bafee6516dff9408c8616291c91deb5"
 CHECKSUMS = {
@@ -66,7 +67,8 @@ class TamarilloClassifier:
             "input_ids": np.asarray([encoding.ids], dtype=np.int64),
             "attention_mask": np.asarray([encoding.attention_mask], dtype=np.int64),
         }
-        logits = self._session.run(None, inputs)[0][0]
+        with measure("tamarillo_onnx_ms"):
+            logits = self._session.run(None, inputs)[0][0]
         if logits.shape != (3,) or not np.isfinite(logits).all():
             raise ValueError("Invalid classifier output")
         weights = np.exp(logits - np.max(logits))

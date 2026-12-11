@@ -10,7 +10,7 @@ import time
 import tomllib
 import uuid
 from collections import deque
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable, Coroutine
 from contextlib import asynccontextmanager
 from decimal import Decimal
 from pathlib import Path
@@ -26,7 +26,15 @@ from fastapi.responses import (
     Response,
     StreamingResponse,
 )
-from pydantic import BaseModel, ConfigDict, Field, SecretStr, model_validator
+from fastapi.routing import APIRoute
+from pydantic import (
+    AliasChoices,
+    BaseModel,
+    ConfigDict,
+    Field,
+    SecretStr,
+    model_validator,
+)
 from pydantic_settings import (
     BaseSettings,
     PydanticBaseSettingsSource,
@@ -59,11 +67,13 @@ from aegis.application.routing import (
     RoutingService,
 )
 from aegis.application.telemetry import Telemetry
+from aegis.application.timing import record, request_timings
 from aegis.domain.contracts import (
     InferenceRequest,
     Message,
     PrivacyAction,
     RequestContext,
+    Usage,
 )
 
 
@@ -90,6 +100,9 @@ class ProviderConfig(BaseModel):
     )
     streaming: bool = False
     stream_usage: bool = False
+    output_token_parameter: Literal["max_tokens", "max_completion_tokens"] = (
+        "max_tokens"
+    )
 
     @model_validator(mode="after")
     def validate_endpoint(self) -> "ProviderConfig":
@@ -97,6 +110,8 @@ class ProviderConfig(BaseModel):
             raise ValueError("OpenAI-compatible providers require a base URL")
         if self.kind == "gemini" and self.base_url is not None:
             raise ValueError("Gemini uses its fixed Google endpoint")
+        if self.kind == "gemini" and self.output_token_parameter != "max_tokens":
+            raise ValueError("Gemini uses max_tokens on the OpenAI-compatible endpoint")
         if self.stream_usage and not self.streaming:
             raise ValueError("Stream usage requires streaming support")
         return self
@@ -121,6 +136,7 @@ class Settings(BaseSettings):
     classifier_min_confidence: float = Field(default=0.5, ge=0, le=1)
     cost_mode: Literal["price_weight", "token_estimate"] = "price_weight"
     estimated_output_tokens: int = Field(default=512, ge=1)
+    max_output_tokens: int = Field(default=512, ge=1)
     requests_per_minute: int = Field(default=0, ge=0)
     provider_retries: int = Field(default=0, ge=0, le=5)
     circuit_failures: int = Field(default=0, ge=0)
@@ -243,11 +259,21 @@ class InferenceInput(BaseModel):
     messages: list[MessageInput] = Field(min_length=1, max_length=128)
     stream: bool = False
     sensitivity: Literal["normal", "confidential", "restricted"] = "normal"
+    max_output_tokens: int | None = Field(
+        default=None,
+        ge=1,
+        validation_alias=AliasChoices(
+            "max_output_tokens", "max_tokens", "max_completion_tokens"
+        ),
+    )
+    temperature: float | None = Field(default=None, ge=0, le=2)
 
     @model_validator(mode="after")
     def limit_total_content(self) -> "InferenceInput":
+        started = time.perf_counter()
         if sum(len(message.content) for message in self.messages) > 100_000:
             raise ValueError("Total message content exceeds the limit")
+        record("payload_validation_check_ms", started)
         return self
 
 
@@ -257,8 +283,41 @@ def error(status: int, code: str, message: str) -> JSONResponse:
     )
 
 
+def _response_usage(usage: Usage | None) -> dict[str, Any] | None:
+    if usage is None:
+        return None
+    result: dict[str, Any] = {
+        "prompt_tokens": usage.input_tokens,
+        "completion_tokens": usage.output_tokens,
+    }
+    if usage.total_tokens is not None:
+        result["total_tokens"] = usage.total_tokens
+    if usage.reasoning_tokens is not None:
+        result["completion_tokens_details"] = {
+            "reasoning_tokens": usage.reasoning_tokens
+        }
+    if usage.cached_input_tokens is not None:
+        result["prompt_tokens_details"] = {"cached_tokens": usage.cached_input_tokens}
+    return result
+
+
+class TimedRoute(APIRoute):
+    def get_route_handler(self) -> Callable[[Request], Coroutine[Any, Any, Response]]:
+        handler = super().get_route_handler()
+
+        async def run(request: Request) -> Response:
+            if request_timings.get() is not None:
+                request.state.parse_started = time.perf_counter()
+            return await handler(request)
+
+        return run
+
+
 def create_app(
-    settings: Settings | None = None, local_models: LocalModelRegistry | None = None
+    settings: Settings | None = None,
+    local_models: LocalModelRegistry | None = None,
+    *,
+    provider_transport: httpx.AsyncBaseTransport | None = None,
 ) -> FastAPI:
     config = settings or FileSettings(_env_file=".env")  # type: ignore[call-arg]
     registry = local_models or LocalModelRegistry(
@@ -284,7 +343,11 @@ def create_app(
         app.state.analysis = None
         app.state.routing = None
         app.state.readiness_code = "startup_incomplete"
-        client = httpx.AsyncClient()
+        client = (
+            httpx.AsyncClient(transport=provider_transport)
+            if provider_transport is not None
+            else httpx.AsyncClient()
+        )
         classifier_workers = (
             config.classifier_analysis_workers
             if config.routing_strategy == "switchyard"
@@ -359,6 +422,7 @@ def create_app(
                         p.api_key.get_secret_value(),
                         client,
                         p.stream_usage,
+                        p.output_token_parameter,
                     ),
                     p.tier,
                     frozenset(p.supported_roles),
@@ -407,6 +471,7 @@ def create_app(
             await asyncio.to_thread(executor.shutdown, wait=True, cancel_futures=True)
 
     application = FastAPI(title="Aegis", lifespan=lifespan)
+    application.router.route_class = TimedRoute
 
     @application.middleware("http")
     async def request_id(request: Request, call_next):  # type: ignore[no-untyped-def]
@@ -421,6 +486,7 @@ def create_app(
             "/v1/inference",
             "/v1/chat/completions",
         ):
+            started = time.perf_counter()
             chunks = []
             size = 0
             async for chunk in request.stream():
@@ -431,6 +497,7 @@ def create_app(
                     )
                 chunks.append(chunk)
             request._body = b"".join(chunks)
+            record("http_body_read_ms", started)
         response = await call_next(request)
         response.headers["X-Request-ID"] = request.state.request_id
         return response
@@ -443,6 +510,7 @@ def create_app(
         return error(422, "invalid_request", "Request validation failed.")
 
     async def authenticate(authorization: str | None = Header(default=None)) -> None:
+        started = time.perf_counter()
         key = config.api_key.get_secret_value() if config.api_key else ""
         supplied = (
             authorization.removeprefix("Bearer ")
@@ -453,6 +521,7 @@ def create_app(
             from fastapi import HTTPException
 
             raise HTTPException(status_code=401, detail="Invalid credentials")
+        record("authentication_ms", started)
 
     async def enforce_rate_limit(_: None = Depends(authenticate)) -> None:
         if not config.requests_per_minute:
@@ -515,6 +584,17 @@ def create_app(
     )
     @application.post("/v1/inference", dependencies=[Depends(enforce_rate_limit)])
     async def inference(payload: InferenceInput, request: Request) -> Response:
+        if hasattr(request.state, "parse_started"):
+            record("http_parse_auth_validation_ms", request.state.parse_started)
+        if (
+            payload.max_output_tokens is not None
+            and payload.max_output_tokens > config.max_output_tokens
+        ):
+            return error(
+                422,
+                "output_limit_exceeded",
+                "Requested output limit exceeds the gateway limit.",
+            )
         routing = request.app.state.routing
         if routing is None:
             return error(503, "not_ready", "Inference dependencies are not ready.")
@@ -543,6 +623,8 @@ def create_app(
             payload.model,
             tuple(Message(item.role, item.content) for item in payload.messages),
             payload.stream,
+            payload.max_output_tokens or config.max_output_tokens,
+            payload.temperature,
         )
         if payload.stream:
 
@@ -569,7 +651,7 @@ def create_app(
                                             {
                                                 "index": 0,
                                                 "delta": {},
-                                                "finish_reason": "stop",
+                                                "finish_reason": event.finish_reason,
                                             }
                                         ],
                                     }
@@ -581,10 +663,7 @@ def create_app(
                                             "created": created,
                                             "model": payload.model,
                                             "choices": [],
-                                            "usage": {
-                                                "prompt_tokens": event.usage.input_tokens,
-                                                "completion_tokens": event.usage.output_tokens,
-                                            },
+                                            "usage": _response_usage(event.usage),
                                         }
                                         yield f"data: {json.dumps(usage_data)}\n\n"
                                     yield "data: [DONE]\n\n"
@@ -606,11 +685,10 @@ def create_app(
                                 data = {"type": event.kind, "content": event.content}
                                 if event.kind == "done":
                                     completed = True
+                                    if event.finish_reason != "stop":
+                                        data["finish_reason"] = event.finish_reason
                                     if event.usage is not None:
-                                        data["usage"] = {
-                                            "prompt_tokens": event.usage.input_tokens,
-                                            "completion_tokens": event.usage.output_tokens,
-                                        }
+                                        data["usage"] = _response_usage(event.usage)
                             yield f"data: {json.dumps(data)}\n\n"
                 except AnalysisOverloaded:
                     failed = True
@@ -656,17 +734,7 @@ def create_app(
         finally:
             telemetry.duration_seconds += time.monotonic() - started
         telemetry.succeeded += 1
-        if result.usage is not None:
-            telemetry.input_tokens += result.usage.input_tokens or 0
-            telemetry.output_tokens += result.usage.output_tokens or 0
-        usage = (
-            None
-            if result.usage is None
-            else {
-                "prompt_tokens": result.usage.input_tokens,
-                "completion_tokens": result.usage.output_tokens,
-            }
-        )
+        usage = _response_usage(result.usage)
         if request.url.path == "/v1/chat/completions":
             return JSONResponse(
                 {
@@ -678,15 +746,16 @@ def create_app(
                         {
                             "index": 0,
                             "message": {"role": "assistant", "content": result.content},
-                            "finish_reason": "stop",
+                            "finish_reason": result.finish_reason,
                         }
                     ],
                     "usage": usage,
                 }
             )
-        return JSONResponse(
-            {"model": result.model, "content": result.content, "usage": usage}
-        )
+        response = {"model": result.model, "content": result.content, "usage": usage}
+        if result.finish_reason != "stop":
+            response["finish_reason"] = result.finish_reason
+        return JSONResponse(response)
 
     return application
 

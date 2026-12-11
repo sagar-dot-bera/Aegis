@@ -28,6 +28,7 @@ routing_strategy = "lowest_cost"
 # classifier_model_manifest = "models/tamarillo/manifest.json"
 # cost_mode = "price_weight" # alternatively "token_estimate"
 # estimated_output_tokens = 512
+# max_output_tokens = 512 # default and ceiling for each HTTP inference
 # routing_strong_threshold = 0.3
 # classifier_min_confidence = 0.5
 # max_request_body_bytes = 1000000

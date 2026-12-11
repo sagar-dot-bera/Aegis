@@ -11,6 +11,7 @@ import onnxruntime as ort  # type: ignore[import-untyped]
 from tokenizers import Encoding, Tokenizer
 
 from aegis.adapters.onnx_contract import validate_onnx_contract
+from aegis.application.timing import measure
 from aegis.domain.contracts import EntitySpan
 
 REVISION = "d68e6d89698de9bd91c1dadc49d16479024b7213"
@@ -74,7 +75,8 @@ class HorizonDetector:
                 "input_ids": np.asarray([window.ids], dtype=np.int64),
                 "attention_mask": np.asarray([window.attention_mask], dtype=np.int64),
             }
-            logits = self._session.run(None, inputs)[0]
+            with measure("horizon_onnx_ms"):
+                logits = self._session.run(None, inputs)[0]
             if logits.shape != (1, len(window.ids), len(self._labels)):
                 raise ValueError("Unexpected model output shape")
             spans.extend(self._decode(text, window, logits[0]))

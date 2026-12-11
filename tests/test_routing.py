@@ -112,9 +112,7 @@ def test_adapter_rejects_insecure_url() -> None:
     asyncio.run(run())
 
 
-def test_adapter_rejects_truncated_response() -> None:
-    from aegis.application.routing import ProviderUnavailable
-
+def test_adapter_accepts_length_limited_response_with_missing_usage() -> None:
     async def run() -> None:
         async with httpx.AsyncClient(
             transport=httpx.MockTransport(
@@ -132,8 +130,12 @@ def test_adapter_rejects_truncated_response() -> None:
             )
         ) as client:
             provider = OpenAICompatibleProvider("https://example.com/v1", "key", client)
-            with pytest.raises(ProviderUnavailable):
-                await provider.infer(InferenceRequest("m", (Message("user", "hello"),)))
+            result = await provider.infer(
+                InferenceRequest("m", (Message("user", "hello"),))
+            )
+            assert result.finish_reason == "length"
+            assert result.content == "partial"
+            assert result.usage is None
 
     asyncio.run(run())
 

@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from aegis.application.privacy import EffectivePolicy, PrivacyProcessor
+from aegis.application.timing import measure
 from aegis.domain.contracts import (
     InferenceRequest,
     PreparedInferenceRequest,
@@ -75,11 +76,13 @@ class ParallelAnalysis:
         async def classify() -> tuple[float | None, ComplexityDistribution | None]:
             distribution_fn = getattr(self._classifier, "classify_distribution", None)
             if distribution_fn is None:
-                score = await self._classifier.classify(text)
+                with measure("classification_wall_ms"):
+                    score = await self._classifier.classify(text)
                 if not math.isfinite(score) or not 0 <= score <= 1:
                     raise ValueError("Invalid classifier score")
                 return score, None
-            distribution = await distribution_fn(text)
+            with measure("classification_wall_ms"):
+                distribution = await distribution_fn(text)
             distribution_score = (
                 distribution.strong
                 if distribution.confidence >= self._min_classifier_confidence

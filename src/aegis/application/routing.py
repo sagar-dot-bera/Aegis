@@ -14,6 +14,7 @@ from aegis.application.parallel_analysis import ParallelAnalysis
 from aegis.application.ports import AnalysisOverloaded, Provider
 from aegis.application.privacy import EffectivePolicy, PrivacyError
 from aegis.application.telemetry import Telemetry
+from aegis.application.timing import measure
 from aegis.domain.contracts import (
     InferenceRequest,
     InferenceResponse,
@@ -43,10 +44,12 @@ class ProviderUnavailable(Exception):
         *,
         retryable: bool = True,
         retry_after: float | None = None,
+        usage: Usage | None = None,
     ) -> None:
         super().__init__(message)
         self.retryable = retryable
         self.retry_after = retry_after
+        self.usage = usage
 
 
 class RoutingError(Exception):
@@ -229,8 +232,12 @@ class RoutingService:
             raise AnalysisOverloaded("Request capacity exhausted")
         self._admitted += 1
         try:
-            async with self._semaphore:
+            with measure("admission_wait_ms"):
+                await self._semaphore.acquire()
+            try:
                 yield
+            finally:
+                self._semaphore.release()
         finally:
             self._admitted -= 1
 
@@ -270,14 +277,18 @@ class RoutingService:
         if probe:
             self._probes.discard(self._model_key(model))
 
-    def _record_usage(
-        self, model: RegisteredModel, usage: Usage | None, *, streaming: bool
-    ) -> None:
-        if self._telemetry is None or usage is None:
+    def _record_usage(self, model: RegisteredModel, usage: Usage | None) -> None:
+        if self._telemetry is None:
             return
-        if streaming:
-            self._telemetry.input_tokens += usage.input_tokens or 0
-            self._telemetry.output_tokens += usage.output_tokens or 0
+        self._telemetry.provider_attempts += 1
+        if usage is None or not usage.complete:
+            self._telemetry.usage_incomplete += 1
+        if usage is None:
+            return
+        self._telemetry.input_tokens += usage.input_tokens or 0
+        self._telemetry.output_tokens += usage.output_tokens or 0
+        self._telemetry.reasoning_tokens += usage.reasoning_tokens or 0
+        self._telemetry.cached_input_tokens += usage.cached_input_tokens or 0
         if (
             usage.input_tokens is not None
             and usage.output_tokens is not None
@@ -312,15 +323,16 @@ class RoutingService:
         policy: EffectivePolicy,
         candidates: tuple[RegisteredModel, ...],
     ) -> tuple[tuple[RegisteredModel, ...], PreparedInferenceRequest]:
+        output_limit = request.max_output_tokens or self._estimated_output_tokens
         if self._analysis is None or self._tier_router is None or len(candidates) == 1:
             await self._executor.record_routing(context, "routing_lowest_cost")
             prepared = await self._executor.prepare(context, request, policy)
             candidates = filter_context_window(
-                candidates, prepared.request, self._estimated_output_tokens
+                candidates, prepared.request, output_limit
             )
             if self._cost_mode == "token_estimate":
                 candidates = rank_for_workload(
-                    candidates, prepared.request, self._estimated_output_tokens
+                    candidates, prepared.request, output_limit
                 )
             return candidates, prepared
         analyzed = await self._analysis.analyze(context, request, policy)
@@ -330,11 +342,11 @@ class RoutingService:
             if model.destination in analyzed.prepared.allowed_destinations
         )
         candidates = filter_context_window(
-            candidates, analyzed.prepared.request, self._estimated_output_tokens
+            candidates, analyzed.prepared.request, output_limit
         )
         if self._cost_mode == "token_estimate":
             candidates = rank_for_workload(
-                candidates, analyzed.prepared.request, self._estimated_output_tokens
+                candidates, analyzed.prepared.request, output_limit
             )
         if not candidates:
             raise RoutingError("No authorized model is available")
@@ -344,12 +356,13 @@ class RoutingService:
         )
         capable = tuple(key for key, model in ids.items() if model.tier == "capable")
         try:
-            selected = await self._tier_router.order(
-                analyzed.prepared.request,
-                analyzed.strong_probability,
-                efficient,
-                capable,
-            )
+            with measure("switchyard_ms"):
+                selected = await self._tier_router.order(
+                    analyzed.prepared.request,
+                    analyzed.strong_probability,
+                    efficient,
+                    capable,
+                )
             reason = (
                 "routing_classifier"
                 if analyzed.strong_probability is not None
@@ -419,9 +432,10 @@ class RoutingService:
                                     model.provider,
                                 )
                                 self._success(model)
-                                self._record_usage(model, result.usage, streaming=False)
+                                self._record_usage(model, result.usage)
                                 return replace(result, model=request.model)
                             except ProviderUnavailable as exc:
+                                self._record_usage(model, exc.usage)
                                 if not exc.retryable:
                                     if probe:
                                         self._success(model)
@@ -503,15 +517,14 @@ class RoutingService:
                                 ) as events:
                                     async for event in events:
                                         if event.kind == "done":
-                                            self._record_usage(
-                                                model, event.usage, streaming=True
-                                            )
+                                            self._record_usage(model, event.usage)
                                             self._success(model)
                                         started = True
                                         yield event
                                 self._success(model)
                                 return
                             except ProviderUnavailable as exc:
+                                self._record_usage(model, exc.usage)
                                 if started:
                                     self._failure(model)
                                     raise RoutingError(

@@ -28,6 +28,7 @@ aegis = "aegis:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 target-version = "py313"

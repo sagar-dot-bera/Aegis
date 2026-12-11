@@ -1,0 +1,41 @@
+[
+  {
+    "summary": [
+      "All checks passed!"
+    ],
+    "exit_code": 0,
+    "command": "uv run ruff check ."
+  },
+  {
+    "summary": [
+      "98 files already formatted"
+    ],
+    "exit_code": 0,
+    "command": "uv run ruff format --check ."
+  },
+  {
+    "summary": [
+      "Success: no issues found in 30 source files"
+    ],
+    "exit_code": 0,
+    "command": "uv run mypy src"
+  },
+  {
+    "summary": [
+      "tests\\test_switchyard_router.py ...                                      [100%]",
+      "",
+      "============================ 146 passed in 33.46s ============================="
+    ],
+    "exit_code": 0,
+    "command": "uv run pytest"
+  },
+  {
+    "summary": [
+      "benchmarks\\tests\\test_stream_properties.py .                             [100%]",
+      "",
+      "============================== 5 passed in 1.54s =============================="
+    ],
+    "exit_code": 0,
+    "command": "uv run pytest benchmarks/tests"
+  }
+]

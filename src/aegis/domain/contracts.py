@@ -31,6 +31,8 @@ class InferenceRequest:
     model: str
     messages: tuple[Message, ...]
     stream: bool = False
+    max_output_tokens: int | None = None
+    temperature: float | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -81,6 +83,13 @@ class ModelMetadata:
 class Usage:
     input_tokens: int | None = None
     output_tokens: int | None = None
+    reasoning_tokens: int | None = None
+    cached_input_tokens: int | None = None
+    total_tokens: int | None = None
+
+    @property
+    def complete(self) -> bool:
+        return self.input_tokens is not None and self.output_tokens is not None
 
 
 @dataclass(frozen=True, slots=True)
@@ -88,6 +97,7 @@ class InferenceResponse:
     model: str
     content: str
     usage: Usage | None = None
+    finish_reason: str = "stop"
 
 
 @dataclass(frozen=True, slots=True)
@@ -95,6 +105,7 @@ class StreamEvent:
     kind: str
     content: str = ""
     usage: Usage | None = None
+    finish_reason: str = "stop"
 
 
 @dataclass(frozen=True, slots=True)

@@ -4,9 +4,11 @@ import hashlib
 import hmac
 import re
 import secrets
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from time import perf_counter
 
 from aegis.application.ports import AnalysisOverloaded, Detector, EntityVault
+from aegis.application.timing import measure, record
 from aegis.domain.contracts import (
     DestinationConstraints,
     EntitySpan,
@@ -158,6 +160,8 @@ class PrivacyProcessor:
             (
                 request.messages,
                 request.stream,
+                request.max_output_tokens,
+                request.temperature,
                 context,
                 fingerprint,
                 tuple(sorted(allowed)),
@@ -198,14 +202,16 @@ class PrivacyProcessor:
             raise PrivacyError("Request blocked by policy")
         try:
             detected_messages: list[tuple[Message, tuple[EntitySpan, ...]]] = []
-            for message in request.messages:
-                spans: list[EntitySpan] = []
-                for detector in self._detectors:
-                    spans.extend(await detector.detect(message.content))
-                detected_messages.append(
-                    (message, merge_spans(message.content, tuple(spans)))
-                )
+            with measure("privacy_detection_ms"):
+                for message in request.messages:
+                    spans: list[EntitySpan] = []
+                    for detector in self._detectors:
+                        spans.extend(await detector.detect(message.content))
+                    detected_messages.append(
+                        (message, merge_spans(message.content, tuple(spans)))
+                    )
             configured: dict[str, set[PrivacyAction]] = {}
+            policy_started = perf_counter()
             for category, action in policy.entity_rules:
                 configured.setdefault(self._canonical(category), set()).add(action)
             fallback = {policy.default_entity_action}
@@ -229,6 +235,8 @@ class PrivacyProcessor:
                 allowed &= policy.private_destinations
             if not allowed:
                 raise PrivacyError("No destination is authorized by entity policy")
+            record("policy_evaluation_ms", policy_started)
+            sanitization_started = perf_counter()
             messages: list[Message] = []
             for message, detected_spans in detected_messages:
                 text = message.content
@@ -258,8 +266,9 @@ class PrivacyProcessor:
                     cursor = span.end
                 pieces.append(text[cursor:])
                 messages.append(Message(message.role, "".join(pieces)))
-            sanitized = InferenceRequest(request.model, tuple(messages), request.stream)
+            sanitized = replace(request, messages=tuple(messages))
             fingerprint = policy_fingerprint(policy)
+            record("sanitization_ms", sanitization_started)
             return PreparedInferenceRequest(
                 sanitized,
                 context,

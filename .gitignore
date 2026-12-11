@@ -17,3 +17,5 @@ models/
 *.sqlite-journal
 *.sqlite-shm
 *.sqlite-wal
+benchmarks/results/phase2/pilot.sqlite3*
+benchmarks/configs/phase2.local.toml

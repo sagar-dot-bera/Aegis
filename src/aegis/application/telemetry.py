@@ -16,6 +16,10 @@ class Telemetry:
     routing_duration_seconds: float = 0.0
     estimated_cost: Decimal = Decimal(0)
     costed_requests: int = 0
+    provider_attempts: int = 0
+    usage_incomplete: int = 0
+    reasoning_tokens: int = 0
+    cached_input_tokens: int = 0
 
     def render(self) -> str:
         return (
@@ -31,6 +35,11 @@ class Telemetry:
             "# TYPE aegis_reported_tokens_total counter\n"
             f'aegis_reported_tokens_total{{direction="input"}} {self.input_tokens}\n'
             f'aegis_reported_tokens_total{{direction="output"}} {self.output_tokens}\n'
+            f'aegis_reported_tokens_total{{direction="reasoning_subset"}} {self.reasoning_tokens}\n'
+            f'aegis_reported_tokens_total{{direction="cached_input_subset"}} {self.cached_input_tokens}\n'
+            "# TYPE aegis_provider_usage_records_total counter\n"
+            f'aegis_provider_usage_records_total{{status="complete"}} {self.provider_attempts - self.usage_incomplete}\n'
+            f'aegis_provider_usage_records_total{{status="incomplete"}} {self.usage_incomplete}\n'
             "# HELP aegis_routing_decisions_total Completed routing decisions.\n"
             "# TYPE aegis_routing_decisions_total counter\n"
             f"aegis_routing_decisions_total {self.routing_decisions}\n"
