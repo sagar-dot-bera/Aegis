@@ -39,10 +39,13 @@ from pydantic_settings import (
     PydanticBaseSettingsSource,
     SettingsConfigDict,
 )
-from starlette.types import Send
+from starlette.types import Receive, Scope, Send
+from tokenizers import Tokenizer
 
 from aegis.adapters.bounded_executor import BoundedExecutor
+from aegis.adapters.contextual_detection import ContextualDetector
 from aegis.adapters.gemini_provider import GeminiProvider
+from aegis.adapters.horizon import REVISION as HORIZON_REVISION
 from aegis.adapters.horizon import HorizonDetector
 from aegis.adapters.hybrid_detection import HybridDetector
 from aegis.adapters.inbound import (
@@ -56,12 +59,21 @@ from aegis.adapters.inbound import (
 from aegis.adapters.local_models import LocalModelOptions, LocalModelRegistry
 from aegis.adapters.native_providers import NativeProvider
 from aegis.adapters.openai_provider import OpenAICompatibleProvider
+from aegis.adapters.response_limits import ResponseLimits
 from aegis.adapters.sqlite_audit import SqliteAudit
 from aegis.adapters.switchyard_router import SwitchyardRouter
+from aegis.adapters.tamarillo import REVISION as TAMARILLO_REVISION
 from aegis.adapters.tamarillo import TamarilloClassifier
 from aegis.adapters.vault import MemoryVault
+from aegis.application.analysis_cache import AnalysisCache
+from aegis.application.complexity import (
+    ClassificationBudget,
+    ClassificationInputSelector,
+    InputStrategy,
+    ThresholdPolicy,
+)
 from aegis.application.guarded_execution import GuardedExecutor
-from aegis.application.parallel_analysis import ParallelAnalysis
+from aegis.application.parallel_analysis import ComplexityDistribution, ParallelAnalysis
 from aegis.application.ports import AnalysisOverloaded, Provider
 from aegis.application.privacy import (
     PrivacyError,
@@ -77,10 +89,13 @@ from aegis.application.routing import (
     RoutingService,
 )
 from aegis.application.telemetry import Telemetry
+from aegis.application.threshold_router import ThresholdRouter
 from aegis.application.timing import measure, record, request_timings
+from aegis.application.token_estimation import LocalTokenEstimator
 from aegis.domain.contracts import (
     TEXT_CAPABILITIES,
     Capability,
+    EntitySpan,
     InferenceError,
     PrivacyAction,
     ProviderCapabilities,
@@ -101,12 +116,28 @@ class ProviderLimitsConfig(BaseModel):
     max_output_tokens: int | None = Field(default=None, ge=1)
 
 
+_SENSITIVITY_ACTIONS = {
+    "normal": PrivacyAction.ALLOW,
+    "confidential": PrivacyAction.LOCAL_ONLY,
+    "restricted": PrivacyAction.BLOCK,
+}
+
+
 class ProviderPricingConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
     input_cost_per_million: Decimal | None = Field(
         default=None, ge=0, allow_inf_nan=False
     )
     output_cost_per_million: Decimal | None = Field(
+        default=None, ge=0, allow_inf_nan=False
+    )
+    cached_input_cost_per_million: Decimal | None = Field(
+        default=None, ge=0, allow_inf_nan=False
+    )
+    cache_creation_cost_per_million: Decimal | None = Field(
+        default=None, ge=0, allow_inf_nan=False
+    )
+    reasoning_cost_per_million: Decimal | None = Field(
         default=None, ge=0, allow_inf_nan=False
     )
 
@@ -120,6 +151,7 @@ class ProviderConfig(BaseModel):
         "openai_compatible"
     )
     base_url: str | None = None
+    tokenizer: str | None = None
     api_key: SecretStr
     input_price: Decimal = Decimal(0)
     output_price: Decimal = Decimal(0)
@@ -200,7 +232,9 @@ class ProviderConfig(BaseModel):
         return ProviderCapabilities(frozenset(supported))
 
 
-def _openai(config: ProviderConfig, client: httpx.AsyncClient) -> Provider:
+def _openai(
+    config: ProviderConfig, client: httpx.AsyncClient, limits: ResponseLimits
+) -> Provider:
     return OpenAICompatibleProvider(
         config.base_url or "",
         config.api_key.get_secret_value(),
@@ -208,30 +242,35 @@ def _openai(config: ProviderConfig, client: httpx.AsyncClient) -> Provider:
         config.stream_usage,
         config.output_token_parameter,
         config.capabilities.get(Capability.OPENAI_REASONING, False),
+        limits,
     )
 
 
-def _gemini_compat(config: ProviderConfig, client: httpx.AsyncClient) -> Provider:
+def _gemini_compat(
+    config: ProviderConfig, client: httpx.AsyncClient, limits: ResponseLimits
+) -> Provider:
     return GeminiProvider(
-        config.api_key.get_secret_value(), client, config.stream_usage
+        config.api_key.get_secret_value(), client, config.stream_usage, limits
     )
 
 
 _PROVIDER_FACTORIES: dict[
-    str, Callable[[ProviderConfig, httpx.AsyncClient], Provider]
+    str, Callable[[ProviderConfig, httpx.AsyncClient, ResponseLimits], Provider]
 ] = {
     "openai_compatible": _openai,
     "gemini": _gemini_compat,
-    "anthropic": lambda config, client: NativeProvider(
-        "anthropic", config.api_key.get_secret_value(), client, config.base_url
+    "anthropic": lambda config, client, limits: NativeProvider(
+        "anthropic", config.api_key.get_secret_value(), client, config.base_url, limits
     ),
-    "gemini_native": lambda config, client: NativeProvider(
-        "gemini", config.api_key.get_secret_value(), client, config.base_url
+    "gemini_native": lambda config, client, limits: NativeProvider(
+        "gemini", config.api_key.get_secret_value(), client, config.base_url, limits
     ),
 }
 
 
-def _model(config: ProviderConfig, client: httpx.AsyncClient) -> RegisteredModel:
+def _model(
+    config: ProviderConfig, client: httpx.AsyncClient, limits: ResponseLimits
+) -> RegisteredModel:
     capabilities = config.provider_capabilities()
     return RegisteredModel(
         config.alias,
@@ -239,7 +278,7 @@ def _model(config: ProviderConfig, client: httpx.AsyncClient) -> RegisteredModel
         config.provider_model,
         config.input_price,
         config.output_price,
-        _PROVIDER_FACTORIES[config.kind](config, client),
+        _PROVIDER_FACTORIES[config.kind](config, client, limits),
         config.tier,
         frozenset(config.supported_roles),
         Capability.STREAMING in capabilities.supported,
@@ -252,7 +291,88 @@ def _model(config: ProviderConfig, client: httpx.AsyncClient) -> RegisteredModel
         config.context_window or config.limits.context_window,
         capabilities,
         config.limits.max_output_tokens,
+        config.kind,
+        config.tokenizer,
+        config.pricing.cached_input_cost_per_million,
+        config.pricing.cache_creation_cost_per_million,
+        config.pricing.reasoning_cost_per_million,
     )
+
+
+class CacheConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    enabled: bool = False
+    max_entries: int = Field(default=1024, ge=1, le=100_000)
+    max_bytes: int = Field(default=4_194_304, ge=256, le=67_108_864)
+    ttl_seconds: float = Field(default=300, gt=0, le=86_400)
+
+    def build[T](
+        self, version: str, telemetry: Telemetry, metric: str
+    ) -> AnalysisCache[T] | None:
+        if not self.enabled:
+            return None
+        return AnalysisCache(
+            version,
+            self.max_entries,
+            self.max_bytes,
+            self.ttl_seconds,
+            telemetry=telemetry,
+            metric=metric,
+        )
+
+
+class PerformanceConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    max_ingress_requests: int = Field(default=16, ge=1, le=1024)
+    max_upstream_response_bytes: int = Field(default=2_000_000, ge=1, le=64_000_000)
+    max_upstream_stream_bytes: int = Field(default=8_000_000, ge=1, le=128_000_000)
+    detection_cache: CacheConfig = CacheConfig(max_entries=4096, max_bytes=16_777_216)
+    complexity_cache: CacheConfig = CacheConfig()
+    tokenizers: dict[str, Path] = Field(default_factory=dict)
+
+
+class ComplexityConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    low_threshold: float = Field(default=0.30, ge=0, le=1)
+    high_threshold: float = Field(default=0.65, ge=0, le=1)
+    moderate_policy: Literal["capable", "efficient", "uncertainty", "switchyard"] = (
+        "capable"
+    )
+    uncertainty_strategy: Literal["diagnostic", "guard"] = "diagnostic"
+    moderate_efficient_ceiling: float = Field(default=0.40, ge=0, le=1)
+    hard_probability_ceiling: float = Field(default=0.20, ge=0, le=1)
+    min_margin: float = Field(default=0.10, ge=0, le=1)
+    max_entropy: float = Field(default=0.85, ge=0, le=1)
+    input_strategy: InputStrategy | None = None
+    context_messages: int = Field(default=4, ge=1, le=16)
+    max_classifier_tokens: int = Field(default=2048, ge=4, le=2048)
+    truncation_strategy: Literal["abstain", "head_tail"] = "abstain"
+    head_ratio: float = Field(default=0.25, gt=0, lt=1)
+    trust_truncated: bool = False
+    classifier_timeout_seconds: float | None = Field(
+        default=None, gt=0, allow_inf_nan=False
+    )
+    long_context_bypass: bool = False
+    long_context_threshold: int = Field(default=4000, ge=1)
+    long_context_policy: Literal["capable", "context_aware", "conditional"] = "capable"
+    skip_single_tier: bool = False
+
+    @model_validator(mode="after")
+    def validate_thresholds(self) -> "ComplexityConfig":
+        self.threshold_policy()
+        return self
+
+    def threshold_policy(self) -> ThresholdPolicy:
+        return ThresholdPolicy(
+            self.low_threshold,
+            self.high_threshold,
+            self.moderate_policy,
+            self.uncertainty_strategy,
+            self.moderate_efficient_ceiling,
+            self.hard_probability_ceiling,
+            self.min_margin,
+            self.max_entropy,
+        )
 
 
 class Settings(BaseSettings):
@@ -270,10 +390,14 @@ class Settings(BaseSettings):
     max_request_body_bytes: int = Field(default=1_000_000, ge=1024)
     audit_db: Path | None = None
     audit_retention_days: int | None = Field(default=None, ge=1)
-    routing_strategy: Literal["switchyard", "lowest_cost"] = "switchyard"
+    routing_strategy: Literal["switchyard", "lowest_cost", "threshold"] = "switchyard"
+    complexity: ComplexityConfig = Field(default_factory=ComplexityConfig)
+    performance: PerformanceConfig = Field(default_factory=PerformanceConfig)
     routing_strong_threshold: float = Field(default=0.3, gt=0, lt=1)
     classifier_min_confidence: float = Field(default=0.5, ge=0, le=1)
-    cost_mode: Literal["price_weight", "token_estimate"] = "price_weight"
+    cost_mode: Literal["price_weight", "token_estimate", "provider_aware"] = (
+        "price_weight"
+    )
     estimated_output_tokens: int = Field(default=512, ge=1)
     max_output_tokens: int = Field(default=512, ge=1)
     requests_per_minute: int = Field(default=0, ge=0)
@@ -295,6 +419,7 @@ class Settings(BaseSettings):
     allowed_destinations: frozenset[str] = frozenset()
     private_destinations: frozenset[str] = frozenset()
     confidential_terms: tuple[str, ...] = ()
+    contextual_privacy: bool = False
     providers: tuple[ProviderConfig, ...] = ()
 
     @model_validator(mode="after")
@@ -415,9 +540,16 @@ def _routing_error(exc: RoutingError, protocol: ProtocolName) -> InferenceError:
         "timeout": (504, "Inference timed out."),
         "upstream_rate_limited": (429, "Provider rate limit exceeded."),
         "invalid_provider_response": (502, "Provider returned an invalid response."),
+        "upstream_response_too_large": (
+            502,
+            "Provider response exceeds the gateway limit.",
+        ),
         "stream_interrupted": (502, "Inference stream was interrupted."),
     }
-    if protocol == "canonical" and exc.code != "no_compatible_model":
+    if protocol == "canonical" and exc.code not in {
+        "no_compatible_model",
+        "upstream_response_too_large",
+    }:
         return InferenceError(
             "routing_unavailable", "No authorized provider is available.", 503
         )
@@ -443,13 +575,23 @@ class InferenceStream(StreamingResponse):
     """Emit native JSON errors before commitment; use SSE after commitment."""
 
     def __init__(
-        self, frames: AsyncGenerator[str | InferenceError], protocol: ProtocolName
+        self,
+        frames: AsyncGenerator[str | InferenceError],
+        protocol: ProtocolName,
+        release_ingress: Callable[[], None],
     ) -> None:
         super().__init__(
             (), media_type="text/event-stream", headers={"Cache-Control": "no-cache"}
         )
         self.frames = frames
         self.protocol = protocol
+        self.release_ingress = release_ingress
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        try:
+            await super().__call__(scope, receive, send)
+        finally:
+            self.release_ingress()
 
     async def stream_response(self, send: Send) -> None:
         async with contextlib.aclosing(self.frames):
@@ -522,6 +664,7 @@ def create_app(
     telemetry = Telemetry()
     inbound = InboundRegistry()
     request_times: deque[float] = deque()
+    ingress_in_use = 0
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -538,7 +681,7 @@ def create_app(
         )
         classifier_workers = (
             config.classifier_analysis_workers
-            if config.routing_strategy == "switchyard"
+            if config.routing_strategy != "lowest_cost"
             else 0
         )
         classifier_pending = (
@@ -552,6 +695,10 @@ def create_app(
             BoundedExecutor(classifier_workers, classifier_pending)
             if classifier_workers
             else executor
+        )
+        detection_cache: AnalysisCache[tuple[EntitySpan, ...]] | None = None
+        complexity_cache: AnalysisCache[tuple[ComplexityDistribution, bool]] | None = (
+            None
         )
         try:
             stage = "audit_unavailable"
@@ -574,12 +721,32 @@ def create_app(
                     config.privacy_model_manifest,
                 ),
             )
+            detection_cache = config.performance.detection_cache.build(
+                repr(
+                    (
+                        "hybrid-v1",
+                        HORIZON_REVISION,
+                        config.privacy_model_adapter,
+                        config.model_dir,
+                        config.privacy_model_manifest,
+                        config.ner_threshold,
+                        config.confidential_terms,
+                    )
+                ),
+                telemetry,
+                "detection_cache",
+            )
             app.state.processor = PrivacyProcessor(
                 (HybridDetector(detector, config.confidential_terms, executor),),
                 vault,
+                contextual=ContextualDetector().detect
+                if config.contextual_privacy
+                else None,
+                detection_cache=detection_cache,
             )
-            tier_router = None
-            if config.routing_strategy == "switchyard":
+            tier_router: SwitchyardRouter | ThresholdRouter | None = None
+            complexity = config.complexity
+            if config.routing_strategy != "lowest_cost":
                 stage = "classifier_unavailable"
                 classifier = await asyncio.to_thread(
                     registry.classifier,
@@ -591,12 +758,71 @@ def create_app(
                         manifest_path=config.classifier_model_manifest,
                     ),
                 )
-                app.state.analysis = ParallelAnalysis(
-                    app.state.processor, classifier, config.classifier_min_confidence
+                complexity_cache = config.performance.complexity_cache.build(
+                    repr(
+                        (
+                            TAMARILLO_REVISION,
+                            config.classifier_model_adapter,
+                            config.classifier_dir,
+                            config.classifier_model_manifest,
+                        )
+                    ),
+                    telemetry,
+                    "complexity_cache",
                 )
-                tier_router = SwitchyardRouter(config.routing_strong_threshold)
+                app.state.analysis = ParallelAnalysis(
+                    app.state.processor,
+                    classifier,
+                    config.classifier_min_confidence,
+                    selector=ClassificationInputSelector(
+                        complexity.input_strategy, complexity.context_messages
+                    )
+                    if complexity.input_strategy is not None
+                    else None,
+                    budget=ClassificationBudget(
+                        complexity.max_classifier_tokens,
+                        "head_tail"
+                        if complexity.input_strategy == "head_tail"
+                        else complexity.truncation_strategy,
+                        complexity.head_ratio,
+                        complexity.trust_truncated,
+                    ),
+                    timeout=complexity.classifier_timeout_seconds,
+                    telemetry=telemetry,
+                    cache=complexity_cache,
+                )
+                legacy = SwitchyardRouter(config.routing_strong_threshold)
+                tier_router = (
+                    ThresholdRouter(complexity.threshold_policy(), legacy)
+                    if config.routing_strategy == "threshold"
+                    else legacy
+                )
             stage = "provider_configuration_invalid"
-            models = tuple(_model(p, client) for p in config.providers)
+            limits = ResponseLimits(
+                config.performance.max_upstream_response_bytes,
+                config.performance.max_upstream_stream_bytes,
+                telemetry,
+            )
+            models = tuple(_model(p, client, limits) for p in config.providers)
+            tokenizers = {}
+            if config.cost_mode == "provider_aware":
+                for key, path in config.performance.tokenizers.items():
+                    tokenizers[key] = await asyncio.to_thread(
+                        Tokenizer.from_file, str(path)
+                    )
+                    tokenizers[key].no_truncation()
+                    tokenizers[key].no_padding()
+                if any(
+                    model.tokenizer is not None and model.tokenizer not in tokenizers
+                    for model in models
+                ):
+                    raise ValueError("Unregistered provider tokenizer")
+
+            def count_tokens(tokenizer: Tokenizer) -> Callable[[str], int]:
+                return lambda text: len(
+                    tokenizer.encode(text, add_special_tokens=False).ids
+                )
+
             if models:
                 app.state.routing = RoutingService(
                     ModelRegistry(models),
@@ -605,6 +831,11 @@ def create_app(
                     pending_requests=config.max_pending_requests,
                     cost_mode=config.cost_mode,
                     estimated_output_tokens=config.estimated_output_tokens,
+                    token_estimator=LocalTokenEstimator(
+                        {key: count_tokens(value) for key, value in tokenizers.items()}
+                    )
+                    if config.cost_mode == "provider_aware"
+                    else None,
                     timeout=config.request_timeout_seconds,
                     analysis=app.state.analysis,
                     tier_router=tier_router,
@@ -612,6 +843,13 @@ def create_app(
                     retries=config.provider_retries,
                     circuit_failures=config.circuit_failures,
                     circuit_reset_seconds=config.circuit_reset_seconds,
+                    skip_single_tier=complexity.skip_single_tier,
+                    long_context_threshold=(
+                        complexity.long_context_threshold
+                        if complexity.long_context_bypass
+                        else None
+                    ),
+                    long_context_policy=complexity.long_context_policy,
                 )
                 app.state.readiness_code = "ready"
             else:
@@ -620,13 +858,27 @@ def create_app(
             app.state.processor = None
             app.state.routing = None
             app.state.readiness_code = stage
-        task = asyncio.create_task(vault.run_cleanup())
+        caches = tuple(
+            cache for cache in (detection_cache, complexity_cache) if cache is not None
+        )
+
+        async def expire_cache_entries() -> None:
+            while True:
+                await asyncio.sleep(5)
+                for cache in caches:
+                    cache.expire()
+
+        tasks = [asyncio.create_task(vault.run_cleanup())]
+        if caches:
+            tasks.append(asyncio.create_task(expire_cache_entries()))
         try:
             yield
         finally:
-            task.cancel()
-            with contextlib.suppress(asyncio.CancelledError):
-                await task
+            for task in tasks:
+                task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            for cache in caches:
+                cache.clear()
             await client.aclose()
             if classifier_executor is not executor:
                 await asyncio.to_thread(
@@ -760,10 +1012,58 @@ def create_app(
         model: str = "",
         stream: bool = False,
     ) -> Response:
+        nonlocal ingress_in_use
         with measure("authentication_and_rate_limit_ms"):
             rejected = ingress_error(request, protocol)
         if rejected:
             return rejected
+        sensitivity = request.headers.getlist("x-aegis-sensitivity")
+        if sensitivity and (
+            len(sensitivity) != 1 or sensitivity[0] not in _SENSITIVITY_ACTIONS
+        ):
+            return error(
+                422, "invalid_request", "Invalid sensitivity header.", protocol
+            )
+        if ingress_in_use >= config.performance.max_ingress_requests:
+            telemetry.count("ingress_rejections_total")
+            return error(
+                503, "ingress_overloaded", "Ingress capacity is full.", protocol
+            )
+        ingress_in_use += 1
+        telemetry.count("ingress_admissions_total")
+        held = True
+
+        def release_ingress() -> None:
+            nonlocal held, ingress_in_use
+            if held:
+                ingress_in_use -= 1
+                held = False
+
+        result = None
+        try:
+            result = await inference_admitted(
+                request,
+                protocol,
+                model,
+                stream,
+                _SENSITIVITY_ACTIONS[sensitivity[0]]
+                if sensitivity
+                else PrivacyAction.ALLOW,
+                release_ingress,
+            )
+            return result
+        finally:
+            if not isinstance(result, InferenceStream):
+                release_ingress()
+
+    async def inference_admitted(
+        request: Request,
+        protocol: ProtocolName,
+        model: str,
+        stream: bool,
+        header_action: PrivacyAction,
+        release_ingress: Callable[[], None],
+    ) -> Response:
         length = request.headers.get("content-length")
         if length and (
             not length.isascii()
@@ -826,15 +1126,12 @@ def create_app(
             return error(
                 503, "not_ready", "Inference dependencies are not ready.", protocol
             )
-        sensitivity_action = {
-            "normal": PrivacyAction.ALLOW,
-            "confidential": PrivacyAction.LOCAL_ONLY,
-            "restricted": PrivacyAction.BLOCK,
-        }[normalized.sensitivity]
+        sensitivity_action = _SENSITIVITY_ACTIONS[normalized.sensitivity]
         policy = combine_rules(
             (
                 Rule(config.privacy_action, config.allowed_destinations),
                 Rule(sensitivity_action, config.allowed_destinations),
+                Rule(header_action, config.allowed_destinations),
             ),
             config.private_destinations,
             tuple(config.privacy_rules.items()),
@@ -860,7 +1157,12 @@ def create_app(
                 failure = None
                 try:
                     async with contextlib.aclosing(
-                        service.stream(context, inference_request, policy)
+                        service.stream(
+                            context,
+                            inference_request,
+                            policy,
+                            on_admission=release_ingress,
+                        )
                     ) as events:
                         async for event in events:
                             frames = writer.event(event)
@@ -899,11 +1201,13 @@ def create_app(
                 if failure:
                     yield failure
 
-            return InferenceStream(response_events(routing), protocol)
+            return InferenceStream(response_events(routing), protocol, release_ingress)
         started = time.monotonic()
         failure = None
         try:
-            result = await routing.infer(context, inference_request, policy)
+            result = await routing.infer(
+                context, inference_request, policy, on_admission=release_ingress
+            )
         except AnalysisOverloaded:
             failure = InferenceError(
                 "analysis_overloaded", "Local analysis capacity is full.", 503

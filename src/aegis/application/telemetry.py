@@ -1,6 +1,7 @@
 """Process-local aggregate counters without request contents or identifiers."""
 
-from dataclasses import dataclass
+from collections import Counter
+from dataclasses import dataclass, field
 from decimal import Decimal
 
 
@@ -20,6 +21,10 @@ class Telemetry:
     usage_incomplete: int = 0
     reasoning_tokens: int = 0
     cached_input_tokens: int = 0
+    operational: Counter[str] = field(default_factory=Counter)
+
+    def count(self, metric: str, amount: int = 1) -> None:
+        self.operational[metric] += amount
 
     def render(self) -> str:
         return (
@@ -52,4 +57,8 @@ class Telemetry:
             "# HELP aegis_costed_requests_total Requests with a complete cost estimate.\n"
             "# TYPE aegis_costed_requests_total counter\n"
             f"aegis_costed_requests_total {self.costed_requests}\n"
+            + "".join(
+                f"# TYPE aegis_{metric} counter\naegis_{metric} {value}\n"
+                for metric, value in sorted(self.operational.items())
+            )
         )

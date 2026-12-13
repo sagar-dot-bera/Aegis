@@ -11,6 +11,7 @@ import httpx
 
 from aegis.adapters.openai_provider import _http_failure
 from aegis.adapters.provider_sse import read_events
+from aegis.adapters.response_limits import DEFAULT_RESPONSE_LIMITS, ResponseLimits
 from aegis.application.routing import ProviderUnavailable
 from aegis.application.timing import measure
 from aegis.domain.contracts import (
@@ -157,6 +158,7 @@ class NativeProvider:
         api_key: str,
         client: httpx.AsyncClient,
         base_url: str | None = None,
+        limits: ResponseLimits = DEFAULT_RESPONSE_LIMITS,
     ) -> None:
         self._protocol = protocol
         default = (
@@ -184,6 +186,7 @@ class NativeProvider:
             else {"x-goog-api-key": api_key}
         )
         self._client = client
+        self._limits = limits
 
     def accepts(self, request: InferenceRequest) -> bool:
         native_extension = (
@@ -294,8 +297,8 @@ class NativeProvider:
         try:
             with measure("outbound_serialization_ms"):
                 url, payload = self._url(request), self._payload(request)
-            response = await self._client.post(
-                url, headers=self._headers, json=payload, follow_redirects=False
+            response = await self._limits.post(
+                self._client, url, self._headers, payload
             )
             response.raise_for_status()
             with measure("response_normalization_ms"):
@@ -346,12 +349,12 @@ class NativeProvider:
             async with self._client.stream(
                 "POST",
                 url,
-                headers=self._headers,
+                headers={**self._headers, "Accept-Encoding": "identity"},
                 json=payload,
                 follow_redirects=False,
             ) as response:
                 response.raise_for_status()
-                async for event in state.events(response):
+                async for event in state.events(response, self._limits):
                     yield event
         except httpx.HTTPError as exc:
             raise _http_failure(exc, state.usage) from None
@@ -414,8 +417,10 @@ class _NativeStream:
         self.open = False
         self.index = 0
 
-    async def events(self, response: httpx.Response) -> AsyncIterator[StreamEvent]:
-        async for name, raw in read_events(response):
+    async def events(
+        self, response: httpx.Response, limits: ResponseLimits
+    ) -> AsyncIterator[StreamEvent]:
+        async for name, raw in read_events(response, limits):
             with measure("provider_stream_event_ms", count=True):
                 data = json.loads(raw)
                 if self.protocol == "anthropic":

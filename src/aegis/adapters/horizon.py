@@ -75,7 +75,7 @@ class HorizonDetector:
                 "input_ids": np.asarray([window.ids], dtype=np.int64),
                 "attention_mask": np.asarray([window.attention_mask], dtype=np.int64),
             }
-            with measure("horizon_onnx_ms"):
+            with measure("horizon_onnx_ms", count=True):
                 logits = self._session.run(None, inputs)[0]
             if logits.shape != (1, len(window.ids), len(self._labels)):
                 raise ValueError("Unexpected model output shape")

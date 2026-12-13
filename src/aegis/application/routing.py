@@ -3,18 +3,24 @@
 import asyncio
 import random
 import time
-from collections.abc import AsyncGenerator, AsyncIterator
+from collections.abc import AsyncGenerator, AsyncIterator, Callable
 from contextlib import aclosing, asynccontextmanager
 from dataclasses import dataclass, replace
 from decimal import Decimal
-from typing import Protocol
+from typing import Literal, Protocol
 
 from aegis.application.guarded_execution import GuardedExecutor
-from aegis.application.parallel_analysis import ParallelAnalysis
+from aegis.application.parallel_analysis import AnalysisResult, ParallelAnalysis
 from aegis.application.ports import AnalysisOverloaded, Provider
 from aegis.application.privacy import EffectivePolicy, PrivacyError
 from aegis.application.telemetry import Telemetry
+from aegis.application.threshold_router import ThresholdRouter
 from aegis.application.timing import measure
+from aegis.application.token_estimation import (
+    OutputTokenEstimator,
+    TokenEstimate,
+    TokenEstimator,
+)
 from aegis.domain.contracts import (
     TEXT_CAPABILITIES,
     Capability,
@@ -81,6 +87,11 @@ class RegisteredModel:
     context_window: int | None = None
     capabilities: ProviderCapabilities | None = None
     max_output_tokens: int | None = None
+    protocol: str = "openai_compatible"
+    tokenizer: str | None = None
+    cached_input_cost_per_million: Decimal | None = None
+    cache_creation_cost_per_million: Decimal | None = None
+    reasoning_cost_per_million: Decimal | None = None
 
     def __post_init__(self) -> None:
         if not self.alias or not self.destination or not self.provider_model:
@@ -99,7 +110,13 @@ class RegisteredModel:
             or min(self.input_price, self.output_price) < 0
         ):
             raise ValueError("Prices must be finite and non-negative")
-        for cost in (self.input_cost_per_million, self.output_cost_per_million):
+        for cost in (
+            self.input_cost_per_million,
+            self.output_cost_per_million,
+            self.cached_input_cost_per_million,
+            self.cache_creation_cost_per_million,
+            self.reasoning_cost_per_million,
+        ):
             if cost is not None and (not cost.is_finite() or cost < 0):
                 raise ValueError("Costs must be finite and non-negative")
         if self.context_window is not None and self.context_window < 1:
@@ -245,6 +262,12 @@ class RoutingService:
         pending_requests: int = 16,
         cost_mode: str = "price_weight",
         estimated_output_tokens: int = 512,
+        token_estimator: TokenEstimator | None = None,
+        skip_single_tier: bool = False,
+        long_context_threshold: int | None = None,
+        long_context_policy: Literal[
+            "capable", "context_aware", "conditional"
+        ] = "capable",
     ) -> None:
         if (
             concurrency < 1
@@ -253,7 +276,8 @@ class RoutingService:
             or circuit_failures < 0
             or circuit_reset_seconds <= 0
             or pending_requests < 0
-            or cost_mode not in ("price_weight", "token_estimate")
+            or cost_mode not in ("price_weight", "token_estimate", "provider_aware")
+            or (cost_mode == "provider_aware" and token_estimator is None)
             or estimated_output_tokens < 1
         ):
             raise ValueError("Invalid execution limits")
@@ -265,6 +289,11 @@ class RoutingService:
         self._timeout = timeout
         self._cost_mode = cost_mode
         self._estimated_output_tokens = estimated_output_tokens
+        self._token_estimator = token_estimator
+        self._output_estimator = OutputTokenEstimator()
+        self._skip_single_tier = skip_single_tier
+        self._long_context_threshold = long_context_threshold
+        self._long_context_policy = long_context_policy
         if (analysis is None) != (tier_router is None):
             raise ValueError("Analysis and tier router must be configured together")
         self._analysis = analysis
@@ -277,13 +306,17 @@ class RoutingService:
         self._probes: set[tuple[str, str, str]] = set()
 
     @asynccontextmanager
-    async def _admit(self) -> AsyncIterator[None]:
+    async def _admit(
+        self, on_admission: Callable[[], None] | None = None
+    ) -> AsyncIterator[None]:
         # No await between checking and incrementing: admission is atomic on
         # the event loop. The permit includes requests waiting for execution.
         if self._admitted >= self._admission_limit:
             raise AnalysisOverloaded("Request capacity exhausted")
         self._admitted += 1
         try:
+            if on_admission is not None:
+                on_admission()
             with measure("admission_wait_ms"):
                 await self._semaphore.acquire()
             try:
@@ -347,11 +380,87 @@ class RoutingService:
             and model.input_cost_per_million is not None
             and model.output_cost_per_million is not None
         ):
+            cached = usage.cached_input_tokens or 0
+            created = usage.cache_creation_input_tokens or 0
+            if cached + created > usage.input_tokens:
+                return  # Inconsistent usage: not suitable for a cost record.
+            if (cached and model.cached_input_cost_per_million is None) or (
+                created and model.cache_creation_cost_per_million is None
+            ):
+                return  # A standard input price is not a verified cache rate.
+            reasoning = usage.reasoning_tokens
+            reasoning_price = model.reasoning_cost_per_million
+            if reasoning_price is not None and (
+                reasoning is None or reasoning > usage.output_tokens
+            ):
+                return  # The separately priced usage split was not reported reliably.
+            # Existing adapters report reasoning as an output subset (not additive).
+            output_cost = usage.output_tokens * model.output_cost_per_million
+            if reasoning_price is not None and reasoning is not None:
+                output_cost += reasoning * (
+                    reasoning_price - model.output_cost_per_million
+                )
             self._telemetry.estimated_cost += (
-                usage.input_tokens * model.input_cost_per_million
-                + usage.output_tokens * model.output_cost_per_million
+                (usage.input_tokens - cached - created) * model.input_cost_per_million
+                + cached * (model.cached_input_cost_per_million or Decimal(0))
+                + created * (model.cache_creation_cost_per_million or Decimal(0))
+                + output_cost
             ) / Decimal(1_000_000)
             self._telemetry.costed_requests += 1
+
+    def _provider_aware_rank(
+        self, models: tuple[RegisteredModel, ...], request: InferenceRequest, limit: int
+    ) -> tuple[RegisteredModel, ...]:
+        assert self._token_estimator is not None
+        counts: dict[tuple[str, str | None, str], TokenEstimate] = {}
+        scored: list[tuple[RegisteredModel, Decimal | None, int, int]] = []
+        for model in models:
+            key = model.protocol, model.tokenizer, model.provider_model
+            estimate = counts.get(key)
+            if estimate is None:
+                estimate = self._token_estimator.estimate_input(
+                    replace(request, model=model.provider_model),
+                    model.protocol,
+                    model.tokenizer,
+                )
+                counts[key] = estimate
+            thinking = max(0, request.extensions.gemini_thinking_budget or 0)
+            if model.context_window is not None and (
+                estimate.context_tokens + limit + thinking > model.context_window
+            ):
+                continue
+            output = self._output_estimator.estimate(
+                request, estimate.cost_tokens, limit, self._estimated_output_tokens
+            )
+            price_in, price_out = (
+                model.input_cost_per_million,
+                model.output_cost_per_million,
+            )
+            cost = (
+                (estimate.cost_tokens * price_in + output * price_out)
+                / Decimal(1_000_000)
+                if price_in is not None and price_out is not None
+                else None
+            )
+            scored.append((model, cost, estimate.cost_tokens, output))
+
+        def ranking(
+            item: tuple[RegisteredModel, Decimal | None, int, int],
+        ) -> tuple[bool, Decimal, str, str]:
+            model, cost, _, _ = item
+            return (
+                cost is None,
+                cost if cost is not None else Decimal("Infinity"),
+                model.destination,
+                model.provider_model,
+            )
+
+        scored.sort(key=ranking)
+        if scored and self._telemetry is not None:
+            _, _, input_tokens, output = scored[0]
+            self._telemetry.count("ranking_estimated_input_tokens_total", input_tokens)
+            self._telemetry.count("ranking_expected_output_tokens_total", output)
+        return tuple(model for model, _, _, _ in scored)
 
     def _eligible_after_preparation(
         self,
@@ -370,11 +479,12 @@ class RoutingService:
                 )
             request = prepared.request
             output_limit = request.max_output_tokens or self._estimated_output_tokens
-            eligible = (
-                rank_for_workload(allowed, request, output_limit)
-                if self._cost_mode == "token_estimate"
-                else filter_context_window(allowed, request, output_limit)
-            )
+            if self._cost_mode == "provider_aware":
+                eligible = self._provider_aware_rank(allowed, request, output_limit)
+            elif self._cost_mode == "token_estimate":
+                eligible = rank_for_workload(allowed, request, output_limit)
+            else:
+                eligible = filter_context_window(allowed, request, output_limit)
             if not eligible:
                 raise RoutingError(
                     "Model context limit exceeded", "no_compatible_model"
@@ -390,7 +500,12 @@ class RoutingService:
     ) -> tuple[tuple[RegisteredModel, ...], PreparedInferenceRequest]:
         started = time.monotonic()
         try:
-            return await self._select_candidates(context, request, policy, candidates)
+            ordered, prepared = await self._select_candidates(
+                context, request, policy, candidates
+            )
+            if self._telemetry is not None:
+                self._telemetry.count(f"{ordered[0].tier}_model_selections_total")
+            return ordered, prepared
         finally:
             if self._telemetry is not None:
                 self._telemetry.routing_decisions += 1
@@ -404,29 +519,58 @@ class RoutingService:
         candidates: tuple[RegisteredModel, ...],
     ) -> tuple[tuple[RegisteredModel, ...], PreparedInferenceRequest]:
         if self._analysis is None or self._tier_router is None or len(candidates) == 1:
+            self._record_skip("single_candidate" if self._analysis else "lowest_cost")
             await self._executor.record_routing(context, "routing_lowest_cost")
             prepared = await self._executor.prepare(context, request, policy)
             return self._eligible_after_preparation(candidates, prepared), prepared
-        analyzed = await self._analysis.analyze(context, request, policy)
-        candidates = self._eligible_after_preparation(candidates, analyzed.prepared)
+        if self._skip_single_tier or self._long_context_threshold is not None:
+            prepared = await self._executor.prepare(context, request, policy)
+            candidates = self._eligible_after_preparation(candidates, prepared)
+            skip = self._skip_reason(request, candidates)
+            if skip is not None:
+                self._record_skip(skip)
+                await self._executor.record_routing(context, "routing_lowest_cost")
+                if (
+                    skip == "long_context"
+                    and self._long_context_policy != "context_aware"
+                ):
+                    candidates = tuple(
+                        sorted(candidates, key=lambda m: m.tier != "capable")
+                    )
+                return candidates, prepared
+            score, distribution = await self._analysis.classify(
+                request, context.application_id
+            )
+            analyzed = AnalysisResult(prepared, score, distribution)
+        else:
+            analyzed = await self._analysis.analyze(context, request, policy)
+            candidates = self._eligible_after_preparation(candidates, analyzed.prepared)
         ids = {str(index): model for index, model in enumerate(candidates)}
         efficient = tuple(
             key for key, model in ids.items() if model.tier == "efficient"
         )
         capable = tuple(key for key, model in ids.items() if model.tier == "capable")
         try:
-            with measure("switchyard_ms"):
-                selected = await self._tier_router.order(
-                    analyzed.prepared.request,
-                    analyzed.strong_probability,
-                    efficient,
-                    capable,
-                )
-            reason = (
-                "routing_classifier"
-                if analyzed.strong_probability is not None
-                else "routing_fallback"
-            )
+            with measure("tier_policy_ms"):
+                if isinstance(self._tier_router, ThresholdRouter):
+                    selected = await self._tier_router.order_distribution(
+                        analyzed.prepared.request,
+                        analyzed.distribution,
+                        analyzed.strong_probability,
+                        efficient,
+                        capable,
+                    )
+                    predicted = analyzed.distribution is not None
+                else:
+                    with measure("switchyard_ms"):
+                        selected = await self._tier_router.order(
+                            analyzed.prepared.request,
+                            analyzed.strong_probability,
+                            efficient,
+                            capable,
+                        )
+                    predicted = analyzed.strong_probability is not None
+            reason = "routing_classifier" if predicted else "routing_fallback"
         except Exception:  # noqa: BLE001 - use authorized deterministic fallback
             selected = capable + efficient
             reason = "routing_fallback"
@@ -444,11 +588,44 @@ class RoutingService:
         )
         return ordered, analyzed.prepared
 
+    def _record_skip(self, reason: str) -> None:
+        if self._telemetry is not None:
+            self._telemetry.count("classifier_skipped_total")
+            self._telemetry.count(f"classifier_skip_{reason}_total")
+
+    def _skip_reason(
+        self, request: InferenceRequest, candidates: tuple[RegisteredModel, ...]
+    ) -> str | None:
+        if len(candidates) == 1:
+            return "single_candidate"
+        if self._skip_single_tier and len({model.tier for model in candidates}) == 1:
+            return "single_tier"
+        if (
+            self._long_context_threshold is not None
+            and (estimate_input_tokens(request) + 3) // 4
+            >= self._long_context_threshold
+        ):
+            assert self._analysis is not None
+            selector = self._analysis.selector
+            if (
+                self._long_context_policy != "conditional"
+                or (
+                    len(selector.select(request).text.encode("utf-8")) // 4
+                    if selector is not None
+                    else estimate_input_tokens(request) // 4
+                )
+                >= self._analysis.budget.tokens
+            ):
+                return "long_context"
+        return None
+
     async def infer(
         self,
         context: RequestContext,
         request: InferenceRequest,
         policy: EffectivePolicy,
+        *,
+        on_admission: Callable[[], None] | None = None,
     ) -> InferenceResponse:
         if request.stream:
             raise RoutingError("Streaming is not supported")
@@ -456,7 +633,7 @@ class RoutingService:
         failure_code = "provider_unavailable"
         try:
             async with asyncio.timeout(self._timeout):
-                async with self._admit():
+                async with self._admit(on_admission):
                     candidates, prepared = await self._order_candidates(
                         context, request, policy, candidates
                     )
@@ -513,6 +690,8 @@ class RoutingService:
         context: RequestContext,
         request: InferenceRequest,
         policy: EffectivePolicy,
+        *,
+        on_admission: Callable[[], None] | None = None,
     ) -> AsyncGenerator[StreamEvent]:
         if not request.stream:
             raise RoutingError("Streaming request required")
@@ -520,7 +699,7 @@ class RoutingService:
         failure_code = "provider_unavailable"
         try:
             async with asyncio.timeout(self._timeout):
-                async with self._admit():
+                async with self._admit(on_admission):
                     candidates, prepared = await self._order_candidates(
                         context, request, policy, candidates
                     )

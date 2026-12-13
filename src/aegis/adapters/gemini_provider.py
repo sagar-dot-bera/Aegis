@@ -6,6 +6,7 @@ from typing import Any
 import httpx
 
 from aegis.adapters.openai_provider import OpenAICompatibleProvider
+from aegis.adapters.response_limits import DEFAULT_RESPONSE_LIMITS, ResponseLimits
 from aegis.domain.contracts import Usage
 
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
@@ -36,9 +37,13 @@ class GeminiProvider(OpenAICompatibleProvider):
     _allow_terminal_eof = True
 
     def __init__(
-        self, api_key: str, client: httpx.AsyncClient, stream_usage: bool = False
+        self,
+        api_key: str,
+        client: httpx.AsyncClient,
+        stream_usage: bool = False,
+        limits: ResponseLimits = DEFAULT_RESPONSE_LIMITS,
     ) -> None:
-        super().__init__(GEMINI_BASE_URL, api_key, client, stream_usage)
+        super().__init__(GEMINI_BASE_URL, api_key, client, stream_usage, limits=limits)
 
     def _normalize_usage(self, usage: Usage | None) -> Usage | None:
         return normalize_gemini_usage(usage)

@@ -5,10 +5,12 @@ import hmac
 import re
 import secrets
 from bisect import bisect_right
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from itertools import accumulate
 from time import perf_counter
 
+from aegis.application.analysis_cache import AnalysisCache
 from aegis.application.ports import AnalysisOverloaded, Detector, EntityVault
 from aegis.application.timing import measure, record
 from aegis.domain.contracts import (
@@ -173,11 +175,70 @@ def merge_spans(text: str, spans: tuple[EntitySpan, ...]) -> tuple[EntitySpan, .
     return tuple(merged)
 
 
+def _combine_contextual(
+    messages: tuple[Message, ...],
+    isolated: list[tuple[EntitySpan, ...]],
+    groups: tuple[tuple[tuple[int, EntitySpan], ...], ...],
+) -> list[tuple[EntitySpan, ...]]:
+    if not groups:
+        return isolated
+    all_spans = [list(spans) for spans in isolated]
+    for group in groups:
+        for index, span in group:
+            all_spans[index].append(span)
+    merged = [
+        list(merge_spans(msg.content, tuple(spans)))
+        for msg, spans in zip(messages, all_spans, strict=True)
+    ]
+
+    # Connect touching entity evidence across projected fragments so a stricter
+    # category on any fragment is applied to the entire logical entity.
+    links: dict[tuple[int, int], set[tuple[int, int]]] = {}
+    for group in groups:
+        nodes = []
+        for index, span in group:
+            position = bisect_right(merged[index], span.start, key=lambda s: s.end)
+            nodes.append((index, position))
+        for node in nodes:
+            links.setdefault(node, set()).update(nodes)
+    visited: set[tuple[int, int]] = set()
+    for node in links:
+        if node in visited:
+            continue
+        component = {node}
+        todo = [node]
+        while todo:
+            pending = links[todo.pop()] - component
+            component.update(pending)
+            todo.extend(pending)
+        visited.update(component)
+        categories = frozenset(
+            category
+            for i, j in component
+            for category in merged[i][j].categories | {merged[i][j].entity_type}
+        )
+        for i, j in component:
+            merged[i][j] = replace(merged[i][j], categories=categories)
+    return [tuple(spans) for spans in merged]
+
+
 class PrivacyProcessor:
-    def __init__(self, detectors: tuple[Detector, ...], vault: EntityVault) -> None:
+    def __init__(
+        self,
+        detectors: tuple[Detector, ...],
+        vault: EntityVault,
+        *,
+        contextual: Callable[
+            [tuple[Message, ...]], tuple[tuple[tuple[int, EntitySpan], ...], ...]
+        ]
+        | None = None,
+        detection_cache: AnalysisCache[tuple[EntitySpan, ...]] | None = None,
+    ) -> None:
         if not detectors:
             raise ValueError("At least one detector is required")
         self._detectors, self._vault = detectors, vault
+        self._contextual = contextual
+        self._detection_cache = detection_cache
         self._key = secrets.token_bytes(32)
 
     def _signature(
@@ -248,20 +309,50 @@ class PrivacyProcessor:
         try:
             with measure("privacy_detection_ms"):
 
-                async def detect(text: str) -> tuple[EntitySpan, ...]:
+                async def detect(text: str, role: str) -> tuple[EntitySpan, ...]:
+                    cache = self._detection_cache
+                    key = (
+                        cache.key(context.application_id, role, text) if cache else b""
+                    )
+                    if cache is not None and (cached := cache.get(key)) is not None:
+                        return cached
                     spans: list[EntitySpan] = []
                     for detector in self._detectors:
                         spans.extend(await detector.detect(text))
-                    return merge_spans(text, tuple(spans))
+                    result = merge_spans(text, tuple(spans))
+                    if cache is not None:
+                        cache.put(
+                            key,
+                            result,
+                            48
+                            + sum(
+                                352
+                                + 4 * len(span.entity_type)
+                                + sum(
+                                    96 + 4 * len(category)
+                                    for category in span.categories
+                                )
+                                for span in result
+                            ),
+                        )
+                    return result
 
-                detected_messages = [
-                    (message, await detect(message.content))
+                isolated = [
+                    await detect(message.content, message.role)
                     for message in request.messages
                 ]
+                if self._contextual is not None:
+                    with measure("contextual_detection_ms"):
+                        isolated = _combine_contextual(
+                            request.messages,
+                            isolated,
+                            self._contextual(request.messages),
+                        )
+                detected_messages = list(zip(request.messages, isolated, strict=True))
                 stop_spans = [
                     span
                     for stop in request.stop_sequences
-                    for span in await detect(stop)
+                    for span in await detect(stop, "stop")
                 ]
             configured: dict[str, set[PrivacyAction]] = {}
             policy_started = perf_counter()

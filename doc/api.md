@@ -44,10 +44,19 @@ Validation failures return HTTP 422 with a protocol-specific error envelope. Pri
 ## Streaming
 
 When `stream` is true, responses use `text/event-stream`. The neutral endpoint emits JSON `data` events with `type` equal to `content` or `done` and a `content` string. The neutral terminal event includes reported usage. The OpenAI stream includes a reported usage chunk before `[DONE]` unless the client opts out. On compatible upstreams, `stream_usage: true` requests the `stream_options.include_usage` extension; enable it only where supported. Usage may still be absent. Once streaming begins, failures are reported as a protocol-specific event without a successful completion marker; HTTP status cannot change after headers are sent. Fallback is disabled as soon as the response starts being emitted.
-# Request sensitivity
+## Request sensitivity
 
-Both inference endpoints accept an optional `sensitivity` field: `normal` (the
+All inference protocols accept `X-Aegis-Sensitivity`. The canonical and
+OpenAI-compatible inbound APIs additionally accept an optional body
+`sensitivity` field. Values are `normal` (the
 default), `confidential` (only destinations listed in `private_destinations`),
 or `restricted` (block the request). These labels add restrictions to the
-configured policy and cannot loosen it. Clients should label confidential
+configured policy and cannot loosen it. When both controls are present, the
+stricter applies. Duplicate headers and unknown values are rejected. The
+header is not forwarded to providers. Clients should label confidential
 content explicitly, including content that is not personally identifiable.
+
+Authenticated ingress saturation returns 503 before the body is read. A body
+read exceeding the deadline returns 408, and exceeding the byte limit
+returns 413. Buffered upstream response limits produce a gateway error and a
+limit breach in a committed stream never produces a success marker.

@@ -43,6 +43,41 @@ routing_strategy = "lowest_cost"
 # confidential_terms = []
 # audit_db = "data/audit.sqlite"
 # audit_retention_days = 30
+# contextual_privacy = false # enable per deployment after evaluating its inputs
+# cost_mode = "provider_aware" # optional estimated-cost ranking; default price_weight
+
+# Optional experiment: set the top-level routing_strategy to "threshold".
+# [complexity]
+# low_threshold = 0.30 # illustrative, not calibrated for production
+# high_threshold = 0.65
+# moderate_policy = "capable"
+# uncertainty_strategy = "diagnostic"
+# input_strategy = "latest_user_with_context"
+# max_classifier_tokens = 2048
+# truncation_strategy = "head_tail"
+# head_ratio = 0.25
+# trust_truncated = false
+# long_context_bypass = false
+# long_context_threshold = 4000
+# long_context_policy = "capable"
+# skip_single_tier = false
+
+# [performance]
+# max_ingress_requests = 16
+# max_upstream_response_bytes = 2000000
+# max_upstream_stream_bytes = 8000000
+
+# [performance.detection_cache]
+# enabled = false
+# max_entries = 4096
+# max_bytes = 16777216
+# ttl_seconds = 300
+
+# [performance.complexity_cache]
+# enabled = false
+# max_entries = 1024
+# max_bytes = 4194304
+# ttl_seconds = 300
 
 # A provider entry can use api_key instead of api_key_env if preferred.
 [[providers]]

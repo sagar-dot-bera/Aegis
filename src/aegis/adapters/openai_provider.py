@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 import httpx
 
 from aegis.adapters.provider_sse import read_events
+from aegis.adapters.response_limits import DEFAULT_RESPONSE_LIMITS, ResponseLimits
 from aegis.application.routing import ProviderUnavailable
 from aegis.application.timing import measure
 from aegis.domain.contracts import (
@@ -89,6 +90,7 @@ class OpenAICompatibleProvider:
         stream_usage: bool = False,
         output_token_parameter: str = "max_tokens",
         reasoning_effort: bool = False,
+        limits: ResponseLimits = DEFAULT_RESPONSE_LIMITS,
     ) -> None:
         url = urlsplit(base_url)
         if (
@@ -110,6 +112,7 @@ class OpenAICompatibleProvider:
         self._stream_usage = stream_usage
         self._output_token_parameter = output_token_parameter
         self._reasoning_effort = reasoning_effort
+        self._limits = limits
 
     def accepts(self, request: InferenceRequest) -> bool:
         extensions = request.extensions
@@ -170,11 +173,11 @@ class OpenAICompatibleProvider:
         try:
             with measure("outbound_serialization_ms"):
                 payload = self._payload(request, stream=False)
-            response = await self._client.post(
+            response = await self._limits.post(
+                self._client,
                 self._url,
-                headers={"Authorization": f"Bearer {self._key}"},
-                json=payload,
-                follow_redirects=False,
+                {"Authorization": f"Bearer {self._key}"},
+                payload,
             )
             response.raise_for_status()
             with measure("response_normalization_ms"):
@@ -233,24 +236,26 @@ class OpenAICompatibleProvider:
             async with self._client.stream(
                 "POST",
                 self._url,
-                headers={"Authorization": f"Bearer {self._key}"},
+                headers={
+                    "Authorization": f"Bearer {self._key}",
+                    "Accept-Encoding": "identity",
+                },
                 json=payload,
                 follow_redirects=False,
             ) as response:
                 if response.is_error:
                     error_body = bytearray()
-                    async for part in response.aiter_bytes():
+                    async for part in self._limits.bytes(
+                        response, min(self._limits.buffered, 65_536)
+                    ):
                         error_body.extend(part)
-                        if len(error_body) > 65_536:
-                            break
-                    if len(error_body) <= 65_536:
-                        try:
-                            usage = parse_usage(json.loads(error_body).get("usage"))
-                        except (TypeError, ValueError, AttributeError):
-                            pass
+                    try:
+                        usage = parse_usage(json.loads(error_body).get("usage"))
+                    except (TypeError, ValueError, AttributeError):
+                        pass
                 response.raise_for_status()
                 finish_reason = None
-                async for _name, data in read_events(response):
+                async for _name, data in read_events(response, self._limits):
                     if data == "[DONE]":
                         if finish_reason is None:
                             raise ValueError("Missing provider finish reason")

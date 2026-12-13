@@ -5,17 +5,21 @@ from collections.abc import AsyncIterator
 
 import httpx
 
+from aegis.adapters.response_limits import DEFAULT_RESPONSE_LIMITS, ResponseLimits
+
 _NEWLINE = re.compile(rb"[\r\n]")
 
 
-async def read_events(response: httpx.Response) -> AsyncIterator[tuple[str, str]]:
+async def read_events(
+    response: httpx.Response, limits: ResponseLimits = DEFAULT_RESPONSE_LIMITS
+) -> AsyncIterator[tuple[str, str]]:
     line = bytearray()
     data: list[str] = []
     name = "message"
     size = 0
     after_cr = False
     limit = 1_048_576
-    async for chunk in response.aiter_bytes():
+    async for chunk in limits.bytes(response, limits.streamed):
         start = 0
         for match in _NEWLINE.finditer(chunk):
             end = match.start()
