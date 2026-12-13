@@ -1,6 +1,6 @@
 # Aegis
 
-Early prototype of a self-hosted privacy-aware inference gateway. Text requests can be forwarded through configured OpenAI-compatible providers after local privacy processing and destination authorization.
+Self-hosted privacy-aware inference gateway. OpenAI, Anthropic and Google GenAI clients can use supported text operations with configured OpenAI-compatible, Anthropic or Gemini providers after local privacy processing and destination authorization.
 
 ## What is Aegis?
 
@@ -17,8 +17,8 @@ Typical uses include:
   personal or confidential information.
 - Routing requests between configured models based on privacy eligibility,
   capability, price weights, or the local complexity classifier.
-- Exposing an OpenAI-compatible subset so existing clients can use a configured
-  Aegis model alias with limited integration work.
+- Exposing native text subsets so different SDKs can use the same configured
+  Aegis model alias without choosing its upstream protocol.
 - Keeping a small local audit trail of routing and outbound-attempt metadata
   without storing prompts, credentials, or model output in that audit trail.
 
@@ -37,11 +37,10 @@ For each authenticated inference request, Aegis follows this general flow:
    provider attempt.
 4. **Select an eligible destination.** Switchyard can choose between capable
    and efficient model tiers. Alternatively, `lowest_cost` orders eligible
-   providers using configured price weights. A provider is excluded when it is
-   not authorized, does not support the requested roles, or cannot stream when
-   streaming was requested.
+   providers using configured pricing. A provider is excluded when it is
+   unauthorized or cannot represent the requested features or limits.
 5. **Forward the protected request.** Only the policy-approved representation
-   is sent to the selected OpenAI-compatible provider. Aegis supports a
+   is sent to the selected provider. Aegis supports a
    constrained response and streaming format and can fall back before output is
    emitted when the configured retry/fallback policy allows it.
 6. **Record operational results.** Optional process-local metrics expose request
@@ -90,8 +89,9 @@ Configure the application to send its text requests to Aegis instead of directly
 to a provider. Register one or more provider adapters, expose only the model
 aliases clients are allowed to use, and set the global privacy action and
 destination allowlist explicitly. Clients can use `POST /v1/inference`, the
-supported subset of `POST /v1/chat/completions`, and authenticated
-`GET /v1/models`.
+supported subsets of `POST /v1/chat/completions`, `POST /v1/messages`, and
+Gemini GenerateContent, plus authenticated `GET /v1/models`. See
+[SDK examples](doc/SDK_COMPATIBILITY.md) and the [migration guide](doc/PHASE_3_MIGRATION_GUIDE.md).
 
 For content that is confidential even when no detector recognizes it, clients
 can send `sensitivity: "confidential"`; this restricts the request to configured
@@ -117,6 +117,9 @@ keep the previous image available for rollback. The detailed deployment and
 troubleshooting guidance is in [doc/operations.md](doc/operations.md).
 
 ## Current status and validation
+
+See the [Phase 3 validation report](doc/PHASE_3_VALIDATION_REPORT.md) for the
+mock-backed SDK matrix, privacy regression evidence and benchmark results.
 
 Aegis is an early prototype and its API may change before V1. The Phase 1
 offline validation measured a hybrid detection F1 of 92.02% and 113 automated

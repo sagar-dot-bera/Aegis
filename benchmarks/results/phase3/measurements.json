@@ -1,0 +1,4658 @@
+{
+  "phase": 3,
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "logical_cpus": 16,
+  "external_inference_calls": 0,
+  "results": [
+    {
+      "inbound": "openai",
+      "outbound": "openai_compatible",
+      "stream": false,
+      "serial_requests_per_second": 564.29,
+      "process_cpu_percent_of_one_core": 58.78,
+      "process_sampled_peak_rss_mib": 128.06,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0048,
+          "p95": 0.00575,
+          "p99": 0.00726
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.1296,
+          "p95": 0.15563,
+          "p99": 0.18842
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0158,
+          "p95": 0.01875,
+          "p99": 0.0225
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0024,
+          "p95": 0.0031,
+          "p99": 0.00355
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0095,
+          "p95": 0.0102,
+          "p99": 0.0115
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0387,
+          "p95": 0.04447,
+          "p99": 0.07754
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.2354,
+          "p95": 0.27709,
+          "p99": 0.36391
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0112,
+          "p95": 0.01327,
+          "p99": 0.01677
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0015,
+          "p95": 0.0019,
+          "p99": 0.00275
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.17505,
+          "p95": 0.22777,
+          "p99": 0.2455
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.5929,
+          "p95": 0.72043,
+          "p99": 0.76932
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0084,
+          "p95": 0.01056,
+          "p99": 0.01562
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0372,
+          "p95": 0.04669,
+          "p99": 0.06549
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.67995,
+          "p95": 0.82763,
+          "p99": 0.88273
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0039,
+          "p95": 0.0046,
+          "p99": 0.00722
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0027,
+          "p95": 0.00306,
+          "p99": 0.00325
+        },
+        "response_normalization_ms": {
+          "n": 150,
+          "p50": 0.0081,
+          "p95": 0.00916,
+          "p99": 0.01575
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0021,
+          "p95": 0.0026,
+          "p99": 0.0039
+        },
+        "inbound_response_serialization_ms": {
+          "n": 150,
+          "p50": 0.0168,
+          "p95": 0.02333,
+          "p99": 0.03233
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.50125,
+          "p95": 1.75337,
+          "p99": 3.19597
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.09375,
+          "p95": 0.112,
+          "p99": 0.16746
+        }
+      }
+    },
+    {
+      "inbound": "openai",
+      "outbound": "openai_compatible",
+      "stream": true,
+      "serial_requests_per_second": 456.72,
+      "process_cpu_percent_of_one_core": 57.09,
+      "process_sampled_peak_rss_mib": 128.06,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0054,
+          "p95": 0.0065,
+          "p99": 0.00715
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.1976,
+          "p95": 0.22365,
+          "p99": 0.29953
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.01735,
+          "p95": 0.02147,
+          "p99": 0.02575
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0027,
+          "p95": 0.00325,
+          "p99": 0.00355
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0102,
+          "p95": 0.01106,
+          "p99": 0.01175
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0422,
+          "p95": 0.04825,
+          "p99": 0.05537
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.31585,
+          "p95": 0.36085,
+          "p99": 0.43224
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0126,
+          "p95": 0.01487,
+          "p99": 0.01985
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0017,
+          "p95": 0.00221,
+          "p99": 0.00337
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.21405,
+          "p95": 0.24374,
+          "p99": 0.27491
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.61325,
+          "p95": 0.71534,
+          "p99": 0.84666
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0088,
+          "p95": 0.0105,
+          "p99": 0.01253
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.03915,
+          "p95": 0.04879,
+          "p99": 0.06569
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.7062,
+          "p95": 0.82249,
+          "p99": 0.96114
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0042,
+          "p95": 0.005,
+          "p99": 0.00878
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0029,
+          "p95": 0.0033,
+          "p99": 0.00375
+        },
+        "provider_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0254,
+          "p95": 0.03256,
+          "p99": 0.0492
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.009,
+          "p95": 0.0102,
+          "p99": 0.0218
+        },
+        "inbound_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0316,
+          "p95": 0.03696,
+          "p99": 0.04798
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 2.1191,
+          "p95": 2.41033,
+          "p99": 2.58034
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 1.6325,
+          "p95": 1.91483,
+          "p99": 2.06418
+        },
+        "inbound_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.01053,
+          "p95": 0.01232,
+          "p99": 0.01599
+        },
+        "provider_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.00847,
+          "p95": 0.01085,
+          "p99": 0.0164
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.07585,
+          "p95": 0.08644,
+          "p99": 0.09228
+        }
+      }
+    },
+    {
+      "inbound": "openai",
+      "outbound": "anthropic",
+      "stream": false,
+      "serial_requests_per_second": 603.15,
+      "process_cpu_percent_of_one_core": 62.83,
+      "process_sampled_peak_rss_mib": 128.43,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0051,
+          "p95": 0.0073,
+          "p99": 0.01424
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.13785,
+          "p95": 0.18907,
+          "p99": 0.29826
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0166,
+          "p95": 0.02713,
+          "p99": 0.04373
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0026,
+          "p95": 0.0037,
+          "p99": 0.0055
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0099,
+          "p95": 0.01288,
+          "p99": 0.0186
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0412,
+          "p95": 0.05766,
+          "p99": 0.08214
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.2522,
+          "p95": 0.35278,
+          "p99": 0.53723
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0169,
+          "p95": 0.02397,
+          "p99": 0.03584
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0016,
+          "p95": 0.0022,
+          "p99": 0.00315
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.1043,
+          "p95": 0.20886,
+          "p99": 0.43129
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.5403,
+          "p95": 0.84619,
+          "p99": 1.06416
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0089,
+          "p95": 0.01206,
+          "p99": 0.01525
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0395,
+          "p95": 0.05461,
+          "p99": 0.07913
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.63535,
+          "p95": 0.97964,
+          "p99": 1.37027
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0041,
+          "p95": 0.00562,
+          "p99": 0.00826
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.014,
+          "p95": 0.01875,
+          "p99": 0.02676
+        },
+        "response_normalization_ms": {
+          "n": 150,
+          "p50": 0.0224,
+          "p95": 0.0311,
+          "p99": 0.04985
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0106,
+          "p95": 0.01276,
+          "p99": 0.02256
+        },
+        "inbound_response_serialization_ms": {
+          "n": 150,
+          "p50": 0.01765,
+          "p95": 0.02914,
+          "p99": 0.04016
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.5591,
+          "p95": 2.27128,
+          "p99": 2.58413
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.1301,
+          "p95": 0.19069,
+          "p99": 0.23851
+        }
+      }
+    },
+    {
+      "inbound": "openai",
+      "outbound": "anthropic",
+      "stream": true,
+      "serial_requests_per_second": 422.0,
+      "process_cpu_percent_of_one_core": 70.33,
+      "process_sampled_peak_rss_mib": 128.43,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0057,
+          "p95": 0.0071,
+          "p99": 0.01287
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.2179,
+          "p95": 0.26007,
+          "p99": 0.38249
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0178,
+          "p95": 0.02136,
+          "p99": 0.03977
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0028,
+          "p95": 0.0034,
+          "p99": 0.00405
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0104,
+          "p95": 0.01181,
+          "p99": 0.01331
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0437,
+          "p95": 0.05208,
+          "p99": 0.07979
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.3407,
+          "p95": 0.41874,
+          "p99": 0.56064
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0184,
+          "p95": 0.02342,
+          "p99": 0.0264
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0017,
+          "p95": 0.0022,
+          "p99": 0.00255
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.15725,
+          "p95": 0.22651,
+          "p99": 0.25664
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.55895,
+          "p95": 0.71946,
+          "p99": 0.79884
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0089,
+          "p95": 0.0105,
+          "p99": 0.01115
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.041,
+          "p95": 0.04875,
+          "p99": 0.05769
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.66465,
+          "p95": 0.82596,
+          "p99": 0.91068
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0044,
+          "p95": 0.0051,
+          "p99": 0.0055
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0144,
+          "p95": 0.0161,
+          "p99": 0.01985
+        },
+        "provider_stream_event_ms": {
+          "n": 150,
+          "p50": 0.06625,
+          "p95": 0.07583,
+          "p99": 0.08287
+        },
+        "inbound_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0343,
+          "p95": 0.04214,
+          "p99": 0.0624
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0104,
+          "p95": 0.0124,
+          "p99": 0.02607
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 2.30575,
+          "p95": 2.68952,
+          "p99": 2.90943
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 1.75485,
+          "p95": 2.09889,
+          "p99": 2.31004
+        },
+        "inbound_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.0049,
+          "p95": 0.00602,
+          "p99": 0.00891
+        },
+        "provider_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.00736,
+          "p95": 0.00843,
+          "p99": 0.00921
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.09505,
+          "p95": 0.11386,
+          "p99": 0.13547
+        }
+      }
+    },
+    {
+      "inbound": "openai",
+      "outbound": "gemini_native",
+      "stream": false,
+      "serial_requests_per_second": 667.97,
+      "process_cpu_percent_of_one_core": 69.58,
+      "process_sampled_peak_rss_mib": 128.4,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0048,
+          "p95": 0.00536,
+          "p99": 0.00713
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.13085,
+          "p95": 0.14372,
+          "p99": 0.17228
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0157,
+          "p95": 0.0172,
+          "p99": 0.01977
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0024,
+          "p95": 0.0027,
+          "p99": 0.00295
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0097,
+          "p95": 0.01075,
+          "p99": 0.01878
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0394,
+          "p95": 0.04561,
+          "p99": 0.05937
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.2376,
+          "p95": 0.26036,
+          "p99": 0.31372
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.016,
+          "p95": 0.01962,
+          "p99": 0.0244
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0015,
+          "p95": 0.0019,
+          "p99": 0.00266
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.1151,
+          "p95": 0.19853,
+          "p99": 0.24207
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.55285,
+          "p95": 0.70662,
+          "p99": 0.82597
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0082,
+          "p95": 0.0096,
+          "p99": 0.0108
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0353,
+          "p95": 0.04479,
+          "p99": 0.05713
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.6443,
+          "p95": 0.85289,
+          "p99": 1.12212
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.00385,
+          "p95": 0.0045,
+          "p99": 0.00475
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.01605,
+          "p95": 0.01842,
+          "p99": 0.0216
+        },
+        "response_normalization_ms": {
+          "n": 150,
+          "p50": 0.021,
+          "p95": 0.02367,
+          "p99": 0.03286
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0091,
+          "p95": 0.0099,
+          "p99": 0.0106
+        },
+        "inbound_response_serialization_ms": {
+          "n": 150,
+          "p50": 0.017,
+          "p95": 0.0192,
+          "p99": 0.02622
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.48625,
+          "p95": 1.7789,
+          "p99": 2.10161
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.1259,
+          "p95": 0.14053,
+          "p99": 0.16223
+        }
+      }
+    },
+    {
+      "inbound": "openai",
+      "outbound": "gemini_native",
+      "stream": true,
+      "serial_requests_per_second": 496.85,
+      "process_cpu_percent_of_one_core": 41.4,
+      "process_sampled_peak_rss_mib": 128.44,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0049,
+          "p95": 0.00566,
+          "p99": 0.00892
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.12745,
+          "p95": 0.16863,
+          "p99": 0.27968
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0157,
+          "p95": 0.01875,
+          "p99": 0.02489
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0025,
+          "p95": 0.0029,
+          "p99": 0.00401
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0097,
+          "p95": 0.01045,
+          "p99": 0.02728
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0394,
+          "p95": 0.04492,
+          "p99": 0.08186
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.2346,
+          "p95": 0.29368,
+          "p99": 0.44292
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0164,
+          "p95": 0.01916,
+          "p99": 0.02638
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0015,
+          "p95": 0.0019,
+          "p99": 0.0028
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.13335,
+          "p95": 0.25908,
+          "p99": 0.4019
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.6046,
+          "p95": 0.82035,
+          "p99": 0.98043
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0087,
+          "p95": 0.00966,
+          "p99": 0.01346
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0381,
+          "p95": 0.04707,
+          "p99": 0.07351
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.70405,
+          "p95": 0.91483,
+          "p99": 1.15817
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0041,
+          "p95": 0.00477,
+          "p99": 0.00681
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0164,
+          "p95": 0.01986,
+          "p99": 0.03042
+        },
+        "provider_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0462,
+          "p95": 0.05768,
+          "p99": 0.06995
+        },
+        "inbound_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0311,
+          "p95": 0.03828,
+          "p99": 0.0545
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.00845,
+          "p95": 0.01177,
+          "p99": 0.04751
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.9773,
+          "p95": 2.41519,
+          "p99": 2.62649
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 1.5231,
+          "p95": 1.89411,
+          "p99": 2.14977
+        },
+        "inbound_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.00622,
+          "p95": 0.00766,
+          "p99": 0.0109
+        },
+        "provider_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.0154,
+          "p95": 0.01923,
+          "p99": 0.02332
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.0882,
+          "p95": 0.10186,
+          "p99": 0.15133
+        }
+      }
+    },
+    {
+      "inbound": "openai",
+      "outbound": "gemini",
+      "stream": false,
+      "serial_requests_per_second": 681.7,
+      "process_cpu_percent_of_one_core": 7.1,
+      "process_sampled_peak_rss_mib": 128.44,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0046,
+          "p95": 0.0055,
+          "p99": 0.00954
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.12405,
+          "p95": 0.17409,
+          "p99": 0.2526
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.01495,
+          "p95": 0.01701,
+          "p99": 0.03119
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0023,
+          "p95": 0.0028,
+          "p99": 0.00507
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.00925,
+          "p95": 0.01006,
+          "p99": 0.01258
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0376,
+          "p95": 0.04185,
+          "p99": 0.06645
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.2251,
+          "p95": 0.29544,
+          "p99": 0.44614
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0108,
+          "p95": 0.01191,
+          "p99": 0.01957
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0014,
+          "p95": 0.00176,
+          "p99": 0.37041
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.1507,
+          "p95": 0.21133,
+          "p99": 0.23414
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.48595,
+          "p95": 0.71218,
+          "p99": 1.12108
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0081,
+          "p95": 0.00941,
+          "p99": 0.0198
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0341,
+          "p95": 0.04097,
+          "p99": 0.08866
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.56885,
+          "p95": 0.80956,
+          "p99": 1.3782
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0038,
+          "p95": 0.0043,
+          "p99": 0.00962
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0027,
+          "p95": 0.00362,
+          "p99": 0.00742
+        },
+        "response_normalization_ms": {
+          "n": 150,
+          "p50": 0.0079,
+          "p95": 0.01158,
+          "p99": 0.01882
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.002,
+          "p95": 0.00291,
+          "p99": 0.00471
+        },
+        "inbound_response_serialization_ms": {
+          "n": 150,
+          "p50": 0.0164,
+          "p95": 0.02297,
+          "p99": 0.03953
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.36825,
+          "p95": 1.7845,
+          "p99": 2.75946
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.0902,
+          "p95": 0.11486,
+          "p99": 0.15849
+        }
+      }
+    },
+    {
+      "inbound": "openai",
+      "outbound": "gemini",
+      "stream": true,
+      "serial_requests_per_second": 502.65,
+      "process_cpu_percent_of_one_core": 5.24,
+      "process_sampled_peak_rss_mib": 128.44,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.005,
+          "p95": 0.0059,
+          "p99": 0.00635
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.1857,
+          "p95": 0.20616,
+          "p99": 0.23228
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0164,
+          "p95": 0.01796,
+          "p99": 0.02906
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0025,
+          "p95": 0.00286,
+          "p99": 0.00295
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0098,
+          "p95": 0.01055,
+          "p99": 0.01253
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0401,
+          "p95": 0.0445,
+          "p99": 0.0583
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.2965,
+          "p95": 0.33317,
+          "p99": 0.36051
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0121,
+          "p95": 0.01345,
+          "p99": 0.01446
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.00155,
+          "p95": 0.00185,
+          "p99": 0.00205
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.1513,
+          "p95": 0.1866,
+          "p99": 0.4106
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.49945,
+          "p95": 0.64537,
+          "p99": 0.81469
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0084,
+          "p95": 0.00925,
+          "p99": 0.00975
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0366,
+          "p95": 0.04397,
+          "p99": 0.04833
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.5921,
+          "p95": 0.75949,
+          "p99": 0.91035
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0039,
+          "p95": 0.00456,
+          "p99": 0.0051
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0028,
+          "p95": 0.0032,
+          "p99": 0.0035
+        },
+        "provider_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0292,
+          "p95": 0.03224,
+          "p99": 0.03796
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0085,
+          "p95": 0.00936,
+          "p99": 0.00975
+        },
+        "inbound_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0302,
+          "p95": 0.03247,
+          "p99": 0.0406
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.91785,
+          "p95": 2.20125,
+          "p99": 2.46313
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 1.4693,
+          "p95": 1.74099,
+          "p99": 1.86915
+        },
+        "inbound_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.01007,
+          "p95": 0.01082,
+          "p99": 0.01353
+        },
+        "provider_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.00973,
+          "p95": 0.01075,
+          "p99": 0.01265
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.0714,
+          "p95": 0.07933,
+          "p99": 0.10295
+        }
+      }
+    },
+    {
+      "inbound": "anthropic",
+      "outbound": "openai_compatible",
+      "stream": false,
+      "serial_requests_per_second": 620.32,
+      "process_cpu_percent_of_one_core": 6.46,
+      "process_sampled_peak_rss_mib": 128.44,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0067,
+          "p95": 0.0078,
+          "p99": 0.01146
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.1259,
+          "p95": 0.17149,
+          "p99": 0.26237
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0147,
+          "p95": 0.01825,
+          "p99": 0.02604
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0019,
+          "p95": 0.0022,
+          "p99": 0.0027
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0093,
+          "p95": 0.01096,
+          "p99": 0.02195
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0358,
+          "p95": 0.04571,
+          "p99": 0.07874
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.22765,
+          "p95": 0.32573,
+          "p99": 0.39093
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0108,
+          "p95": 0.0132,
+          "p99": 0.01725
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0014,
+          "p95": 0.0017,
+          "p99": 0.37046
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.18525,
+          "p95": 0.25891,
+          "p99": 0.26907
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.65065,
+          "p95": 0.84748,
+          "p99": 0.94913
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0084,
+          "p95": 0.01017,
+          "p99": 0.01866
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.03735,
+          "p95": 0.05521,
+          "p99": 0.10147
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.75145,
+          "p95": 0.95566,
+          "p99": 1.09796
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.00395,
+          "p95": 0.00446,
+          "p99": 0.00611
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0028,
+          "p95": 0.0034,
+          "p99": 0.00426
+        },
+        "response_normalization_ms": {
+          "n": 150,
+          "p50": 0.008,
+          "p95": 0.00999,
+          "p99": 0.01456
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.002,
+          "p95": 0.00306,
+          "p99": 0.004
+        },
+        "inbound_response_serialization_ms": {
+          "n": 150,
+          "p50": 0.0184,
+          "p95": 0.02462,
+          "p99": 0.03265
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.574,
+          "p95": 1.90575,
+          "p99": 2.15462
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.0914,
+          "p95": 0.11609,
+          "p99": 0.14007
+        }
+      }
+    },
+    {
+      "inbound": "anthropic",
+      "outbound": "openai_compatible",
+      "stream": true,
+      "serial_requests_per_second": 450.61,
+      "process_cpu_percent_of_one_core": 42.24,
+      "process_sampled_peak_rss_mib": 128.44,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0073,
+          "p95": 0.0083,
+          "p99": 0.00992
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.1855,
+          "p95": 0.22642,
+          "p99": 0.33041
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.016,
+          "p95": 0.01841,
+          "p99": 0.03109
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.002,
+          "p95": 0.0025,
+          "p99": 0.0033
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0098,
+          "p95": 0.01112,
+          "p99": 0.01493
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0381,
+          "p95": 0.04623,
+          "p99": 0.07481
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.2972,
+          "p95": 0.3538,
+          "p99": 0.50379
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0119,
+          "p95": 0.01385,
+          "p99": 0.0187
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0016,
+          "p95": 0.002,
+          "p99": 0.0022
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.16985,
+          "p95": 0.25166,
+          "p99": 0.414
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.62465,
+          "p95": 0.83934,
+          "p99": 1.00584
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0087,
+          "p95": 0.0099,
+          "p99": 0.01889
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0385,
+          "p95": 0.04849,
+          "p99": 0.06043
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.7321,
+          "p95": 0.94623,
+          "p99": 1.10841
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0041,
+          "p95": 0.00495,
+          "p99": 0.0066
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.003,
+          "p95": 0.0034,
+          "p99": 0.00375
+        },
+        "provider_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0247,
+          "p95": 0.02922,
+          "p99": 0.03583
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0087,
+          "p95": 0.01025,
+          "p99": 0.01461
+        },
+        "inbound_stream_event_ms": {
+          "n": 150,
+          "p50": 0.04115,
+          "p95": 0.0494,
+          "p99": 0.05295
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 2.15955,
+          "p95": 2.5017,
+          "p99": 2.72441
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 1.7111,
+          "p95": 2.05864,
+          "p99": 2.24454
+        },
+        "inbound_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.01372,
+          "p95": 0.01647,
+          "p99": 0.01765
+        },
+        "provider_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.00823,
+          "p95": 0.00974,
+          "p99": 0.01194
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.0691,
+          "p95": 0.08962,
+          "p99": 0.12993
+        }
+      }
+    },
+    {
+      "inbound": "anthropic",
+      "outbound": "anthropic",
+      "stream": false,
+      "serial_requests_per_second": 577.07,
+      "process_cpu_percent_of_one_core": 24.04,
+      "process_sampled_peak_rss_mib": 128.44,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0069,
+          "p95": 0.01132,
+          "p99": 0.01936
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.13035,
+          "p95": 0.19072,
+          "p99": 0.3998
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0153,
+          "p95": 0.02152,
+          "p99": 0.04695
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0019,
+          "p95": 0.0025,
+          "p99": 0.00515
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0098,
+          "p95": 0.01174,
+          "p99": 0.02647
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0369,
+          "p95": 0.04836,
+          "p99": 0.107
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.235,
+          "p95": 0.33376,
+          "p99": 0.67917
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.016,
+          "p95": 0.0234,
+          "p99": 0.04522
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0015,
+          "p95": 0.00185,
+          "p99": 0.00405
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.17345,
+          "p95": 0.24904,
+          "p99": 0.57289
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.6171,
+          "p95": 1.00389,
+          "p99": 1.47919
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0086,
+          "p95": 0.01016,
+          "p99": 0.02271
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0372,
+          "p95": 0.05045,
+          "p99": 0.10262
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.70775,
+          "p95": 1.15134,
+          "p99": 1.72718
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.004,
+          "p95": 0.00624,
+          "p99": 0.01091
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0134,
+          "p95": 0.02368,
+          "p99": 0.06206
+        },
+        "response_normalization_ms": {
+          "n": 150,
+          "p50": 0.0214,
+          "p95": 0.0378,
+          "p99": 0.05466
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0103,
+          "p95": 0.01692,
+          "p99": 0.02601
+        },
+        "inbound_response_serialization_ms": {
+          "n": 150,
+          "p50": 0.02,
+          "p95": 0.03547,
+          "p99": 0.05261
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.57015,
+          "p95": 2.31476,
+          "p99": 4.07266
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.12505,
+          "p95": 0.19892,
+          "p99": 0.32656
+        }
+      }
+    },
+    {
+      "inbound": "anthropic",
+      "outbound": "anthropic",
+      "stream": true,
+      "serial_requests_per_second": 413.0,
+      "process_cpu_percent_of_one_core": 12.91,
+      "process_sampled_peak_rss_mib": 128.44,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0072,
+          "p95": 0.00841,
+          "p99": 0.00945
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.19625,
+          "p95": 0.24022,
+          "p99": 0.36757
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0158,
+          "p95": 0.01831,
+          "p99": 0.02744
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0019,
+          "p95": 0.00235,
+          "p99": 0.0026
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0098,
+          "p95": 0.01066,
+          "p99": 0.01135
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0375,
+          "p95": 0.04215,
+          "p99": 0.04562
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.306,
+          "p95": 0.37227,
+          "p99": 0.53028
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0167,
+          "p95": 0.01861,
+          "p99": 0.02065
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0015,
+          "p95": 0.00195,
+          "p99": 0.0021
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.1746,
+          "p95": 0.25955,
+          "p99": 0.45463
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.6363,
+          "p95": 0.77352,
+          "p99": 0.86435
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0085,
+          "p95": 0.00955,
+          "p99": 0.01575
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0372,
+          "p95": 0.04443,
+          "p99": 0.07135
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.7325,
+          "p95": 0.87877,
+          "p99": 0.99549
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0039,
+          "p95": 0.00465,
+          "p99": 0.00761
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0135,
+          "p95": 0.01486,
+          "p99": 0.07368
+        },
+        "provider_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0652,
+          "p95": 0.08015,
+          "p99": 0.11572
+        },
+        "inbound_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0552,
+          "p95": 0.06561,
+          "p99": 0.09076
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0097,
+          "p95": 0.01117,
+          "p99": 0.01545
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 2.3668,
+          "p95": 2.78903,
+          "p99": 3.03672
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 1.80695,
+          "p95": 2.12184,
+          "p99": 2.47066
+        },
+        "inbound_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.00789,
+          "p95": 0.00937,
+          "p99": 0.01297
+        },
+        "provider_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.00724,
+          "p95": 0.00891,
+          "p99": 0.01286
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.0836,
+          "p95": 0.09682,
+          "p99": 0.17501
+        }
+      }
+    },
+    {
+      "inbound": "anthropic",
+      "outbound": "gemini_native",
+      "stream": false,
+      "serial_requests_per_second": 627.07,
+      "process_cpu_percent_of_one_core": 13.06,
+      "process_sampled_peak_rss_mib": 128.44,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0067,
+          "p95": 0.01043,
+          "p99": 0.01356
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.12705,
+          "p95": 0.2243,
+          "p99": 0.38117
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0147,
+          "p95": 0.01911,
+          "p99": 0.02707
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0019,
+          "p95": 0.0024,
+          "p99": 0.00355
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0093,
+          "p95": 0.01236,
+          "p99": 0.0224
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.03535,
+          "p95": 0.05263,
+          "p99": 0.09757
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.2282,
+          "p95": 0.35838,
+          "p99": 0.55509
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0152,
+          "p95": 0.0196,
+          "p99": 0.02785
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0015,
+          "p95": 0.00196,
+          "p99": 0.0025
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.0899,
+          "p95": 0.21775,
+          "p99": 0.25557
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.54385,
+          "p95": 0.77731,
+          "p99": 0.95614
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0085,
+          "p95": 0.0099,
+          "p99": 0.01535
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0371,
+          "p95": 0.04785,
+          "p99": 0.07147
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.63515,
+          "p95": 0.88867,
+          "p99": 1.04915
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0039,
+          "p95": 0.00543,
+          "p99": 0.00982
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.016,
+          "p95": 0.02031,
+          "p99": 0.02974
+        },
+        "response_normalization_ms": {
+          "n": 150,
+          "p50": 0.0205,
+          "p95": 0.0268,
+          "p99": 0.04187
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0087,
+          "p95": 0.01216,
+          "p99": 0.01625
+        },
+        "inbound_response_serialization_ms": {
+          "n": 150,
+          "p50": 0.01815,
+          "p95": 0.02264,
+          "p99": 0.03289
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.4918,
+          "p95": 2.04206,
+          "p99": 2.39499
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.12165,
+          "p95": 0.17156,
+          "p99": 0.21753
+        }
+      }
+    },
+    {
+      "inbound": "anthropic",
+      "outbound": "gemini_native",
+      "stream": true,
+      "serial_requests_per_second": 449.17,
+      "process_cpu_percent_of_one_core": 4.68,
+      "process_sampled_peak_rss_mib": 129.79,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0078,
+          "p95": 0.00951,
+          "p99": 0.0107
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.13785,
+          "p95": 0.17485,
+          "p99": 0.21057
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.01675,
+          "p95": 0.0196,
+          "p99": 0.02136
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0022,
+          "p95": 0.00276,
+          "p99": 0.00295
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0106,
+          "p95": 0.0119,
+          "p99": 0.01844
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0414,
+          "p95": 0.04737,
+          "p99": 0.08675
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.25515,
+          "p95": 0.32663,
+          "p99": 0.34591
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0181,
+          "p95": 0.02106,
+          "p99": 0.02326
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0017,
+          "p95": 0.0021,
+          "p99": 0.00225
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.1595,
+          "p95": 0.23388,
+          "p99": 0.3428
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.6053,
+          "p95": 0.83068,
+          "p99": 1.06195
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0093,
+          "p95": 0.01105,
+          "p99": 0.02411
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0413,
+          "p95": 0.05152,
+          "p99": 0.09866
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.7097,
+          "p95": 0.93535,
+          "p99": 1.22342
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0043,
+          "p95": 0.0054,
+          "p99": 0.00672
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.018,
+          "p95": 0.02131,
+          "p99": 0.0478
+        },
+        "provider_stream_event_ms": {
+          "n": 150,
+          "p50": 0.04995,
+          "p95": 0.05663,
+          "p99": 0.0914
+        },
+        "inbound_stream_event_ms": {
+          "n": 150,
+          "p50": 0.05005,
+          "p95": 0.05792,
+          "p99": 0.0697
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0098,
+          "p95": 0.01171,
+          "p99": 0.0132
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 2.1573,
+          "p95": 2.58564,
+          "p99": 2.89833
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 1.69935,
+          "p95": 2.09467,
+          "p99": 2.44904
+        },
+        "inbound_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.01001,
+          "p95": 0.01158,
+          "p99": 0.01394
+        },
+        "provider_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.01665,
+          "p95": 0.01888,
+          "p99": 0.03047
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.0944,
+          "p95": 0.11156,
+          "p99": 0.15972
+        }
+      }
+    },
+    {
+      "inbound": "anthropic",
+      "outbound": "gemini",
+      "stream": false,
+      "serial_requests_per_second": 585.47,
+      "process_cpu_percent_of_one_core": 24.39,
+      "process_sampled_peak_rss_mib": 129.79,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0068,
+          "p95": 0.01045,
+          "p99": 0.01832
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.1297,
+          "p95": 0.21292,
+          "p99": 0.34712
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0151,
+          "p95": 0.02333,
+          "p99": 0.05693
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0019,
+          "p95": 0.0029,
+          "p99": 0.00432
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.00975,
+          "p95": 0.01365,
+          "p99": 0.04847
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.03685,
+          "p95": 0.05547,
+          "p99": 0.10348
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.2354,
+          "p95": 0.36707,
+          "p99": 0.52912
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.011,
+          "p95": 0.01586,
+          "p99": 0.01886
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0014,
+          "p95": 0.00226,
+          "p99": 0.19236
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.1714,
+          "p95": 0.26146,
+          "p99": 0.52894
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.67465,
+          "p95": 0.91836,
+          "p99": 1.14192
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.00875,
+          "p95": 0.01286,
+          "p99": 0.0162
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.03855,
+          "p95": 0.05666,
+          "p99": 0.08072
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.7718,
+          "p95": 1.0264,
+          "p99": 1.27408
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.004,
+          "p95": 0.00625,
+          "p99": 0.00805
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.003,
+          "p95": 0.004,
+          "p99": 0.01553
+        },
+        "response_normalization_ms": {
+          "n": 150,
+          "p50": 0.0082,
+          "p95": 0.0122,
+          "p99": 0.01425
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0021,
+          "p95": 0.0038,
+          "p99": 0.00502
+        },
+        "inbound_response_serialization_ms": {
+          "n": 150,
+          "p50": 0.019,
+          "p95": 0.02701,
+          "p99": 0.04471
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.61305,
+          "p95": 2.18726,
+          "p99": 2.54852
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.0938,
+          "p95": 0.14078,
+          "p99": 0.21042
+        }
+      }
+    },
+    {
+      "inbound": "anthropic",
+      "outbound": "gemini",
+      "stream": true,
+      "serial_requests_per_second": 467.58,
+      "process_cpu_percent_of_one_core": 9.74,
+      "process_sampled_peak_rss_mib": 129.79,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0072,
+          "p95": 0.00901,
+          "p99": 0.01182
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.18645,
+          "p95": 0.2735,
+          "p99": 0.34605
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0161,
+          "p95": 0.01996,
+          "p99": 0.02431
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.002,
+          "p95": 0.00285,
+          "p99": 0.00335
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.01,
+          "p95": 0.01171,
+          "p99": 0.0271
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0386,
+          "p95": 0.04621,
+          "p99": 0.10439
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.2981,
+          "p95": 0.43305,
+          "p99": 0.52275
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0121,
+          "p95": 0.0161,
+          "p99": 0.02642
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0015,
+          "p95": 0.00205,
+          "p99": 0.00363
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.09085,
+          "p95": 0.20622,
+          "p99": 0.43906
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.53735,
+          "p95": 0.75194,
+          "p99": 0.9767
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0087,
+          "p95": 0.0101,
+          "p99": 0.01361
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.03805,
+          "p95": 0.04637,
+          "p99": 0.06086
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.6361,
+          "p95": 0.84934,
+          "p99": 1.08543
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.004,
+          "p95": 0.0048,
+          "p99": 0.00636
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.003,
+          "p95": 0.0034,
+          "p99": 0.00431
+        },
+        "provider_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0298,
+          "p95": 0.03497,
+          "p99": 0.05072
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0088,
+          "p95": 0.00995,
+          "p99": 0.02713
+        },
+        "inbound_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0413,
+          "p95": 0.0474,
+          "p99": 0.0651
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 2.06745,
+          "p95": 2.54861,
+          "p99": 2.69279
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 1.59635,
+          "p95": 2.04728,
+          "p99": 2.22185
+        },
+        "inbound_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.01377,
+          "p95": 0.0158,
+          "p99": 0.0217
+        },
+        "provider_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.00993,
+          "p95": 0.01166,
+          "p99": 0.01691
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.07015,
+          "p95": 0.09647,
+          "p99": 0.1541
+        }
+      }
+    },
+    {
+      "inbound": "gemini",
+      "outbound": "openai_compatible",
+      "stream": false,
+      "serial_requests_per_second": 617.77,
+      "process_cpu_percent_of_one_core": 0.0,
+      "process_sampled_peak_rss_mib": 129.8,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0052,
+          "p95": 0.00681,
+          "p99": 0.00915
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.13925,
+          "p95": 0.18467,
+          "p99": 0.24737
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0173,
+          "p95": 0.02196,
+          "p99": 0.02856
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0021,
+          "p95": 0.00276,
+          "p99": 0.00375
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0105,
+          "p95": 0.01276,
+          "p99": 0.01807
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0444,
+          "p95": 0.06297,
+          "p99": 0.08703
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.27125,
+          "p95": 0.36436,
+          "p99": 0.49389
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.012,
+          "p95": 0.0174,
+          "p99": 0.0232
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0016,
+          "p95": 0.0021,
+          "p99": 0.003
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.0864,
+          "p95": 0.21119,
+          "p99": 0.24062
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.50425,
+          "p95": 0.77918,
+          "p99": 1.03956
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0089,
+          "p95": 0.01045,
+          "p99": 0.01449
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0386,
+          "p95": 0.04857,
+          "p99": 0.06597
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.609,
+          "p95": 0.88839,
+          "p99": 1.19947
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0042,
+          "p95": 0.00546,
+          "p99": 0.00736
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.003,
+          "p95": 0.0037,
+          "p99": 0.00615
+        },
+        "response_normalization_ms": {
+          "n": 150,
+          "p50": 0.0086,
+          "p95": 0.01312,
+          "p99": 0.0167
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0022,
+          "p95": 0.00332,
+          "p99": 0.0041
+        },
+        "inbound_response_serialization_ms": {
+          "n": 150,
+          "p50": 0.02235,
+          "p95": 0.03544,
+          "p99": 0.04506
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.53675,
+          "p95": 2.09943,
+          "p99": 2.55557
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.10835,
+          "p95": 0.15232,
+          "p99": 0.17304
+        }
+      }
+    },
+    {
+      "inbound": "gemini",
+      "outbound": "openai_compatible",
+      "stream": true,
+      "serial_requests_per_second": 453.9,
+      "process_cpu_percent_of_one_core": 9.46,
+      "process_sampled_peak_rss_mib": 129.81,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0107,
+          "p95": 0.01291,
+          "p99": 0.02332
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.194,
+          "p95": 0.25146,
+          "p99": 0.40873
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0171,
+          "p95": 0.0209,
+          "p99": 0.03727
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.002,
+          "p95": 0.00235,
+          "p99": 0.00255
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0101,
+          "p95": 0.0114,
+          "p99": 0.01833
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.043,
+          "p95": 0.04892,
+          "p99": 0.07702
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.33715,
+          "p95": 0.44127,
+          "p99": 0.63477
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0122,
+          "p95": 0.01425,
+          "p99": 0.01927
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0016,
+          "p95": 0.00196,
+          "p99": 0.00361
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.18515,
+          "p95": 0.24626,
+          "p99": 0.39405
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.68095,
+          "p95": 0.85113,
+          "p99": 0.99989
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.00895,
+          "p95": 0.01066,
+          "p99": 0.01531
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.039,
+          "p95": 0.04852,
+          "p99": 0.06821
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.775,
+          "p95": 0.9554,
+          "p99": 1.12908
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0041,
+          "p95": 0.00538,
+          "p99": 0.02132
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.003,
+          "p95": 0.0035,
+          "p99": 0.00566
+        },
+        "provider_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0249,
+          "p95": 0.03016,
+          "p99": 0.04988
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0086,
+          "p95": 0.01045,
+          "p99": 0.21167
+        },
+        "inbound_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0293,
+          "p95": 0.03644,
+          "p99": 0.07672
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 2.11145,
+          "p95": 2.53045,
+          "p99": 3.19784
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 1.6921,
+          "p95": 2.05386,
+          "p99": 2.44864
+        },
+        "inbound_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.00977,
+          "p95": 0.01215,
+          "p99": 0.02557
+        },
+        "provider_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.0083,
+          "p95": 0.01005,
+          "p99": 0.01663
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.07565,
+          "p95": 0.0881,
+          "p99": 0.15063
+        }
+      }
+    },
+    {
+      "inbound": "gemini",
+      "outbound": "anthropic",
+      "stream": false,
+      "serial_requests_per_second": 697.34,
+      "process_cpu_percent_of_one_core": 0.0,
+      "process_sampled_peak_rss_mib": 129.81,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0046,
+          "p95": 0.0056,
+          "p99": 0.0062
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.1246,
+          "p95": 0.15914,
+          "p99": 0.26125
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0154,
+          "p95": 0.01746,
+          "p99": 0.0198
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0018,
+          "p95": 0.0021,
+          "p99": 0.0024
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0093,
+          "p95": 0.01041,
+          "p99": 0.01121
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.03925,
+          "p95": 0.04346,
+          "p99": 0.04876
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.24095,
+          "p95": 0.29718,
+          "p99": 0.41161
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0153,
+          "p95": 0.01725,
+          "p99": 0.01845
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0014,
+          "p95": 0.00176,
+          "p99": 0.002
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.0762,
+          "p95": 0.19364,
+          "p99": 0.23124
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.4169,
+          "p95": 0.73691,
+          "p99": 0.82943
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0078,
+          "p95": 0.00951,
+          "p99": 0.01158
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0336,
+          "p95": 0.04225,
+          "p99": 0.04639
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.5088,
+          "p95": 0.82271,
+          "p99": 0.94068
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0037,
+          "p95": 0.0043,
+          "p99": 0.00886
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0127,
+          "p95": 0.01432,
+          "p99": 0.03771
+        },
+        "response_normalization_ms": {
+          "n": 150,
+          "p50": 0.0203,
+          "p95": 0.02476,
+          "p99": 0.03488
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0098,
+          "p95": 0.01141,
+          "p99": 0.02766
+        },
+        "inbound_response_serialization_ms": {
+          "n": 150,
+          "p50": 0.02065,
+          "p95": 0.02583,
+          "p99": 0.03629
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.36585,
+          "p95": 1.76054,
+          "p99": 1.84517
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.1244,
+          "p95": 0.14465,
+          "p99": 0.17501
+        }
+      }
+    },
+    {
+      "inbound": "gemini",
+      "outbound": "anthropic",
+      "stream": true,
+      "serial_requests_per_second": 457.0,
+      "process_cpu_percent_of_one_core": 14.28,
+      "process_sampled_peak_rss_mib": 129.86,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.01005,
+          "p95": 0.0121,
+          "p99": 0.01453
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.199,
+          "p95": 0.2493,
+          "p99": 0.36046
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0166,
+          "p95": 0.01845,
+          "p99": 0.01975
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0018,
+          "p95": 0.00225,
+          "p99": 0.0026
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0097,
+          "p95": 0.01061,
+          "p99": 0.01273
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.04105,
+          "p95": 0.0475,
+          "p99": 0.07876
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.333,
+          "p95": 0.41367,
+          "p99": 0.58542
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0165,
+          "p95": 0.018,
+          "p99": 0.01935
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0015,
+          "p95": 0.0018,
+          "p99": 0.00205
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.16865,
+          "p95": 0.21021,
+          "p99": 0.25858
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.54265,
+          "p95": 0.72424,
+          "p99": 0.88693
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.008,
+          "p95": 0.00955,
+          "p99": 0.01391
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.03585,
+          "p95": 0.04151,
+          "p99": 0.08306
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.62945,
+          "p95": 0.88036,
+          "p99": 1.01997
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0038,
+          "p95": 0.0045,
+          "p99": 0.00605
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0131,
+          "p95": 0.01437,
+          "p99": 0.017
+        },
+        "provider_stream_event_ms": {
+          "n": 150,
+          "p50": 0.06045,
+          "p95": 0.07626,
+          "p99": 0.11002
+        },
+        "inbound_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0303,
+          "p95": 0.0381,
+          "p99": 0.05494
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0093,
+          "p95": 0.01175,
+          "p99": 0.02788
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 2.0921,
+          "p95": 2.53522,
+          "p99": 2.67101
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 1.63175,
+          "p95": 2.01817,
+          "p99": 2.13274
+        },
+        "inbound_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.00433,
+          "p95": 0.00544,
+          "p99": 0.00785
+        },
+        "provider_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.00672,
+          "p95": 0.00847,
+          "p99": 0.01222
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.0875,
+          "p95": 0.09756,
+          "p99": 0.12777
+        }
+      }
+    },
+    {
+      "inbound": "gemini",
+      "outbound": "gemini_native",
+      "stream": false,
+      "serial_requests_per_second": 605.31,
+      "process_cpu_percent_of_one_core": 12.61,
+      "process_sampled_peak_rss_mib": 129.88,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0047,
+          "p95": 0.0057,
+          "p99": 0.00646
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.12555,
+          "p95": 0.14728,
+          "p99": 0.25422
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.01545,
+          "p95": 0.01771,
+          "p99": 0.01987
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0018,
+          "p95": 0.0022,
+          "p99": 0.0025
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0091,
+          "p95": 0.0103,
+          "p99": 0.01125
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.03895,
+          "p95": 0.0443,
+          "p99": 0.06794
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.24215,
+          "p95": 0.31068,
+          "p99": 0.39875
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0147,
+          "p95": 0.017,
+          "p99": 0.019
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0014,
+          "p95": 0.0018,
+          "p99": 0.0019
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.1794,
+          "p95": 0.22436,
+          "p99": 0.28104
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.6545,
+          "p95": 0.78327,
+          "p99": 1.00141
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0084,
+          "p95": 0.00976,
+          "p99": 0.01427
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0366,
+          "p95": 0.04511,
+          "p99": 0.07907
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.74545,
+          "p95": 0.88346,
+          "p99": 1.09826
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0039,
+          "p95": 0.00496,
+          "p99": 0.00695
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0158,
+          "p95": 0.01951,
+          "p99": 0.02428
+        },
+        "response_normalization_ms": {
+          "n": 150,
+          "p50": 0.0201,
+          "p95": 0.0231,
+          "p99": 0.03886
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0087,
+          "p95": 0.01016,
+          "p99": 0.01352
+        },
+        "inbound_response_serialization_ms": {
+          "n": 150,
+          "p50": 0.02015,
+          "p95": 0.02474,
+          "p99": 0.02927
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.5881,
+          "p95": 1.9242,
+          "p99": 2.02156
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.1262,
+          "p95": 0.14586,
+          "p99": 0.16511
+        }
+      }
+    },
+    {
+      "inbound": "gemini",
+      "outbound": "gemini_native",
+      "stream": true,
+      "serial_requests_per_second": 487.14,
+      "process_cpu_percent_of_one_core": 20.3,
+      "process_sampled_peak_rss_mib": 129.88,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0101,
+          "p95": 0.01278,
+          "p99": 0.02308
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.12575,
+          "p95": 0.17646,
+          "p99": 0.2277
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0158,
+          "p95": 0.02325,
+          "p99": 0.04541
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0019,
+          "p95": 0.0023,
+          "p99": 0.00391
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.00955,
+          "p95": 0.01199,
+          "p99": 0.02083
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.04045,
+          "p95": 0.05099,
+          "p99": 0.0723
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.2569,
+          "p95": 0.3593,
+          "p99": 0.47186
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.016,
+          "p95": 0.01958,
+          "p99": 0.02493
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0015,
+          "p95": 0.0019,
+          "p99": 0.00225
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.18975,
+          "p95": 0.25761,
+          "p99": 0.29485
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.6721,
+          "p95": 0.80084,
+          "p99": 0.9989
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0084,
+          "p95": 0.01045,
+          "p99": 0.02041
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.03725,
+          "p95": 0.04582,
+          "p99": 0.07167
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.7625,
+          "p95": 0.91189,
+          "p99": 1.10335
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.004,
+          "p95": 0.0046,
+          "p99": 0.00661
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.016,
+          "p95": 0.02048,
+          "p99": 0.02995
+        },
+        "provider_stream_event_ms": {
+          "n": 150,
+          "p50": 0.04465,
+          "p95": 0.07622,
+          "p99": 0.10349
+        },
+        "inbound_stream_event_ms": {
+          "n": 150,
+          "p50": 0.02835,
+          "p95": 0.04762,
+          "p99": 0.07685
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0082,
+          "p95": 0.013,
+          "p99": 0.02279
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.96005,
+          "p95": 2.49919,
+          "p99": 3.11884
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 1.5938,
+          "p95": 2.07809,
+          "p99": 2.4118
+        },
+        "inbound_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.00567,
+          "p95": 0.00952,
+          "p99": 0.01537
+        },
+        "provider_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.01488,
+          "p95": 0.02541,
+          "p99": 0.0345
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.08855,
+          "p95": 0.11458,
+          "p99": 0.14416
+        }
+      }
+    },
+    {
+      "inbound": "gemini",
+      "outbound": "gemini",
+      "stream": false,
+      "serial_requests_per_second": 627.38,
+      "process_cpu_percent_of_one_core": 26.14,
+      "process_sampled_peak_rss_mib": 129.88,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0046,
+          "p95": 0.00545,
+          "p99": 0.00741
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.1235,
+          "p95": 0.17801,
+          "p99": 0.30186
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0154,
+          "p95": 0.01807,
+          "p99": 0.0304
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0018,
+          "p95": 0.0022,
+          "p99": 0.00245
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0091,
+          "p95": 0.01179,
+          "p99": 0.01988
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.03905,
+          "p95": 0.04623,
+          "p99": 0.07669
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.2409,
+          "p95": 0.36818,
+          "p99": 0.49344
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0105,
+          "p95": 0.01285,
+          "p99": 0.04903
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0014,
+          "p95": 0.0018,
+          "p99": 0.002
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.15905,
+          "p95": 0.2284,
+          "p99": 0.25868
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.6016,
+          "p95": 0.82429,
+          "p99": 1.0492
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0084,
+          "p95": 0.00971,
+          "p99": 0.01451
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0367,
+          "p95": 0.0441,
+          "p99": 0.06497
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.6976,
+          "p95": 0.92173,
+          "p99": 1.18
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0039,
+          "p95": 0.0046,
+          "p99": 0.00581
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0028,
+          "p95": 0.0035,
+          "p99": 0.0047
+        },
+        "response_normalization_ms": {
+          "n": 150,
+          "p50": 0.0078,
+          "p95": 0.0085,
+          "p99": 0.00961
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.002,
+          "p95": 0.00266,
+          "p99": 0.00772
+        },
+        "inbound_response_serialization_ms": {
+          "n": 150,
+          "p50": 0.0197,
+          "p95": 0.02236,
+          "p99": 0.02779
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.5245,
+          "p95": 1.95041,
+          "p99": 2.15046
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.09575,
+          "p95": 0.11936,
+          "p99": 0.18411
+        }
+      }
+    },
+    {
+      "inbound": "gemini",
+      "outbound": "gemini",
+      "stream": true,
+      "serial_requests_per_second": 461.11,
+      "process_cpu_percent_of_one_core": 28.82,
+      "process_sampled_peak_rss_mib": 129.88,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0112,
+          "p95": 0.01614,
+          "p99": 0.02503
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.1968,
+          "p95": 0.30222,
+          "p99": 0.40488
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0175,
+          "p95": 0.02555,
+          "p99": 0.03586
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.002,
+          "p95": 0.00307,
+          "p99": 0.00435
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0103,
+          "p95": 0.01578,
+          "p99": 0.02091
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0437,
+          "p95": 0.06036,
+          "p99": 0.08831
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.3408,
+          "p95": 0.56292,
+          "p99": 0.64928
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0124,
+          "p95": 0.02008,
+          "p99": 0.02785
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0016,
+          "p95": 0.0024,
+          "p99": 0.00305
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.12025,
+          "p95": 0.20439,
+          "p99": 0.42167
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.58015,
+          "p95": 0.86993,
+          "p99": 1.02824
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.009,
+          "p95": 0.01662,
+          "p99": 0.02226
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0397,
+          "p95": 0.06864,
+          "p99": 0.08648
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.6767,
+          "p95": 1.04077,
+          "p99": 1.17836
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.00425,
+          "p95": 0.00683,
+          "p99": 0.01033
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.003,
+          "p95": 0.00457,
+          "p99": 0.00615
+        },
+        "provider_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0303,
+          "p95": 0.04007,
+          "p99": 0.05727
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0088,
+          "p95": 0.01421,
+          "p99": 0.24533
+        },
+        "inbound_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0295,
+          "p95": 0.04144,
+          "p99": 0.05572
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 2.05485,
+          "p95": 2.73792,
+          "p99": 3.25215
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 1.62755,
+          "p95": 2.27342,
+          "p99": 2.7088
+        },
+        "inbound_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.00983,
+          "p95": 0.01381,
+          "p99": 0.01857
+        },
+        "provider_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.0101,
+          "p95": 0.01336,
+          "p99": 0.01909
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.07725,
+          "p95": 0.11715,
+          "p99": 0.15521
+        }
+      }
+    },
+    {
+      "inbound": "canonical",
+      "outbound": "openai_compatible",
+      "stream": false,
+      "serial_requests_per_second": 629.99,
+      "process_cpu_percent_of_one_core": 0.0,
+      "process_sampled_peak_rss_mib": 129.88,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.005,
+          "p95": 0.00596,
+          "p99": 0.00661
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.13505,
+          "p95": 0.1856,
+          "p99": 0.23875
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0163,
+          "p95": 0.02006,
+          "p99": 0.02452
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0025,
+          "p95": 0.0032,
+          "p99": 0.00742
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.01,
+          "p95": 0.0117,
+          "p99": 0.02218
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0413,
+          "p95": 0.05075,
+          "p99": 0.10131
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.2473,
+          "p95": 0.35421,
+          "p99": 0.40355
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0117,
+          "p95": 0.0143,
+          "p99": 0.02047
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0016,
+          "p95": 0.0022,
+          "p99": 0.1994
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.12495,
+          "p95": 0.2169,
+          "p99": 0.42463
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.5527,
+          "p95": 0.79874,
+          "p99": 0.9867
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0089,
+          "p95": 0.0109,
+          "p99": 0.016
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.03795,
+          "p95": 0.05001,
+          "p99": 0.06695
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.6507,
+          "p95": 0.90945,
+          "p99": 1.07664
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0041,
+          "p95": 0.00572,
+          "p99": 0.00777
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.003,
+          "p95": 0.0035,
+          "p99": 0.00511
+        },
+        "response_normalization_ms": {
+          "n": 150,
+          "p50": 0.00835,
+          "p95": 0.01073,
+          "p99": 0.02511
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0022,
+          "p95": 0.00325,
+          "p99": 0.0038
+        },
+        "inbound_response_serialization_ms": {
+          "n": 150,
+          "p50": 0.0132,
+          "p95": 0.01675,
+          "p99": 0.02048
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.5359,
+          "p95": 1.95535,
+          "p99": 2.24907
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.0953,
+          "p95": 0.11558,
+          "p99": 0.1868
+        }
+      }
+    },
+    {
+      "inbound": "canonical",
+      "outbound": "openai_compatible",
+      "stream": true,
+      "serial_requests_per_second": 446.62,
+      "process_cpu_percent_of_one_core": 4.65,
+      "process_sampled_peak_rss_mib": 129.88,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0055,
+          "p95": 0.0063,
+          "p99": 0.00665
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.2089,
+          "p95": 0.24101,
+          "p99": 0.4002
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0182,
+          "p95": 0.02005,
+          "p99": 0.02282
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0028,
+          "p95": 0.0032,
+          "p99": 0.00335
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0111,
+          "p95": 0.0118,
+          "p99": 0.01225
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0455,
+          "p95": 0.04951,
+          "p99": 0.05319
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.3332,
+          "p95": 0.38291,
+          "p99": 0.53405
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.01345,
+          "p95": 0.0149,
+          "p99": 0.0156
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0017,
+          "p95": 0.0021,
+          "p99": 0.00301
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.17275,
+          "p95": 0.23608,
+          "p99": 0.49889
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.62365,
+          "p95": 0.87865,
+          "p99": 1.22234
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0095,
+          "p95": 0.01086,
+          "p99": 0.0123
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0422,
+          "p95": 0.04935,
+          "p99": 0.07258
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.72445,
+          "p95": 0.98978,
+          "p99": 1.33469
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0044,
+          "p95": 0.00531,
+          "p99": 0.01358
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0032,
+          "p95": 0.0038,
+          "p99": 0.00445
+        },
+        "provider_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0276,
+          "p95": 0.02986,
+          "p99": 0.03946
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0096,
+          "p95": 0.0106,
+          "p99": 0.01166
+        },
+        "inbound_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0201,
+          "p95": 0.02254,
+          "p99": 0.02505
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 2.13245,
+          "p95": 2.66114,
+          "p99": 3.36764
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 1.6968,
+          "p95": 2.20032,
+          "p99": 2.91618
+        },
+        "inbound_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.0067,
+          "p95": 0.00751,
+          "p99": 0.00835
+        },
+        "provider_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.0092,
+          "p95": 0.00995,
+          "p99": 0.01315
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.0806,
+          "p95": 0.08887,
+          "p99": 0.09385
+        }
+      }
+    },
+    {
+      "inbound": "canonical",
+      "outbound": "anthropic",
+      "stream": false,
+      "serial_requests_per_second": 598.43,
+      "process_cpu_percent_of_one_core": 6.23,
+      "process_sampled_peak_rss_mib": 129.88,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0053,
+          "p95": 0.00686,
+          "p99": 0.00995
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.14425,
+          "p95": 0.19473,
+          "p99": 0.24624
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0174,
+          "p95": 0.021,
+          "p99": 0.03383
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0027,
+          "p95": 0.0035,
+          "p99": 0.00446
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.01065,
+          "p95": 0.0124,
+          "p99": 0.01542
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0435,
+          "p95": 0.05597,
+          "p99": 0.09677
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.26225,
+          "p95": 0.34841,
+          "p99": 0.38884
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0178,
+          "p95": 0.02082,
+          "p99": 0.02752
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0017,
+          "p95": 0.0021,
+          "p99": 0.00286
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.08505,
+          "p95": 0.21339,
+          "p99": 0.26283
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.494,
+          "p95": 0.86818,
+          "p99": 1.19411
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0094,
+          "p95": 0.01091,
+          "p99": 0.01986
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.04145,
+          "p95": 0.05017,
+          "p99": 0.08618
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.595,
+          "p95": 0.97297,
+          "p99": 1.31009
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0044,
+          "p95": 0.0054,
+          "p99": 0.00925
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0149,
+          "p95": 0.01782,
+          "p99": 0.02693
+        },
+        "response_normalization_ms": {
+          "n": 150,
+          "p50": 0.02375,
+          "p95": 0.03198,
+          "p99": 0.0458
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.01135,
+          "p95": 0.01457,
+          "p99": 0.019
+        },
+        "inbound_response_serialization_ms": {
+          "n": 150,
+          "p50": 0.0146,
+          "p95": 0.02047,
+          "p99": 0.0287
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.5396,
+          "p95": 2.16908,
+          "p99": 2.48458
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.1322,
+          "p95": 0.16885,
+          "p99": 0.20244
+        }
+      }
+    },
+    {
+      "inbound": "canonical",
+      "outbound": "anthropic",
+      "stream": true,
+      "serial_requests_per_second": 360.28,
+      "process_cpu_percent_of_one_core": 3.75,
+      "process_sampled_peak_rss_mib": 129.88,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0058,
+          "p95": 0.00881,
+          "p99": 0.016
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.22595,
+          "p95": 0.39739,
+          "p99": 0.61232
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.01875,
+          "p95": 0.03006,
+          "p99": 0.05006
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0029,
+          "p95": 0.00465,
+          "p99": 0.00825
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0111,
+          "p95": 0.01722,
+          "p99": 0.03057
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0462,
+          "p95": 0.08202,
+          "p99": 0.11805
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.35455,
+          "p95": 0.60043,
+          "p99": 0.91554
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0192,
+          "p95": 0.03012,
+          "p99": 0.04807
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0018,
+          "p95": 0.00291,
+          "p99": 0.00456
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.18675,
+          "p95": 0.27923,
+          "p99": 0.43192
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.75575,
+          "p95": 1.20074,
+          "p99": 1.38944
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.00995,
+          "p95": 0.01405,
+          "p99": 0.02193
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.04425,
+          "p95": 0.06979,
+          "p99": 0.11668
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.86735,
+          "p95": 1.33913,
+          "p99": 1.63247
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0047,
+          "p95": 0.00736,
+          "p99": 0.01003
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0156,
+          "p95": 0.02385,
+          "p99": 0.03687
+        },
+        "provider_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0702,
+          "p95": 0.13107,
+          "p99": 0.20313
+        },
+        "inbound_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0226,
+          "p95": 0.0398,
+          "p99": 0.06923
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0109,
+          "p95": 0.02176,
+          "p99": 0.03604
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 2.52755,
+          "p95": 3.85173,
+          "p99": 5.46254
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 2.0009,
+          "p95": 3.04648,
+          "p99": 4.04928
+        },
+        "inbound_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.00323,
+          "p95": 0.00569,
+          "p99": 0.00989
+        },
+        "provider_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.0078,
+          "p95": 0.01456,
+          "p99": 0.02257
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.1004,
+          "p95": 0.15909,
+          "p99": 0.24211
+        }
+      }
+    },
+    {
+      "inbound": "canonical",
+      "outbound": "gemini_native",
+      "stream": false,
+      "serial_requests_per_second": 543.91,
+      "process_cpu_percent_of_one_core": 45.33,
+      "process_sampled_peak_rss_mib": 129.88,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0054,
+          "p95": 0.00796,
+          "p99": 0.01106
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.14695,
+          "p95": 0.25129,
+          "p99": 0.30855
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0177,
+          "p95": 0.02483,
+          "p99": 0.03516
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0028,
+          "p95": 0.0039,
+          "p99": 0.00551
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0109,
+          "p95": 0.01426,
+          "p99": 0.01867
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0444,
+          "p95": 0.06407,
+          "p99": 0.08672
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.26865,
+          "p95": 0.42514,
+          "p99": 0.48033
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0179,
+          "p95": 0.02517,
+          "p99": 0.03252
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0017,
+          "p95": 0.0025,
+          "p99": 0.00406
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.1157,
+          "p95": 0.21803,
+          "p99": 0.48072
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.6303,
+          "p95": 1.01377,
+          "p99": 1.19906
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0097,
+          "p95": 0.01475,
+          "p99": 0.01782
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.043,
+          "p95": 0.0615,
+          "p99": 0.0742
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.74865,
+          "p95": 1.1411,
+          "p99": 1.34919
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0045,
+          "p95": 0.0068,
+          "p99": 0.00755
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.01855,
+          "p95": 0.0278,
+          "p99": 0.03141
+        },
+        "response_normalization_ms": {
+          "n": 150,
+          "p50": 0.0237,
+          "p95": 0.03516,
+          "p99": 0.04
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0102,
+          "p95": 0.01545,
+          "p99": 0.01797
+        },
+        "inbound_response_serialization_ms": {
+          "n": 150,
+          "p50": 0.0149,
+          "p95": 0.02125,
+          "p99": 0.02393
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.74275,
+          "p95": 2.45911,
+          "p99": 2.69959
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.1378,
+          "p95": 0.19191,
+          "p99": 0.23553
+        }
+      }
+    },
+    {
+      "inbound": "canonical",
+      "outbound": "gemini_native",
+      "stream": true,
+      "serial_requests_per_second": 473.99,
+      "process_cpu_percent_of_one_core": 19.75,
+      "process_sampled_peak_rss_mib": 129.88,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0057,
+          "p95": 0.00736,
+          "p99": 0.00911
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.1452,
+          "p95": 0.19698,
+          "p99": 0.27118
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0178,
+          "p95": 0.02337,
+          "p99": 0.02756
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0029,
+          "p95": 0.00405,
+          "p99": 0.00455
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0109,
+          "p95": 0.01468,
+          "p99": 0.02096
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0455,
+          "p95": 0.0612,
+          "p99": 0.08358
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.269,
+          "p95": 0.35742,
+          "p99": 0.46215
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.019,
+          "p95": 0.02546,
+          "p99": 0.04424
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0019,
+          "p95": 0.00246,
+          "p99": 0.0031
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.13155,
+          "p95": 0.19372,
+          "p99": 0.29075
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.5678,
+          "p95": 0.71766,
+          "p99": 0.88605
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0097,
+          "p95": 0.01272,
+          "p99": 0.01776
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0439,
+          "p95": 0.06233,
+          "p99": 0.08287
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.6747,
+          "p95": 0.86482,
+          "p99": 1.02382
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0046,
+          "p95": 0.00635,
+          "p99": 0.00887
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0187,
+          "p95": 0.02228,
+          "p99": 0.02882
+        },
+        "provider_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0526,
+          "p95": 0.06286,
+          "p99": 0.07986
+        },
+        "inbound_stream_event_ms": {
+          "n": 150,
+          "p50": 0.0216,
+          "p95": 0.02646,
+          "p99": 0.03276
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0097,
+          "p95": 0.01185,
+          "p99": 0.01465
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 2.03895,
+          "p95": 2.51231,
+          "p99": 3.18169
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 1.6262,
+          "p95": 2.03061,
+          "p99": 2.6217
+        },
+        "inbound_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.00432,
+          "p95": 0.00529,
+          "p99": 0.00655
+        },
+        "provider_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.01753,
+          "p95": 0.02095,
+          "p99": 0.02662
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.10115,
+          "p95": 0.13702,
+          "p99": 0.16057
+        }
+      }
+    },
+    {
+      "inbound": "canonical",
+      "outbound": "gemini",
+      "stream": false,
+      "serial_requests_per_second": 497.05,
+      "process_cpu_percent_of_one_core": 0.0,
+      "process_sampled_peak_rss_mib": 129.88,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0063,
+          "p95": 0.00882,
+          "p99": 0.00975
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.1693,
+          "p95": 0.2435,
+          "p99": 0.26318
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0204,
+          "p95": 0.02889,
+          "p99": 0.03141
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0033,
+          "p95": 0.0046,
+          "p99": 0.0052
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0124,
+          "p95": 0.01656,
+          "p99": 0.01816
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.05175,
+          "p95": 0.07347,
+          "p99": 0.09755
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.31115,
+          "p95": 0.43573,
+          "p99": 0.46481
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.0148,
+          "p95": 0.02036,
+          "p99": 0.0224
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.002,
+          "p95": 0.00301,
+          "p99": 0.46252
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.11705,
+          "p95": 0.20003,
+          "p99": 0.25297
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.6943,
+          "p95": 0.99197,
+          "p99": 1.10797
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0114,
+          "p95": 0.01466,
+          "p99": 0.01768
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0501,
+          "p95": 0.06431,
+          "p99": 0.07145
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.82415,
+          "p95": 1.12419,
+          "p99": 1.23747
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0053,
+          "p95": 0.00736,
+          "p99": 0.01017
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0038,
+          "p95": 0.005,
+          "p99": 0.0052
+        },
+        "response_normalization_ms": {
+          "n": 150,
+          "p50": 0.0106,
+          "p95": 0.01516,
+          "p99": 0.01772
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0027,
+          "p95": 0.00431,
+          "p99": 0.00551
+        },
+        "inbound_response_serialization_ms": {
+          "n": 150,
+          "p50": 0.01675,
+          "p95": 0.02351,
+          "p99": 0.0261
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.93215,
+          "p95": 2.41151,
+          "p99": 2.62188
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.12,
+          "p95": 0.16168,
+          "p99": 0.17223
+        }
+      }
+    },
+    {
+      "inbound": "canonical",
+      "outbound": "gemini",
+      "stream": true,
+      "serial_requests_per_second": 429.07,
+      "process_cpu_percent_of_one_core": 13.41,
+      "process_sampled_peak_rss_mib": 129.88,
+      "latency_ms": {
+        "authentication_and_rate_limit_ms": {
+          "n": 150,
+          "p50": 0.0057,
+          "p95": 0.00685,
+          "p99": 0.00811
+        },
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.2131,
+          "p95": 0.26955,
+          "p99": 0.38604
+        },
+        "request_parsing_ms": {
+          "n": 150,
+          "p50": 0.0185,
+          "p95": 0.022,
+          "p99": 0.02544
+        },
+        "extension_validation_ms": {
+          "n": 150,
+          "p50": 0.0029,
+          "p95": 0.00376,
+          "p99": 0.004
+        },
+        "air_validation_ms": {
+          "n": 150,
+          "p50": 0.0113,
+          "p95": 0.01358,
+          "p99": 0.02089
+        },
+        "inbound_normalization_ms": {
+          "n": 150,
+          "p50": 0.0467,
+          "p95": 0.05652,
+          "p99": 0.07483
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.3415,
+          "p95": 0.43041,
+          "p99": 0.54792
+        },
+        "capability_filter_ms": {
+          "n": 150,
+          "p50": 0.01365,
+          "p95": 0.01681,
+          "p99": 0.01825
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0018,
+          "p95": 0.00225,
+          "p99": 0.0024
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.17145,
+          "p95": 0.26574,
+          "p99": 0.64607
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.6694,
+          "p95": 0.94828,
+          "p99": 1.34687
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.00975,
+          "p95": 0.01211,
+          "p99": 0.02653
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0428,
+          "p95": 0.05573,
+          "p99": 0.09365
+        },
+        "privacy_preparation_ms": {
+          "n": 150,
+          "p50": 0.7838,
+          "p95": 1.05983,
+          "p99": 1.47129
+        },
+        "model_ranking_ms": {
+          "n": 150,
+          "p50": 0.0045,
+          "p95": 0.00546,
+          "p99": 0.0058
+        },
+        "outbound_serialization_ms": {
+          "n": 150,
+          "p50": 0.0032,
+          "p95": 0.0041,
+          "p99": 0.0046
+        },
+        "provider_stream_event_ms": {
+          "n": 150,
+          "p50": 0.03375,
+          "p95": 0.04426,
+          "p99": 0.08241
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0097,
+          "p95": 0.0118,
+          "p99": 0.01763
+        },
+        "inbound_stream_event_ms": {
+          "n": 150,
+          "p50": 0.02045,
+          "p95": 0.02611,
+          "p99": 0.03116
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 2.27355,
+          "p95": 2.77675,
+          "p99": 3.04924
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 1.80845,
+          "p95": 2.18595,
+          "p99": 2.56409
+        },
+        "inbound_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.00682,
+          "p95": 0.0087,
+          "p99": 0.01039
+        },
+        "provider_stream_event_ms_per_event": {
+          "n": 150,
+          "p50": 0.01125,
+          "p95": 0.01475,
+          "p99": 0.02747
+        },
+        "translation_sample_ms": {
+          "n": 150,
+          "p50": 0.08245,
+          "p95": 0.10043,
+          "p99": 0.11614
+        }
+      }
+    }
+  ],
+  "overload": {
+    "concurrent_requests": 32,
+    "http_statuses": {
+      "200": 4,
+      "503": 28
+    },
+    "upstream_attempts": 4,
+    "elapsed_ms": 44.08
+  }
+}

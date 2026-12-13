@@ -1,0 +1,15 @@
+# Aegis Intermediate Representation (AIR v1)
+
+AIR is the typed, internal boundary between ingress, policy/routing and provider adapters. It is not a new public wire protocol. The canonical HTTP endpoint remains `POST /v1/inference`.
+
+- A request has a client model alias, ordered messages, generation settings, stream controls, derived capabilities and typed extensions. The version is signed, not client-selectable. Only `system`, `user` and `assistant` roles and ordered text blocks are implemented.
+- Generation controls are maximum output tokens, temperature, top-p, up to four stop sequences and plain-text responses. Omitted values stay unset. Allowed nulls are recorded separately, then treated as unset; a null token limit still receives the existing gateway maximum/default. Aegis records that applied default independently of source nulls. Zero is not treated as missing.
+- The request capability set is derived from the validated fields, never accepted from the client. `include_usage: true` requires stream usage support; `false` suppresses OpenAI wire usage without disabling gateway accounting. With the option omitted, OpenAI ingress keeps the legacy behavior of emitting reported final usage.
+- Responses carry text, optional block boundaries, usage, a finish reason, and optional upstream model and message identities. A matching Anthropic stop sequence is a typed response control, not restorable text. The public model is always the requested alias (including `auto`); wire message and response IDs are gateway-generated. Upstream IDs are neither interpreted as text nor exposed.
+- Token counts are optional; missing is not zero. Output counts include reported reasoning tokens. Anthropic cache reads and cache creation contribute to total input for accounting; Gemini candidate and thought counts are combined for accounting and separated on Gemini ingress where known. Repeated upstream stream reports are cumulative snapshots, not incremental charges.
+- Completion is distinct from interruption. AIR distinguishes normal, length, stop-sequence and safety completion. Unknown provider finish values, tool calls and unsupported result shapes fail closed rather than becoming a successful completion. Generic OpenAI-compatible buffered responses with an omitted finish retain the pre-Phase 3 normal-completion convention.
+- Streams carry text, optional explicit block boundaries and a terminal event with cumulative usage and finish. Failure is a canonical error, not a successful terminal event. Identifiers are metadata; restoration is confined to text. Native Anthropic block indices are validated. Gemini provides no persistent text part IDs; a first part continues the current text block and additional parts in a frame start new blocks.
+
+Image, document, audio, tool, reasoning-output and schema-bearing blocks have no enabled path in v1. A future AIR change must specify validation, capability derivation, privacy inspection, signature coverage and wire contracts before enabling a new field.
+
+See [translation](PROTOCOL_TRANSLATION.md) and the [security model](PROTOCOL_SECURITY_MODEL.md).

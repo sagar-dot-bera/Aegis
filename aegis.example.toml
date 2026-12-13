@@ -64,3 +64,38 @@ streaming = true
 # Add additional [[providers]] tables to configure more models or providers.
 # OpenAI-compatible providers require kind = "openai_compatible" and an HTTPS
 # base_url ending in the provider's API prefix, for example https://example.com/v1.
+
+# [[providers]]
+# kind = "openai_compatible"
+# alias = "local-text"
+# destination = "private-inference"
+# base_url = "https://inference.example.internal/v1"
+# provider_model = "YOUR_CONFIGURED_MODEL"
+# api_key_env = "PRIVATE_INFERENCE_KEY"
+# streaming = true
+# [providers.limits]
+# max_output_tokens = 4096
+# context_window = 32768
+
+# [[providers]]
+# kind = "anthropic"
+# alias = "claude-text"
+# destination = "anthropic"
+# provider_model = "YOUR_CLAUDE_MODEL"
+# api_key_env = "ANTHROPIC_API_KEY"
+# streaming = true
+# [providers.capabilities]
+# anthropic_cache = true # only enable when the model and deployment support it
+
+# [[providers]]
+# kind = "gemini_native"
+# alias = "native-google"
+# destination = "google"
+# provider_model = "YOUR_GEMINI_MODEL"
+# api_key_env = "GEMINI_API_KEY"
+# streaming = true
+# [providers.capabilities]
+# gemini_thinking = true # only enable when the configured model supports budgets
+
+# To route to any example above, explicitly authorize its destination at the top
+# of this file. The configured alias is independent of the client's SDK.

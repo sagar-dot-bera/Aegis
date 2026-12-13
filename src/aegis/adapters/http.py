@@ -10,8 +10,9 @@ import time
 import tomllib
 import uuid
 from collections import deque
-from collections.abc import AsyncIterator, Callable, Coroutine
+from collections.abc import AsyncGenerator, AsyncIterator, Callable, Coroutine
 from contextlib import asynccontextmanager
+from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, Literal
@@ -19,7 +20,6 @@ from typing import Any, Literal
 import httpx
 from dotenv import dotenv_values
 from fastapi import Depends, FastAPI, Header, Request
-from fastapi.exceptions import RequestValidationError
 from fastapi.responses import (
     JSONResponse,
     PlainTextResponse,
@@ -28,7 +28,6 @@ from fastapi.responses import (
 )
 from fastapi.routing import APIRoute
 from pydantic import (
-    AliasChoices,
     BaseModel,
     ConfigDict,
     Field,
@@ -40,12 +39,22 @@ from pydantic_settings import (
     PydanticBaseSettingsSource,
     SettingsConfigDict,
 )
+from starlette.types import Send
 
 from aegis.adapters.bounded_executor import BoundedExecutor
 from aegis.adapters.gemini_provider import GeminiProvider
 from aegis.adapters.horizon import HorizonDetector
 from aegis.adapters.hybrid_detection import HybridDetector
+from aegis.adapters.inbound import (
+    InboundRegistry,
+    ProtocolName,
+    ResponseWriter,
+    UnsupportedFeature,
+    error_body,
+    sse,
+)
 from aegis.adapters.local_models import LocalModelOptions, LocalModelRegistry
+from aegis.adapters.native_providers import NativeProvider
 from aegis.adapters.openai_provider import OpenAICompatibleProvider
 from aegis.adapters.sqlite_audit import SqliteAudit
 from aegis.adapters.switchyard_router import SwitchyardRouter
@@ -53,9 +62,10 @@ from aegis.adapters.tamarillo import TamarilloClassifier
 from aegis.adapters.vault import MemoryVault
 from aegis.application.guarded_execution import GuardedExecutor
 from aegis.application.parallel_analysis import ParallelAnalysis
-from aegis.application.ports import AnalysisOverloaded
+from aegis.application.ports import AnalysisOverloaded, Provider
 from aegis.application.privacy import (
     PrivacyError,
+    PrivacyProcessingError,
     PrivacyProcessor,
     Rule,
     combine_rules,
@@ -67,14 +77,38 @@ from aegis.application.routing import (
     RoutingService,
 )
 from aegis.application.telemetry import Telemetry
-from aegis.application.timing import record, request_timings
+from aegis.application.timing import measure, record, request_timings
 from aegis.domain.contracts import (
-    InferenceRequest,
-    Message,
+    TEXT_CAPABILITIES,
+    Capability,
+    InferenceError,
     PrivacyAction,
+    ProviderCapabilities,
     RequestContext,
-    Usage,
 )
+
+_PROTOCOL_EXTENSIONS = {
+    "openai_compatible": frozenset({Capability.OPENAI_REASONING}),
+    "gemini": frozenset(),
+    "anthropic": frozenset({Capability.ANTHROPIC_CACHE}),
+    "gemini_native": frozenset({Capability.GEMINI_THINKING}),
+}
+
+
+class ProviderLimitsConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    context_window: int | None = Field(default=None, ge=1)
+    max_output_tokens: int | None = Field(default=None, ge=1)
+
+
+class ProviderPricingConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    input_cost_per_million: Decimal | None = Field(
+        default=None, ge=0, allow_inf_nan=False
+    )
+    output_cost_per_million: Decimal | None = Field(
+        default=None, ge=0, allow_inf_nan=False
+    )
 
 
 class ProviderConfig(BaseModel):
@@ -82,7 +116,9 @@ class ProviderConfig(BaseModel):
     alias: str = Field(min_length=1)
     destination: str = Field(min_length=1)
     provider_model: str = Field(min_length=1)
-    kind: Literal["openai_compatible", "gemini"] = "openai_compatible"
+    kind: Literal["openai_compatible", "gemini", "anthropic", "gemini_native"] = (
+        "openai_compatible"
+    )
     base_url: str | None = None
     api_key: SecretStr
     input_price: Decimal = Decimal(0)
@@ -100,6 +136,9 @@ class ProviderConfig(BaseModel):
     )
     streaming: bool = False
     stream_usage: bool = False
+    capabilities: dict[Capability, bool] = Field(default_factory=dict)
+    limits: ProviderLimitsConfig = Field(default_factory=ProviderLimitsConfig)
+    pricing: ProviderPricingConfig = Field(default_factory=ProviderPricingConfig)
     output_token_parameter: Literal["max_tokens", "max_completion_tokens"] = (
         "max_tokens"
     )
@@ -112,15 +151,115 @@ class ProviderConfig(BaseModel):
             raise ValueError("Gemini uses its fixed Google endpoint")
         if self.kind == "gemini" and self.output_token_parameter != "max_tokens":
             raise ValueError("Gemini uses max_tokens on the OpenAI-compatible endpoint")
-        if self.stream_usage and not self.streaming:
+        if self.stream_usage and not (
+            self.streaming or self.capabilities.get(Capability.STREAMING)
+        ):
             raise ValueError("Stream usage requires streaming support")
+        if self.kind in {"anthropic", "gemini_native"} and (
+            self.stream_usage or self.output_token_parameter != "max_tokens"
+        ):
+            raise ValueError(
+                "OpenAI compatibility options do not apply to native adapters"
+            )
+        native = self.kind in {"anthropic", "gemini_native"}
+        available = (
+            TEXT_CAPABILITIES | _PROTOCOL_EXTENSIONS[self.kind] | {Capability.STREAMING}
+        )
+        if native or self.stream_usage:
+            available |= {Capability.USAGE}
+        if any(
+            enabled and capability not in available
+            for capability, enabled in self.capabilities.items()
+        ):
+            raise ValueError("Capability is not implemented by this adapter")
+        if self.streaming and self.capabilities.get(Capability.STREAMING) is False:
+            raise ValueError("Conflicting streaming capabilities")
+        if self.stream_usage and self.capabilities.get(Capability.USAGE) is False:
+            raise ValueError("Conflicting stream usage capabilities")
+        for key, nested in (
+            ("context_window", self.limits.context_window),
+            ("input_cost_per_million", self.pricing.input_cost_per_million),
+            ("output_cost_per_million", self.pricing.output_cost_per_million),
+        ):
+            flat = getattr(self, key)
+            if flat is not None and nested is not None and flat != nested:
+                raise ValueError("Conflicting model settings")
         return self
+
+    def provider_capabilities(self) -> ProviderCapabilities:
+        supported = set(TEXT_CAPABILITIES)
+        if self.streaming:
+            supported.add(Capability.STREAMING)
+        if self.stream_usage or self.kind in {"anthropic", "gemini_native"}:
+            supported.add(Capability.USAGE)
+        for feature, enabled in self.capabilities.items():
+            if enabled:
+                supported.add(feature)
+            else:
+                supported.discard(feature)
+        return ProviderCapabilities(frozenset(supported))
+
+
+def _openai(config: ProviderConfig, client: httpx.AsyncClient) -> Provider:
+    return OpenAICompatibleProvider(
+        config.base_url or "",
+        config.api_key.get_secret_value(),
+        client,
+        config.stream_usage,
+        config.output_token_parameter,
+        config.capabilities.get(Capability.OPENAI_REASONING, False),
+    )
+
+
+def _gemini_compat(config: ProviderConfig, client: httpx.AsyncClient) -> Provider:
+    return GeminiProvider(
+        config.api_key.get_secret_value(), client, config.stream_usage
+    )
+
+
+_PROVIDER_FACTORIES: dict[
+    str, Callable[[ProviderConfig, httpx.AsyncClient], Provider]
+] = {
+    "openai_compatible": _openai,
+    "gemini": _gemini_compat,
+    "anthropic": lambda config, client: NativeProvider(
+        "anthropic", config.api_key.get_secret_value(), client, config.base_url
+    ),
+    "gemini_native": lambda config, client: NativeProvider(
+        "gemini", config.api_key.get_secret_value(), client, config.base_url
+    ),
+}
+
+
+def _model(config: ProviderConfig, client: httpx.AsyncClient) -> RegisteredModel:
+    capabilities = config.provider_capabilities()
+    return RegisteredModel(
+        config.alias,
+        config.destination,
+        config.provider_model,
+        config.input_price,
+        config.output_price,
+        _PROVIDER_FACTORIES[config.kind](config, client),
+        config.tier,
+        frozenset(config.supported_roles),
+        Capability.STREAMING in capabilities.supported,
+        config.input_cost_per_million
+        if config.input_cost_per_million is not None
+        else config.pricing.input_cost_per_million,
+        config.output_cost_per_million
+        if config.output_cost_per_million is not None
+        else config.pricing.output_cost_per_million,
+        config.context_window or config.limits.context_window,
+        capabilities,
+        config.limits.max_output_tokens,
+    )
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="AEGIS_", extra="ignore")
     api_key: SecretStr | None = None
     request_timeout_seconds: float = Field(default=30, gt=0)
+    request_read_timeout_seconds: float = Field(default=10, gt=0)
     max_concurrent_requests: int = Field(default=8, ge=1)
     max_pending_requests: int = Field(default=16, ge=0, le=1024)
     analysis_workers: int = Field(default=2, ge=1, le=32)
@@ -247,58 +386,45 @@ class FileSettings(Settings):
         )
 
 
-class MessageInput(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True)
-    role: Literal["system", "user", "assistant"]
-    content: str = Field(min_length=1, max_length=100_000)
-
-
-class InferenceInput(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True)
-    model: str = Field(min_length=1, max_length=256)
-    messages: list[MessageInput] = Field(min_length=1, max_length=128)
-    stream: bool = False
-    sensitivity: Literal["normal", "confidential", "restricted"] = "normal"
-    max_output_tokens: int | None = Field(
-        default=None,
-        ge=1,
-        validation_alias=AliasChoices(
-            "max_output_tokens", "max_tokens", "max_completion_tokens"
-        ),
-    )
-    temperature: float | None = Field(default=None, ge=0, le=2)
-
-    @model_validator(mode="after")
-    def limit_total_content(self) -> "InferenceInput":
-        started = time.perf_counter()
-        if sum(len(message.content) for message in self.messages) > 100_000:
-            raise ValueError("Total message content exceeds the limit")
-        record("payload_validation_check_ms", started)
-        return self
-
-
-def error(status: int, code: str, message: str) -> JSONResponse:
+def error(
+    status: int, code: str, message: str, protocol: ProtocolName = "canonical"
+) -> JSONResponse:
     return JSONResponse(
-        status_code=status, content={"error": {"code": code, "message": message}}
+        status_code=status,
+        content=error_body(protocol, InferenceError(code, message, status)),
     )
 
 
-def _response_usage(usage: Usage | None) -> dict[str, Any] | None:
-    if usage is None:
-        return None
-    result: dict[str, Any] = {
-        "prompt_tokens": usage.input_tokens,
-        "completion_tokens": usage.output_tokens,
-    }
-    if usage.total_tokens is not None:
-        result["total_tokens"] = usage.total_tokens
-    if usage.reasoning_tokens is not None:
-        result["completion_tokens_details"] = {
-            "reasoning_tokens": usage.reasoning_tokens
-        }
-    if usage.cached_input_tokens is not None:
-        result["prompt_tokens_details"] = {"cached_tokens": usage.cached_input_tokens}
+def _unique_json(fields: list[tuple[str, Any]]) -> dict[str, Any]:
+    result = dict(fields)
+    if len(result) != len(fields):
+        raise ValueError("Duplicate JSON field")
     return result
+
+
+def _routing_error(exc: RoutingError, protocol: ProtocolName) -> InferenceError:
+    descriptions = {
+        "no_compatible_model": (
+            422,
+            "No authorized model supports the requested features or limits.",
+        ),
+        "no_authorized_destination": (
+            503,
+            "No destination is available for the requested model.",
+        ),
+        "timeout": (504, "Inference timed out."),
+        "upstream_rate_limited": (429, "Provider rate limit exceeded."),
+        "invalid_provider_response": (502, "Provider returned an invalid response."),
+        "stream_interrupted": (502, "Inference stream was interrupted."),
+    }
+    if protocol == "canonical" and exc.code != "no_compatible_model":
+        return InferenceError(
+            "routing_unavailable", "No authorized provider is available.", 503
+        )
+    status, message = descriptions.get(
+        exc.code, (503, "No authorized provider is available.")
+    )
+    return InferenceError(exc.code, message, status)
 
 
 class TimedRoute(APIRoute):
@@ -311,6 +437,67 @@ class TimedRoute(APIRoute):
             return await handler(request)
 
         return run
+
+
+class InferenceStream(StreamingResponse):
+    """Emit native JSON errors before commitment; use SSE after commitment."""
+
+    def __init__(
+        self, frames: AsyncGenerator[str | InferenceError], protocol: ProtocolName
+    ) -> None:
+        super().__init__(
+            (), media_type="text/event-stream", headers={"Cache-Control": "no-cache"}
+        )
+        self.frames = frames
+        self.protocol = protocol
+
+    async def stream_response(self, send: Send) -> None:
+        async with contextlib.aclosing(self.frames):
+            await self._send_frames(send)
+
+    async def _send_frames(self, send: Send) -> None:
+        started = False
+        async for frame in self.frames:
+            if isinstance(frame, InferenceError):
+                if not started and self.protocol in ("anthropic", "gemini"):
+                    response = error(
+                        frame.status, frame.code, frame.message, self.protocol
+                    )
+                    headers = [
+                        pair
+                        for pair in self.raw_headers
+                        if pair[0] not in (b"content-type", b"content-length")
+                    ]
+                    await send(
+                        {
+                            "type": "http.response.start",
+                            "status": frame.status,
+                            "headers": [*headers, *response.raw_headers],
+                        }
+                    )
+                    await send({"type": "http.response.body", "body": response.body})
+                    return
+                frame = sse(
+                    error_body(self.protocol, frame),
+                    "error" if self.protocol == "anthropic" else None,
+                )
+            if not started:
+                started = True
+                await send(
+                    {
+                        "type": "http.response.start",
+                        "status": self.status_code,
+                        "headers": self.raw_headers,
+                    }
+                )
+            await send(
+                {
+                    "type": "http.response.body",
+                    "body": frame.encode(),
+                    "more_body": True,
+                }
+            )
+        await send({"type": "http.response.body", "body": b""})
 
 
 def create_app(
@@ -333,6 +520,7 @@ def create_app(
         },
     )
     telemetry = Telemetry()
+    inbound = InboundRegistry()
     request_times: deque[float] = deque()
 
     @asynccontextmanager
@@ -408,31 +596,7 @@ def create_app(
                 )
                 tier_router = SwitchyardRouter(config.routing_strong_threshold)
             stage = "provider_configuration_invalid"
-            models = tuple(
-                RegisteredModel(
-                    p.alias,
-                    p.destination,
-                    p.provider_model,
-                    p.input_price,
-                    p.output_price,
-                    GeminiProvider(p.api_key.get_secret_value(), client, p.stream_usage)
-                    if p.kind == "gemini"
-                    else OpenAICompatibleProvider(
-                        p.base_url or "",
-                        p.api_key.get_secret_value(),
-                        client,
-                        p.stream_usage,
-                        p.output_token_parameter,
-                    ),
-                    p.tier,
-                    frozenset(p.supported_roles),
-                    p.streaming,
-                    p.input_cost_per_million,
-                    p.output_cost_per_million,
-                    p.context_window,
-                )
-                for p in config.providers
-            )
+            models = tuple(_model(p, client) for p in config.providers)
             if models:
                 app.state.routing = RoutingService(
                     ModelRegistry(models),
@@ -476,38 +640,9 @@ def create_app(
     @application.middleware("http")
     async def request_id(request: Request, call_next):  # type: ignore[no-untyped-def]
         request.state.request_id = str(uuid.uuid4())
-        # Reject known oversized bodies before parsing or privacy inspection.
-        length = request.headers.get("content-length")
-        if length and (
-            not length.isdigit() or int(length) > config.max_request_body_bytes
-        ):
-            return error(413, "request_too_large", "Request body exceeds the limit.")
-        if request.method == "POST" and request.url.path in (
-            "/v1/inference",
-            "/v1/chat/completions",
-        ):
-            started = time.perf_counter()
-            chunks = []
-            size = 0
-            async for chunk in request.stream():
-                size += len(chunk)
-                if size > config.max_request_body_bytes:
-                    return error(
-                        413, "request_too_large", "Request body exceeds the limit."
-                    )
-                chunks.append(chunk)
-            request._body = b"".join(chunks)
-            record("http_body_read_ms", started)
         response = await call_next(request)
         response.headers["X-Request-ID"] = request.state.request_id
         return response
-
-    @application.exception_handler(RequestValidationError)
-    async def validation_error(
-        request: Request, exc: RequestValidationError
-    ) -> JSONResponse:
-        # Never echo rejected input; it may contain secrets.
-        return error(422, "invalid_request", "Request validation failed.")
 
     async def authenticate(authorization: str | None = Header(default=None)) -> None:
         started = time.perf_counter()
@@ -523,17 +658,57 @@ def create_app(
             raise HTTPException(status_code=401, detail="Invalid credentials")
         record("authentication_ms", started)
 
-    async def enforce_rate_limit(_: None = Depends(authenticate)) -> None:
+    def ingress_error(request: Request, protocol: ProtocolName) -> Response | None:
+        header = {"anthropic": "x-api-key", "gemini": "x-goog-api-key"}.get(protocol)
+        if header is None:
+            supplied = request.headers.get("authorization", "")
+            supplied = supplied[7:] if supplied.startswith("Bearer ") else ""
+        else:
+            supplied = request.headers.get(header, "")
+        key = config.api_key.get_secret_value() if config.api_key else ""
+        if (
+            not key
+            or not supplied
+            or not secrets.compare_digest(key.encode(), supplied.encode())
+        ):
+            return error(401, "authentication_failed", "Invalid credentials.", protocol)
+        if protocol == "gemini":
+            if "key" in request.query_params:
+                return error(
+                    400,
+                    "invalid_request",
+                    "Use the x-goog-api-key header, not a query credential.",
+                    protocol,
+                )
+            if "alt" in request.query_params and (
+                not request.url.path.endswith(":streamGenerateContent")
+                or request.query_params.getlist("alt") != ["sse"]
+            ):
+                return error(
+                    422,
+                    "unsupported_feature",
+                    "Only SSE streaming is supported.",
+                    protocol,
+                )
+        if protocol == "anthropic" and (
+            request.headers.get("anthropic-version", "2023-06-01") != "2023-06-01"
+            or request.headers.get("anthropic-beta")
+        ):
+            return error(
+                400,
+                "unsupported_feature",
+                "Unsupported Anthropic API version or beta header.",
+                protocol,
+            )
         if not config.requests_per_minute:
-            return
+            return None
         now = time.monotonic()
         while request_times and request_times[0] <= now - 60:
             request_times.popleft()
         if len(request_times) >= config.requests_per_minute:
-            from fastapi import HTTPException
-
-            raise HTTPException(status_code=429, detail="Rate limit exceeded")
+            return error(429, "rate_limit_exceeded", "Rate limit exceeded.", protocol)
         request_times.append(now)
+        return None
 
     @application.get("/health")
     async def health() -> dict[str, str]:
@@ -579,30 +754,83 @@ def create_app(
             ],
         }
 
-    @application.post(
-        "/v1/chat/completions", dependencies=[Depends(enforce_rate_limit)]
-    )
-    @application.post("/v1/inference", dependencies=[Depends(enforce_rate_limit)])
-    async def inference(payload: InferenceInput, request: Request) -> Response:
+    async def inference(
+        request: Request,
+        protocol: ProtocolName,
+        model: str = "",
+        stream: bool = False,
+    ) -> Response:
+        with measure("authentication_and_rate_limit_ms"):
+            rejected = ingress_error(request, protocol)
+        if rejected:
+            return rejected
+        length = request.headers.get("content-length")
+        if length and (
+            not length.isascii()
+            or not length.isdigit()
+            or len(length) > 12
+            or int(length) > config.max_request_body_bytes
+        ):
+            return error(
+                413, "request_too_large", "Request body exceeds the limit.", protocol
+            )
+        try:
+            with measure("http_body_read_ms"):
+                body = bytearray()
+                async with asyncio.timeout(config.request_read_timeout_seconds):
+                    async for chunk in request.stream():
+                        if len(body) + len(chunk) > config.max_request_body_bytes:
+                            return error(
+                                413,
+                                "request_too_large",
+                                "Request body exceeds the limit.",
+                                protocol,
+                            )
+                        body.extend(chunk)
+            with measure("request_parsing_ms"):
+                payload = json.loads(body, object_pairs_hook=_unique_json)
+            normalized = inbound.normalize(protocol, payload, model, stream)
+        except TimeoutError:
+            return error(
+                408, "request_timeout", "Request body read timed out.", protocol
+            )
+        except UnsupportedFeature:
+            return error(
+                422,
+                "unsupported_feature",
+                "This request uses an unsupported feature.",
+                protocol,
+            )
+        except (ValueError, TypeError, KeyError, RecursionError):
+            return error(422, "invalid_request", "Request validation failed.", protocol)
         if hasattr(request.state, "parse_started"):
             record("http_parse_auth_validation_ms", request.state.parse_started)
-        if (
-            payload.max_output_tokens is not None
-            and payload.max_output_tokens > config.max_output_tokens
-        ):
+
+        inference_request = normalized.request
+        output_limit = inference_request.max_output_tokens
+        if output_limit is not None and output_limit > config.max_output_tokens:
             return error(
                 422,
                 "output_limit_exceeded",
                 "Requested output limit exceeds the gateway limit.",
+                protocol,
             )
-        routing = request.app.state.routing
+        if output_limit is None:
+            inference_request = replace(
+                inference_request,
+                max_output_tokens=config.max_output_tokens,
+                defaulted=frozenset({"max_output_tokens"}),
+            )
+        routing: RoutingService | None = request.app.state.routing
         if routing is None:
-            return error(503, "not_ready", "Inference dependencies are not ready.")
+            return error(
+                503, "not_ready", "Inference dependencies are not ready.", protocol
+            )
         sensitivity_action = {
             "normal": PrivacyAction.ALLOW,
             "confidential": PrivacyAction.LOCAL_ONLY,
             "restricted": PrivacyAction.BLOCK,
-        }[payload.sensitivity]
+        }[normalized.sensitivity]
         policy = combine_rules(
             (
                 Rule(config.privacy_action, config.allowed_destinations),
@@ -618,144 +846,111 @@ def create_app(
                 403,
                 "privacy_rejected",
                 "Request could not be processed under the privacy policy.",
+                protocol,
             )
-        inference_request = InferenceRequest(
-            payload.model,
-            tuple(Message(item.role, item.content) for item in payload.messages),
-            payload.stream,
-            payload.max_output_tokens or config.max_output_tokens,
-            payload.temperature,
-        )
-        if payload.stream:
 
-            async def response_events() -> AsyncIterator[str]:
-                compatible = request.url.path == "/v1/chat/completions"
-                created = int(time.time())
+        writer = ResponseWriter(protocol, context.request_id, inference_request)
+        if inference_request.stream:
+
+            async def response_events(
+                service: RoutingService,
+            ) -> AsyncGenerator[str | InferenceError]:
                 started = time.monotonic()
                 completed = False
-                failed = False
+                failure = None
                 try:
                     async with contextlib.aclosing(
-                        routing.stream(context, inference_request, policy)
+                        service.stream(context, inference_request, policy)
                     ) as events:
                         async for event in events:
-                            if compatible:
-                                if event.kind == "done":
-                                    completed = True
-                                    data = {
-                                        "id": context.request_id,
-                                        "object": "chat.completion.chunk",
-                                        "created": created,
-                                        "model": payload.model,
-                                        "choices": [
-                                            {
-                                                "index": 0,
-                                                "delta": {},
-                                                "finish_reason": event.finish_reason,
-                                            }
-                                        ],
-                                    }
-                                    yield f"data: {json.dumps(data)}\n\n"
-                                    if event.usage is not None:
-                                        usage_data = {
-                                            "id": context.request_id,
-                                            "object": "chat.completion.chunk",
-                                            "created": created,
-                                            "model": payload.model,
-                                            "choices": [],
-                                            "usage": _response_usage(event.usage),
-                                        }
-                                        yield f"data: {json.dumps(usage_data)}\n\n"
-                                    yield "data: [DONE]\n\n"
-                                    return
-                                data = {
-                                    "id": context.request_id,
-                                    "object": "chat.completion.chunk",
-                                    "created": created,
-                                    "model": payload.model,
-                                    "choices": [
-                                        {
-                                            "index": 0,
-                                            "delta": {"content": event.content},
-                                            "finish_reason": None,
-                                        }
-                                    ],
-                                }
-                            else:
-                                data = {"type": event.kind, "content": event.content}
-                                if event.kind == "done":
-                                    completed = True
-                                    if event.finish_reason != "stop":
-                                        data["finish_reason"] = event.finish_reason
-                                    if event.usage is not None:
-                                        data["usage"] = _response_usage(event.usage)
-                            yield f"data: {json.dumps(data)}\n\n"
+                            frames = writer.event(event)
+                            if event.kind == "done":
+                                completed = True
+                            for frame in frames:
+                                yield frame
                 except AnalysisOverloaded:
-                    failed = True
-                    yield 'data: {"error":{"code":"analysis_overloaded","message":"Local analysis capacity is full."}}\n\n'
-                except Exception:  # noqa: BLE001 - do not expose adapter errors to clients
-                    failed = True
-                    yield 'data: {"error":{"code":"stream_failed","message":"Inference stream failed."}}\n\n'
+                    failure = InferenceError(
+                        "analysis_overloaded", "Local analysis capacity is full.", 503
+                    )
+                except PrivacyProcessingError:
+                    failure = InferenceError(
+                        "privacy_processing_failed", "Privacy processing failed.", 503
+                    )
+                except PrivacyError:
+                    failure = InferenceError(
+                        "privacy_rejected",
+                        "Request could not be processed under the privacy policy.",
+                        403,
+                    )
+                except RoutingError as exc:
+                    failure = _routing_error(exc, protocol)
+                except Exception:  # noqa: BLE001 - never expose provider errors
+                    failure = InferenceError(
+                        "stream_failed", "Inference stream failed.", 502
+                    )
                 finally:
                     telemetry.duration_seconds += time.monotonic() - started
                     if completed:
                         telemetry.succeeded += 1
-                    elif failed:
+                    elif failure:
                         telemetry.failed += 1
                     else:
                         telemetry.cancelled += 1
+                if failure:
+                    yield failure
 
-            return StreamingResponse(
-                response_events(),
-                media_type="text/event-stream",
-                headers={"Cache-Control": "no-cache"},
-            )
+            return InferenceStream(response_events(routing), protocol)
         started = time.monotonic()
+        failure = None
         try:
             result = await routing.infer(context, inference_request, policy)
         except AnalysisOverloaded:
-            telemetry.failed += 1
-            return error(503, "analysis_overloaded", "Local analysis capacity is full.")
+            failure = InferenceError(
+                "analysis_overloaded", "Local analysis capacity is full.", 503
+            )
+        except PrivacyProcessingError:
+            failure = InferenceError(
+                "privacy_processing_failed", "Privacy processing failed.", 503
+            )
         except PrivacyError:
-            telemetry.failed += 1
-            return error(
-                403,
+            failure = InferenceError(
                 "privacy_rejected",
                 "Request could not be processed under the privacy policy.",
+                403,
             )
-        except RoutingError:
-            telemetry.failed += 1
-            return error(
-                503, "routing_unavailable", "No authorized provider is available."
-            )
+        except RoutingError as exc:
+            failure = _routing_error(exc, protocol)
         except asyncio.CancelledError:
             telemetry.cancelled += 1
             raise
         finally:
             telemetry.duration_seconds += time.monotonic() - started
+        if failure:
+            telemetry.failed += 1
+            return error(failure.status, failure.code, failure.message, protocol)
         telemetry.succeeded += 1
-        usage = _response_usage(result.usage)
-        if request.url.path == "/v1/chat/completions":
-            return JSONResponse(
-                {
-                    "id": request.state.request_id,
-                    "object": "chat.completion",
-                    "created": int(time.time()),
-                    "model": result.model,
-                    "choices": [
-                        {
-                            "index": 0,
-                            "message": {"role": "assistant", "content": result.content},
-                            "finish_reason": result.finish_reason,
-                        }
-                    ],
-                    "usage": usage,
-                }
-            )
-        response = {"model": result.model, "content": result.content, "usage": usage}
-        if result.finish_reason != "stop":
-            response["finish_reason"] = result.finish_reason
-        return JSONResponse(response)
+        with measure("inbound_response_serialization_ms"):
+            return JSONResponse(writer.buffered(result))
+
+    @application.post("/v1/chat/completions")
+    async def chat(request: Request) -> Response:
+        return await inference(request, "openai")
+
+    @application.post("/v1/inference")
+    async def canonical(request: Request) -> Response:
+        return await inference(request, "canonical")
+
+    @application.post("/v1/messages")
+    async def messages(request: Request) -> Response:
+        return await inference(request, "anthropic")
+
+    @application.post("/v1beta/models/{model}:generateContent")
+    async def generate_content(model: str, request: Request) -> Response:
+        return await inference(request, "gemini", model)
+
+    @application.post("/v1beta/models/{model}:streamGenerateContent")
+    async def stream_generate_content(model: str, request: Request) -> Response:
+        return await inference(request, "gemini", model, stream=True)
 
     return application
 

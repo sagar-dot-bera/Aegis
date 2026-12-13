@@ -4,12 +4,15 @@ import hashlib
 import hmac
 import re
 import secrets
+from bisect import bisect_right
 from dataclasses import dataclass, replace
+from itertools import accumulate
 from time import perf_counter
 
 from aegis.application.ports import AnalysisOverloaded, Detector, EntityVault
 from aegis.application.timing import measure, record
 from aegis.domain.contracts import (
+    ContentBlock,
     DestinationConstraints,
     EntitySpan,
     InferenceRequest,
@@ -22,6 +25,35 @@ from aegis.domain.contracts import (
 
 class PrivacyError(Exception):
     """A request could not be processed safely."""
+
+
+class PrivacyProcessingError(PrivacyError):
+    """Detection or transformation failed, as opposed to a policy denial."""
+
+
+def _apply_edits(message: Message, edits: list[tuple[int, int, str]]) -> Message:
+    if not edits:
+        return message
+    boundaries = list(accumulate(len(block.text) for block in message.blocks))
+    pieces: list[list[str]] = [[] for _ in message.blocks]
+
+    def copy(start: int, end: int) -> None:
+        index = bisect_right(boundaries, start)
+        while start < end:
+            take = min(end, boundaries[index])
+            pieces[index].append(message.content[start:take])
+            start = take
+            index += 1
+
+    cursor = 0
+    for start, end, replacement in edits:
+        copy(cursor, start)
+        pieces[bisect_right(boundaries, start)].append(replacement)
+        cursor = end
+    copy(cursor, len(message.content))
+    return Message(
+        message.role, blocks=tuple(ContentBlock("".join(part)) for part in pieces)
+    )
 
 
 _PLACEHOLDER = re.compile(r"<AEGIS_[0-9a-f]{48}>")
@@ -155,13 +187,25 @@ class PrivacyProcessor:
         fingerprint: str,
         allowed: frozenset[str],
     ) -> bytes:
-        # The provider model may be selected later; messages and stream mode cannot.
         data = repr(
             (
-                request.messages,
+                request.version,
+                request.model,
+                tuple(
+                    (message.role, message.blocks, message.content)
+                    for message in request.messages
+                ),
                 request.stream,
                 request.max_output_tokens,
                 request.temperature,
+                request.top_p,
+                request.stop_sequences,
+                request.extensions,
+                tuple(sorted(request.explicit_nulls)),
+                tuple(sorted(request.defaulted)),
+                request.response_format,
+                request.include_stream_usage,
+                tuple(sorted(request.required_capabilities)),
                 context,
                 fingerprint,
                 tuple(sorted(allowed)),
@@ -198,18 +242,27 @@ class PrivacyProcessor:
         request: InferenceRequest,
         policy: EffectivePolicy,
     ) -> PreparedInferenceRequest:
+        started = perf_counter()
         if policy.blocked:
             raise PrivacyError("Request blocked by policy")
         try:
-            detected_messages: list[tuple[Message, tuple[EntitySpan, ...]]] = []
             with measure("privacy_detection_ms"):
-                for message in request.messages:
+
+                async def detect(text: str) -> tuple[EntitySpan, ...]:
                     spans: list[EntitySpan] = []
                     for detector in self._detectors:
-                        spans.extend(await detector.detect(message.content))
-                    detected_messages.append(
-                        (message, merge_spans(message.content, tuple(spans)))
-                    )
+                        spans.extend(await detector.detect(text))
+                    return merge_spans(text, tuple(spans))
+
+                detected_messages = [
+                    (message, await detect(message.content))
+                    for message in request.messages
+                ]
+                stop_spans = [
+                    span
+                    for stop in request.stop_sequences
+                    for span in await detect(stop)
+                ]
             configured: dict[str, set[PrivacyAction]] = {}
             policy_started = perf_counter()
             for category, action in policy.entity_rules:
@@ -222,14 +275,21 @@ class PrivacyProcessor:
                         for category in span.categories | {span.entity_type}
                     )
                 )
-                for _, spans in detected_messages
-                for span in spans
+                for span in [
+                    *stop_spans,
+                    *(s for _, spans in detected_messages for s in spans),
+                ]
             }
             entity_actions = {
                 action for actions in span_actions.values() for action in actions
             }
             if PrivacyAction.BLOCK in entity_actions:
                 raise PrivacyError("Request blocked by entity policy")
+            if any(
+                span_actions[span] & {PrivacyAction.REDACT, PrivacyAction.TOKENIZE}
+                for span in stop_spans
+            ):
+                raise PrivacyError("Stop sequences cannot be safely sanitized")
             allowed = policy.destinations.allowed_destinations
             if PrivacyAction.LOCAL_ONLY in entity_actions:
                 allowed &= policy.private_destinations
@@ -243,8 +303,7 @@ class PrivacyProcessor:
                 if not detected_spans:
                     messages.append(message)
                     continue
-                pieces: list[str] = []
-                cursor = 0
+                edits: list[tuple[int, int, str]] = []
                 for span in detected_spans:
                     actions = span_actions[span]
                     action = (
@@ -262,10 +321,8 @@ class PrivacyProcessor:
                         )
                     else:
                         continue
-                    pieces.extend((text[cursor : span.start], replacement))
-                    cursor = span.end
-                pieces.append(text[cursor:])
-                messages.append(Message(message.role, "".join(pieces)))
+                    edits.append((span.start, span.end, replacement))
+                messages.append(_apply_edits(message, edits))
             sanitized = replace(request, messages=tuple(messages))
             fingerprint = policy_fingerprint(policy)
             record("sanitization_ms", sanitization_started)
@@ -279,7 +336,9 @@ class PrivacyProcessor:
         except (PrivacyError, AnalysisOverloaded):
             raise
         except Exception:  # noqa: BLE001 - adapter exceptions may include sensitive input
-            raise PrivacyError("Privacy processing failed") from None
+            raise PrivacyProcessingError("Privacy processing failed") from None
+        finally:
+            record("privacy_preparation_ms", started)
 
     async def sanitize(
         self,

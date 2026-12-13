@@ -1,0 +1,637 @@
+{
+  "schema_version": 1,
+  "sdk_versions": {
+    "openai": "2.8.1",
+    "anthropic": "0.75.0",
+    "gemini": "1.52.0"
+  },
+  "tests": {
+    "total": 268,
+    "passed": 268,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "paths": [
+    {
+      "inbound": "openai",
+      "outbound": "openai_compatible",
+      "implementation": "implemented_text_subset",
+      "mock": {
+        "buffered": true,
+        "streaming": true
+      },
+      "sdk": {
+        "buffered": true,
+        "streaming": true
+      },
+      "live_provider": "not_evaluated",
+      "features": {
+        "buffered": "mock_validated",
+        "streaming": "mock_validated",
+        "system_instructions": "mock_validated",
+        "generation": {
+          "fields": [
+            "max_output_tokens",
+            "temperature",
+            "top_p",
+            "stop_sequences"
+          ],
+          "status": "mock_validated"
+        },
+        "usage": "mock_validated",
+        "error_translation": "sdk_validated_shared_ingress",
+        "extensions": [
+          "openai_reasoning"
+        ],
+        "extension_scope": "model opt-in; same-protocol extension only",
+        "media_tools_schemas": "unsupported"
+      },
+      "limitations": [
+        "One text candidate; provider-specific extras are rejected.",
+        "Native outbound permits at most one leading system message.",
+        "Usage depends on what the model reports."
+      ]
+    },
+    {
+      "inbound": "openai",
+      "outbound": "anthropic",
+      "implementation": "implemented_text_subset",
+      "mock": {
+        "buffered": true,
+        "streaming": true
+      },
+      "sdk": {
+        "buffered": true,
+        "streaming": true
+      },
+      "live_provider": "not_evaluated",
+      "features": {
+        "buffered": "mock_validated",
+        "streaming": "mock_validated",
+        "system_instructions": "mock_validated",
+        "generation": {
+          "fields": [
+            "max_output_tokens",
+            "temperature",
+            "top_p",
+            "stop_sequences"
+          ],
+          "status": "mock_validated"
+        },
+        "usage": "mock_validated",
+        "error_translation": "sdk_validated_shared_ingress",
+        "extensions": [],
+        "extension_scope": "model opt-in; same-protocol extension only",
+        "media_tools_schemas": "unsupported"
+      },
+      "limitations": [
+        "One text candidate; provider-specific extras are rejected.",
+        "Native outbound permits at most one leading system message.",
+        "Usage depends on what the model reports."
+      ]
+    },
+    {
+      "inbound": "openai",
+      "outbound": "gemini_native",
+      "implementation": "implemented_text_subset",
+      "mock": {
+        "buffered": true,
+        "streaming": true
+      },
+      "sdk": {
+        "buffered": true,
+        "streaming": true
+      },
+      "live_provider": "not_evaluated",
+      "features": {
+        "buffered": "mock_validated",
+        "streaming": "mock_validated",
+        "system_instructions": "mock_validated",
+        "generation": {
+          "fields": [
+            "max_output_tokens",
+            "temperature",
+            "top_p",
+            "stop_sequences"
+          ],
+          "status": "mock_validated"
+        },
+        "usage": "mock_validated",
+        "error_translation": "sdk_validated_shared_ingress",
+        "extensions": [],
+        "extension_scope": "model opt-in; same-protocol extension only",
+        "media_tools_schemas": "unsupported"
+      },
+      "limitations": [
+        "One text candidate; provider-specific extras are rejected.",
+        "Native outbound permits at most one leading system message.",
+        "Usage depends on what the model reports."
+      ]
+    },
+    {
+      "inbound": "openai",
+      "outbound": "gemini",
+      "implementation": "implemented_text_subset",
+      "mock": {
+        "buffered": true,
+        "streaming": true
+      },
+      "sdk": {
+        "buffered": true,
+        "streaming": true
+      },
+      "live_provider": "not_evaluated",
+      "features": {
+        "buffered": "mock_validated",
+        "streaming": "mock_validated",
+        "system_instructions": "mock_validated",
+        "generation": {
+          "fields": [
+            "max_output_tokens",
+            "temperature",
+            "top_p",
+            "stop_sequences"
+          ],
+          "status": "mock_validated"
+        },
+        "usage": "mock_validated",
+        "error_translation": "sdk_validated_shared_ingress",
+        "extensions": [],
+        "extension_scope": "model opt-in; same-protocol extension only",
+        "media_tools_schemas": "unsupported"
+      },
+      "limitations": [
+        "One text candidate; provider-specific extras are rejected.",
+        "Native outbound permits at most one leading system message.",
+        "Usage depends on what the model reports."
+      ]
+    },
+    {
+      "inbound": "anthropic",
+      "outbound": "openai_compatible",
+      "implementation": "implemented_text_subset",
+      "mock": {
+        "buffered": true,
+        "streaming": true
+      },
+      "sdk": {
+        "buffered": true,
+        "streaming": true
+      },
+      "live_provider": "not_evaluated",
+      "features": {
+        "buffered": "mock_validated",
+        "streaming": "mock_validated",
+        "system_instructions": "mock_validated",
+        "generation": {
+          "fields": [
+            "max_output_tokens",
+            "temperature",
+            "top_p",
+            "stop_sequences"
+          ],
+          "status": "mock_validated"
+        },
+        "usage": "mock_validated",
+        "error_translation": "sdk_validated_shared_ingress",
+        "extensions": [],
+        "extension_scope": "model opt-in; same-protocol extension only",
+        "media_tools_schemas": "unsupported"
+      },
+      "limitations": [
+        "One text candidate; provider-specific extras are rejected.",
+        "Native outbound permits at most one leading system message.",
+        "Usage depends on what the model reports."
+      ]
+    },
+    {
+      "inbound": "anthropic",
+      "outbound": "anthropic",
+      "implementation": "implemented_text_subset",
+      "mock": {
+        "buffered": true,
+        "streaming": true
+      },
+      "sdk": {
+        "buffered": true,
+        "streaming": true
+      },
+      "live_provider": "not_evaluated",
+      "features": {
+        "buffered": "mock_validated",
+        "streaming": "mock_validated",
+        "system_instructions": "mock_validated",
+        "generation": {
+          "fields": [
+            "max_output_tokens",
+            "temperature",
+            "top_p",
+            "stop_sequences"
+          ],
+          "status": "mock_validated"
+        },
+        "usage": "mock_validated",
+        "error_translation": "sdk_validated_shared_ingress",
+        "extensions": [
+          "anthropic_cache"
+        ],
+        "extension_scope": "model opt-in; same-protocol extension only",
+        "media_tools_schemas": "unsupported"
+      },
+      "limitations": [
+        "One text candidate; provider-specific extras are rejected.",
+        "Native outbound permits at most one leading system message.",
+        "Usage depends on what the model reports."
+      ]
+    },
+    {
+      "inbound": "anthropic",
+      "outbound": "gemini_native",
+      "implementation": "implemented_text_subset",
+      "mock": {
+        "buffered": true,
+        "streaming": true
+      },
+      "sdk": {
+        "buffered": true,
+        "streaming": true
+      },
+      "live_provider": "not_evaluated",
+      "features": {
+        "buffered": "mock_validated",
+        "streaming": "mock_validated",
+        "system_instructions": "mock_validated",
+        "generation": {
+          "fields": [
+            "max_output_tokens",
+            "temperature",
+            "top_p",
+            "stop_sequences"
+          ],
+          "status": "mock_validated"
+        },
+        "usage": "mock_validated",
+        "error_translation": "sdk_validated_shared_ingress",
+        "extensions": [],
+        "extension_scope": "model opt-in; same-protocol extension only",
+        "media_tools_schemas": "unsupported"
+      },
+      "limitations": [
+        "One text candidate; provider-specific extras are rejected.",
+        "Native outbound permits at most one leading system message.",
+        "Usage depends on what the model reports."
+      ]
+    },
+    {
+      "inbound": "anthropic",
+      "outbound": "gemini",
+      "implementation": "implemented_text_subset",
+      "mock": {
+        "buffered": true,
+        "streaming": true
+      },
+      "sdk": {
+        "buffered": true,
+        "streaming": true
+      },
+      "live_provider": "not_evaluated",
+      "features": {
+        "buffered": "mock_validated",
+        "streaming": "mock_validated",
+        "system_instructions": "mock_validated",
+        "generation": {
+          "fields": [
+            "max_output_tokens",
+            "temperature",
+            "top_p",
+            "stop_sequences"
+          ],
+          "status": "mock_validated"
+        },
+        "usage": "mock_validated",
+        "error_translation": "sdk_validated_shared_ingress",
+        "extensions": [],
+        "extension_scope": "model opt-in; same-protocol extension only",
+        "media_tools_schemas": "unsupported"
+      },
+      "limitations": [
+        "One text candidate; provider-specific extras are rejected.",
+        "Native outbound permits at most one leading system message.",
+        "Usage depends on what the model reports."
+      ]
+    },
+    {
+      "inbound": "gemini",
+      "outbound": "openai_compatible",
+      "implementation": "implemented_text_subset",
+      "mock": {
+        "buffered": true,
+        "streaming": true
+      },
+      "sdk": {
+        "buffered": true,
+        "streaming": true
+      },
+      "live_provider": "not_evaluated",
+      "features": {
+        "buffered": "mock_validated",
+        "streaming": "mock_validated",
+        "system_instructions": "mock_validated",
+        "generation": {
+          "fields": [
+            "max_output_tokens",
+            "temperature",
+            "top_p",
+            "stop_sequences"
+          ],
+          "status": "mock_validated"
+        },
+        "usage": "mock_validated",
+        "error_translation": "sdk_validated_shared_ingress",
+        "extensions": [],
+        "extension_scope": "model opt-in; same-protocol extension only",
+        "media_tools_schemas": "unsupported"
+      },
+      "limitations": [
+        "One text candidate; provider-specific extras are rejected.",
+        "Native outbound permits at most one leading system message.",
+        "Usage depends on what the model reports."
+      ]
+    },
+    {
+      "inbound": "gemini",
+      "outbound": "anthropic",
+      "implementation": "implemented_text_subset",
+      "mock": {
+        "buffered": true,
+        "streaming": true
+      },
+      "sdk": {
+        "buffered": true,
+        "streaming": true
+      },
+      "live_provider": "not_evaluated",
+      "features": {
+        "buffered": "mock_validated",
+        "streaming": "mock_validated",
+        "system_instructions": "mock_validated",
+        "generation": {
+          "fields": [
+            "max_output_tokens",
+            "temperature",
+            "top_p",
+            "stop_sequences"
+          ],
+          "status": "mock_validated"
+        },
+        "usage": "mock_validated",
+        "error_translation": "sdk_validated_shared_ingress",
+        "extensions": [],
+        "extension_scope": "model opt-in; same-protocol extension only",
+        "media_tools_schemas": "unsupported"
+      },
+      "limitations": [
+        "One text candidate; provider-specific extras are rejected.",
+        "Native outbound permits at most one leading system message.",
+        "Usage depends on what the model reports."
+      ]
+    },
+    {
+      "inbound": "gemini",
+      "outbound": "gemini_native",
+      "implementation": "implemented_text_subset",
+      "mock": {
+        "buffered": true,
+        "streaming": true
+      },
+      "sdk": {
+        "buffered": true,
+        "streaming": true
+      },
+      "live_provider": "not_evaluated",
+      "features": {
+        "buffered": "mock_validated",
+        "streaming": "mock_validated",
+        "system_instructions": "mock_validated",
+        "generation": {
+          "fields": [
+            "max_output_tokens",
+            "temperature",
+            "top_p",
+            "stop_sequences"
+          ],
+          "status": "mock_validated"
+        },
+        "usage": "mock_validated",
+        "error_translation": "sdk_validated_shared_ingress",
+        "extensions": [
+          "gemini_thinking"
+        ],
+        "extension_scope": "model opt-in; same-protocol extension only",
+        "media_tools_schemas": "unsupported"
+      },
+      "limitations": [
+        "One text candidate; provider-specific extras are rejected.",
+        "Native outbound permits at most one leading system message.",
+        "Usage depends on what the model reports."
+      ]
+    },
+    {
+      "inbound": "gemini",
+      "outbound": "gemini",
+      "implementation": "implemented_text_subset",
+      "mock": {
+        "buffered": true,
+        "streaming": true
+      },
+      "sdk": {
+        "buffered": true,
+        "streaming": true
+      },
+      "live_provider": "not_evaluated",
+      "features": {
+        "buffered": "mock_validated",
+        "streaming": "mock_validated",
+        "system_instructions": "mock_validated",
+        "generation": {
+          "fields": [
+            "max_output_tokens",
+            "temperature",
+            "top_p",
+            "stop_sequences"
+          ],
+          "status": "mock_validated"
+        },
+        "usage": "mock_validated",
+        "error_translation": "sdk_validated_shared_ingress",
+        "extensions": [],
+        "extension_scope": "model opt-in; same-protocol extension only",
+        "media_tools_schemas": "unsupported"
+      },
+      "limitations": [
+        "One text candidate; provider-specific extras are rejected.",
+        "Native outbound permits at most one leading system message.",
+        "Usage depends on what the model reports."
+      ]
+    },
+    {
+      "inbound": "canonical",
+      "outbound": "openai_compatible",
+      "implementation": "implemented_text_subset",
+      "mock": {
+        "buffered": true,
+        "streaming": true
+      },
+      "sdk": {
+        "buffered": null,
+        "streaming": null
+      },
+      "live_provider": "not_evaluated",
+      "features": {
+        "buffered": "mock_validated",
+        "streaming": "mock_validated",
+        "system_instructions": "mock_validated",
+        "generation": {
+          "fields": [
+            "max_output_tokens",
+            "temperature",
+            "top_p",
+            "stop_sequences"
+          ],
+          "status": "mock_validated"
+        },
+        "usage": "mock_validated",
+        "error_translation": "mock_validated_shared_rate_limit",
+        "extensions": [
+          "openai_reasoning"
+        ],
+        "extension_scope": "model opt-in; only the matching outbound kind",
+        "media_tools_schemas": "unsupported"
+      },
+      "limitations": [
+        "One text candidate; provider-specific extras are rejected.",
+        "Native outbound permits at most one leading system message.",
+        "Usage depends on what the model reports."
+      ]
+    },
+    {
+      "inbound": "canonical",
+      "outbound": "anthropic",
+      "implementation": "implemented_text_subset",
+      "mock": {
+        "buffered": true,
+        "streaming": true
+      },
+      "sdk": {
+        "buffered": null,
+        "streaming": null
+      },
+      "live_provider": "not_evaluated",
+      "features": {
+        "buffered": "mock_validated",
+        "streaming": "mock_validated",
+        "system_instructions": "mock_validated",
+        "generation": {
+          "fields": [
+            "max_output_tokens",
+            "temperature",
+            "top_p",
+            "stop_sequences"
+          ],
+          "status": "mock_validated"
+        },
+        "usage": "mock_validated",
+        "error_translation": "mock_validated_shared_rate_limit",
+        "extensions": [
+          "anthropic_cache"
+        ],
+        "extension_scope": "model opt-in; only the matching outbound kind",
+        "media_tools_schemas": "unsupported"
+      },
+      "limitations": [
+        "One text candidate; provider-specific extras are rejected.",
+        "Native outbound permits at most one leading system message.",
+        "Usage depends on what the model reports."
+      ]
+    },
+    {
+      "inbound": "canonical",
+      "outbound": "gemini_native",
+      "implementation": "implemented_text_subset",
+      "mock": {
+        "buffered": true,
+        "streaming": true
+      },
+      "sdk": {
+        "buffered": null,
+        "streaming": null
+      },
+      "live_provider": "not_evaluated",
+      "features": {
+        "buffered": "mock_validated",
+        "streaming": "mock_validated",
+        "system_instructions": "mock_validated",
+        "generation": {
+          "fields": [
+            "max_output_tokens",
+            "temperature",
+            "top_p",
+            "stop_sequences"
+          ],
+          "status": "mock_validated"
+        },
+        "usage": "mock_validated",
+        "error_translation": "mock_validated_shared_rate_limit",
+        "extensions": [
+          "gemini_thinking"
+        ],
+        "extension_scope": "model opt-in; only the matching outbound kind",
+        "media_tools_schemas": "unsupported"
+      },
+      "limitations": [
+        "One text candidate; provider-specific extras are rejected.",
+        "Native outbound permits at most one leading system message.",
+        "Usage depends on what the model reports."
+      ]
+    },
+    {
+      "inbound": "canonical",
+      "outbound": "gemini",
+      "implementation": "implemented_text_subset",
+      "mock": {
+        "buffered": true,
+        "streaming": true
+      },
+      "sdk": {
+        "buffered": null,
+        "streaming": null
+      },
+      "live_provider": "not_evaluated",
+      "features": {
+        "buffered": "mock_validated",
+        "streaming": "mock_validated",
+        "system_instructions": "mock_validated",
+        "generation": {
+          "fields": [
+            "max_output_tokens",
+            "temperature",
+            "top_p",
+            "stop_sequences"
+          ],
+          "status": "mock_validated"
+        },
+        "usage": "mock_validated",
+        "error_translation": "mock_validated_shared_rate_limit",
+        "extensions": [],
+        "extension_scope": "model opt-in; only the matching outbound kind",
+        "media_tools_schemas": "unsupported"
+      },
+      "limitations": [
+        "One text candidate; provider-specific extras are rejected.",
+        "Native outbound permits at most one leading system message.",
+        "Usage depends on what the model reports."
+      ]
+    }
+  ]
+}

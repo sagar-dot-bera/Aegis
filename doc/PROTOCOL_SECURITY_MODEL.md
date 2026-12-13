@@ -1,0 +1,17 @@
+# Protocol security model
+
+All four inference entry points authenticate against the **gateway** key before reading the request body. They share body size and read deadlines, rate limits, execution admission, privacy policy, auditing, routing and usage accounting. Provider credentials come only from deployment configuration; inbound headers and query values are never passed to an upstream adapter. Gemini query keys are rejected. Configure the gateway and reverse proxy not to log query strings or authorization headers: rejection takes place after a URL may already have reached proxy logging.
+
+| Payload field | Treatment |
+| --- | --- |
+| Text messages, system instructions and parts | Inspect locally, including text split across parts of one logical message. Apply policy and project edits back into the original parts before translation. |
+| Stop sequences | Inspect known text positions. If a sequence would require sanitization, reject rather than silently changing where generation stops. An upstream stop match is exposed to Anthropic ingress only when it exactly matches a configured request stop. |
+| Typed controls | Validate ranges, enums, booleans, namespaces and capability requirements. Enabled extensions contain no unbounded free text: a fixed cache directive, a reasoning enum or a bounded thinking budget. |
+| Model routing, IDs and credentials | Resolve a client alias against the registry. Send only the selected deployment model ID and its own credential. Keep provider metadata outside reconstruction; use a fresh gateway ID for public responses. |
+| Tools, attachments, schemas, content-bearing metadata, unsupported extension fields | Reject. No recursive redaction or passthrough of arbitrary JSON. |
+
+The privacy processor signs the normalized and sanitized AIR, including the version, message roles, block ordering and text, generation controls and provenance, required capabilities, extensions, context, effective policy fingerprint and allowed destinations. Before an outbound call the guarded executor checks the signature, matching request context, policy and destination. Adapters are trusted application code: their only client-derived outbound fields are the authorized schema fields. Redirects are disabled, the outbound HTTP adapters do not invoke provider SDKs, and routing owns all retry and fallback decisions.
+
+The request-scoped vault restores known placeholders only in generated text, never in IDs, usage, error text, or native block metadata. Buffered results and streams reconstruct explicit native blocks independently. Cancellation closes the provider stream and clears request state. The streaming adapter limits SSE frame size; request timeouts cap inference including streams. Broken streams never emit a successful terminal marker.
+
+Upstream bodies are not surfaced as errors. Audit data is fixed operational metadata, not message text; metrics contain aggregate counts. Policy denial and local detection/processing failure are separate errors. Successful policy enforcement applies to **detected** data. Detection is not perfect and does not concatenate separate turns; treat values split across messages as an application-level sensitivity concern. OpenAI and canonical clients may explicitly add the existing `sensitivity` restriction; native clients are subject to the same deployment and entity policies without that Aegis-specific request field.

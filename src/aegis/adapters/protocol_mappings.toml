@@ -1,0 +1,18 @@
+[openai]
+temperature = { path = "temperature", type = "number", nullable = true }
+top_p = { path = "top_p", type = "number", nullable = true }
+
+[anthropic]
+max_output_tokens = { path = "max_tokens", type = "integer", required = true }
+temperature = { path = "temperature", type = "number" }
+top_p = { path = "top_p", type = "number" }
+stop_sequences = { path = "stop_sequences", type = "list" }
+
+[gemini]
+max_output_tokens = { path = "generationConfig.maxOutputTokens", type = "integer" }
+temperature = { path = "generationConfig.temperature", type = "number" }
+top_p = { path = "generationConfig.topP", type = "number" }
+stop_sequences = { path = "generationConfig.stopSequences", type = "list" }
+
+[gemini_roles]
+role = { path = "role", type = "string", default = "user", handler = "enum", values = { user = "user", model = "assistant" } }

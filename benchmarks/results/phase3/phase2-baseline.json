@@ -1,0 +1,176 @@
+{
+  "phase": 2,
+  "python": "3.13.5",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "logical_cpus": 16,
+  "external_inference_calls": 0,
+  "results": [
+    {
+      "inbound": "openai",
+      "outbound": "openai_compatible",
+      "stream": false,
+      "serial_requests_per_second": 556.33,
+      "process_cpu_percent_of_one_core": 0.0,
+      "process_sampled_peak_rss_mib": 128.35,
+      "latency_ms": {
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.0054,
+          "p95": 0.0062,
+          "p99": 0.00877
+        },
+        "authentication_ms": {
+          "n": 150,
+          "p50": 0.0025,
+          "p95": 0.00361,
+          "p99": 0.00455
+        },
+        "payload_validation_check_ms": {
+          "n": 150,
+          "p50": 0.0016,
+          "p95": 0.0021,
+          "p99": 0.00276
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.2418,
+          "p95": 0.30404,
+          "p99": 0.39865
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0019,
+          "p95": 0.00246,
+          "p99": 0.00315
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.1537,
+          "p95": 0.21823,
+          "p99": 0.25579
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.5336,
+          "p95": 0.75851,
+          "p99": 1.25561
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0073,
+          "p95": 0.01,
+          "p99": 0.01262
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.02095,
+          "p95": 0.02954,
+          "p99": 0.0417
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0022,
+          "p95": 0.0029,
+          "p99": 0.00495
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 1.44075,
+          "p95": 1.79785,
+          "p99": 4.11382
+        }
+      }
+    },
+    {
+      "inbound": "openai",
+      "outbound": "openai_compatible",
+      "stream": true,
+      "serial_requests_per_second": 416.75,
+      "process_cpu_percent_of_one_core": 17.36,
+      "process_sampled_peak_rss_mib": 128.36,
+      "latency_ms": {
+        "http_body_read_ms": {
+          "n": 150,
+          "p50": 0.0058,
+          "p95": 0.00917,
+          "p99": 0.0119
+        },
+        "authentication_ms": {
+          "n": 150,
+          "p50": 0.0032,
+          "p95": 0.00521,
+          "p99": 0.00666
+        },
+        "payload_validation_check_ms": {
+          "n": 150,
+          "p50": 0.0018,
+          "p95": 0.0027,
+          "p99": 0.00335
+        },
+        "http_parse_auth_validation_ms": {
+          "n": 150,
+          "p50": 0.36025,
+          "p95": 0.53451,
+          "p99": 0.65299
+        },
+        "admission_wait_ms": {
+          "n": 150,
+          "p50": 0.0023,
+          "p95": 0.00341,
+          "p99": 0.00465
+        },
+        "native_queue_wait_ms": {
+          "n": 150,
+          "p50": 0.1592,
+          "p95": 0.24642,
+          "p99": 0.31878
+        },
+        "privacy_detection_ms": {
+          "n": 150,
+          "p50": 0.633,
+          "p95": 0.93523,
+          "p99": 1.2427
+        },
+        "policy_evaluation_ms": {
+          "n": 150,
+          "p50": 0.0084,
+          "p95": 0.01239,
+          "p99": 0.02059
+        },
+        "sanitization_ms": {
+          "n": 150,
+          "p50": 0.0269,
+          "p95": 0.04031,
+          "p99": 0.06537
+        },
+        "reconstruction_ms": {
+          "n": 150,
+          "p50": 0.0111,
+          "p95": 0.01628,
+          "p99": 0.03755
+        },
+        "end_to_end_ms": {
+          "n": 150,
+          "p50": 2.2699,
+          "p95": 3.14738,
+          "p99": 4.12301
+        },
+        "first_content_ms": {
+          "n": 150,
+          "p50": 1.79555,
+          "p95": 2.52484,
+          "p99": 3.34299
+        }
+      }
+    }
+  ],
+  "overload": {
+    "concurrent_requests": 32,
+    "http_statuses": {
+      "200": 4,
+      "503": 28
+    },
+    "upstream_attempts": 4,
+    "elapsed_ms": 46.78
+  }
+}

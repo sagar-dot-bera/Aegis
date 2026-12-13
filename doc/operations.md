@@ -2,6 +2,10 @@
 
 ## Deployment
 
+For native provider configuration, protocol authentication and migration, see
+the [Phase 3 migration guide](PHASE_3_MIGRATION_GUIDE.md). A provider destination
+must be explicitly authorized regardless of which SDK is used.
+
 Build the supplied Dockerfile and run it with a persistent writable mount for the optional SQLite audit database. Supply `AEGIS_API_KEY`, provider credentials and settings through a secret manager or deployment environment. Restrict network access with a reverse proxy and TLS; the container listens on all interfaces. Set a proxy request-body limit in addition to the application's parsed-message limits. Set privacy actions and allowed destinations explicitly; a private destination must be under your control and reachable using HTTPS.
 
 Set `AEGIS_AUDIT_DB` when audit records are required and `AEGIS_AUDIT_RETENTION_DAYS` to the desired retention period. Retention cleanup occurs when new events are written; schedule external cleanup when the service can be idle. Back up and protect the database and its SQLite journal files. The service does not enforce a mandatory audit policy if the database setting is absent.

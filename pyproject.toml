@@ -22,6 +22,11 @@ dependencies = [
 
 [dependency-groups]
 dev = ["httpx>=0.28,<1", "pytest>=8,<10", "ruff>=0.11,<1", "mypy>=1.15,<2"]
+sdk = [
+    "anthropic==0.75.0",
+    "google-genai==1.52.0",
+    "openai==2.8.1",
+]
 
 [project.scripts]
 aegis = "aegis:main"

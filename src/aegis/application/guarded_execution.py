@@ -17,6 +17,7 @@ from aegis.application.privacy import (
 from aegis.application.stream_reconstruction import StreamReconstructor
 from aegis.application.timing import measure
 from aegis.domain.contracts import (
+    ContentBlock,
     InferenceRequest,
     InferenceResponse,
     PreparedInferenceRequest,
@@ -100,6 +101,8 @@ class GuardedExecutor:
         policy: EffectivePolicy,
         destination: str,
         provider: Provider,
+        *,
+        provider_model: str | None = None,
     ) -> InferenceResponse:
         async with self._validated_payload(context, request, policy) as prepared:
             if prepared.request.stream:
@@ -109,7 +112,12 @@ class GuardedExecutor:
                 raise PrivacyError("Destination is not authorized by prepared policy")
             await self._record(context, "outbound_attempt")
             try:
-                result = await provider.infer(prepared.request)
+                payload = (
+                    replace(prepared.request, model=provider_model)
+                    if provider_model is not None
+                    else prepared.request
+                )
+                result = await provider.infer(payload)
             except asyncio.CancelledError:
                 with suppress(PrivacyError):
                     await self._record(context, "outbound_cancelled")
@@ -119,6 +127,19 @@ class GuardedExecutor:
                 raise
             await self._record(context, "outbound_success")
             with measure("reconstruction_ms"):
+                if result.blocks:
+                    restored_blocks = []
+                    for block in result.blocks:
+                        restored_blocks.append(
+                            ContentBlock(
+                                await restore_response(context, block.text, self._vault)
+                            )
+                        )
+                    return replace(
+                        result,
+                        blocks=tuple(restored_blocks),
+                        content="".join(block.text for block in restored_blocks),
+                    )
                 restored = await restore_response(context, result.content, self._vault)
             return replace(result, content=restored)
 
@@ -129,27 +150,75 @@ class GuardedExecutor:
         policy: EffectivePolicy,
         destination: str,
         provider: Provider,
+        *,
+        provider_model: str | None = None,
     ) -> AsyncGenerator[StreamEvent]:
         async with self._validated_payload(context, request, policy) as prepared:
             authorize_destination(policy, destination)
             if destination not in prepared.allowed_destinations:
                 raise PrivacyError("Destination is not authorized by prepared policy")
             await self._record(context, "outbound_attempt")
-            reconstructor = StreamReconstructor(context, self._vault)
+            reconstructor: StreamReconstructor | None = None
+            block = 0
+            explicit_blocks = False
             completed = False
             try:
-                async with aclosing(provider.stream(prepared.request)) as events:
+                payload = (
+                    replace(prepared.request, model=provider_model)
+                    if provider_model is not None
+                    else prepared.request
+                )
+                async with aclosing(provider.stream(payload)) as events:
                     async for event in events:
-                        if event.kind == "content":
+                        if event.kind == "content_block_start":
+                            if reconstructor is not None or event.block_index != block:
+                                raise PrivacyError(
+                                    "Invalid provider content block start"
+                                )
+                            explicit_blocks = True
+                            reconstructor = StreamReconstructor(context, self._vault)
+                            yield event
+                        elif event.kind == "content":
+                            if (
+                                event.block_index != block
+                                or explicit_blocks
+                                and reconstructor is None
+                            ):
+                                raise PrivacyError(
+                                    "Invalid provider content block delta"
+                                )
+                            if reconstructor is None:
+                                reconstructor = StreamReconstructor(
+                                    context, self._vault
+                                )
                             with measure("reconstruction_ms"):
                                 content = await reconstructor.push(event.content)
                             if content:
-                                yield StreamEvent("content", content)
-                        elif event.kind == "done":
+                                yield replace(event, content=content)
+                        elif event.kind == "content_block_end":
+                            if (
+                                not explicit_blocks
+                                or reconstructor is None
+                                or event.block_index != block
+                            ):
+                                raise PrivacyError("Invalid provider content block end")
                             with measure("reconstruction_ms"):
-                                content = await reconstructor.finish()
-                            if content:
-                                yield StreamEvent("content", content)
+                                tail = await reconstructor.finish()
+                            if tail:
+                                yield StreamEvent("content", tail, block_index=block)
+                            reconstructor = None
+                            block += 1
+                            yield event
+                        elif event.kind == "done":
+                            if explicit_blocks and reconstructor is not None:
+                                raise PrivacyError("Unclosed provider content block")
+                            if reconstructor is not None:
+                                with measure("reconstruction_ms"):
+                                    content = await reconstructor.finish()
+                                if content:
+                                    yield StreamEvent(
+                                        "content", content, block_index=block
+                                    )
                             await self._record(context, "outbound_success")
                             completed = True
                             yield event

@@ -8,7 +8,9 @@ from urllib.parse import urlsplit
 
 import httpx
 
+from aegis.adapters.provider_sse import read_events
 from aegis.application.routing import ProviderUnavailable
+from aegis.application.timing import measure
 from aegis.domain.contracts import (
     InferenceRequest,
     InferenceResponse,
@@ -64,11 +66,15 @@ def _http_failure(exc: httpx.HTTPError, usage: Usage | None) -> ProviderUnavaila
             retryable=retryable,
             retry_after=retry_after,
             usage=usage,
+            code="upstream_rate_limited" if status == 429 else "provider_unavailable",
         )
     return ProviderUnavailable(
         "Provider request failed",
         retryable=isinstance(exc, httpx.TransportError),
         usage=usage,
+        code="timeout"
+        if isinstance(exc, httpx.TimeoutException)
+        else "provider_unavailable",
     )
 
 
@@ -82,6 +88,7 @@ class OpenAICompatibleProvider:
         client: httpx.AsyncClient,
         stream_usage: bool = False,
         output_token_parameter: str = "max_tokens",
+        reasoning_effort: bool = False,
     ) -> None:
         url = urlsplit(base_url)
         if (
@@ -102,6 +109,16 @@ class OpenAICompatibleProvider:
         self._client = client
         self._stream_usage = stream_usage
         self._output_token_parameter = output_token_parameter
+        self._reasoning_effort = reasoning_effort
+
+    def accepts(self, request: InferenceRequest) -> bool:
+        extensions = request.extensions
+        return (
+            extensions.gemini_thinking_budget is None
+            and extensions.anthropic_cache is None
+            and (extensions.openai_reasoning_effort is None or self._reasoning_effort)
+            and (not request.include_stream_usage or self._stream_usage)
+        )
 
     def _normalize_usage(self, usage: Usage | None) -> Usage | None:
         return usage
@@ -113,10 +130,22 @@ class OpenAICompatibleProvider:
             raise ValueError("Unsupported stream delta")
 
     def _payload(self, request: InferenceRequest, *, stream: bool) -> dict[str, Any]:
+        if not self.accepts(request):
+            raise ValueError("Request cannot be serialized by this adapter")
         payload = {
             "model": request.model,
             "messages": [
-                {"role": msg.role, "content": msg.content} for msg in request.messages
+                {
+                    "role": msg.role,
+                    "content": msg.content
+                    if len(msg.blocks) == 1
+                    else [
+                        {"type": "text", "text": block.text}
+                        for block in msg.blocks
+                        if block.text
+                    ],
+                }
+                for msg in request.messages
             ],
             "stream": stream,
         }
@@ -124,6 +153,12 @@ class OpenAICompatibleProvider:
             payload[self._output_token_parameter] = request.max_output_tokens
         if request.temperature is not None:
             payload["temperature"] = request.temperature
+        if request.top_p is not None:
+            payload["top_p"] = request.top_p
+        if request.stop_sequences:
+            payload["stop"] = request.stop_sequences
+        if request.extensions.openai_reasoning_effort is not None:
+            payload["reasoning_effort"] = request.extensions.openai_reasoning_effort
         if stream and self._stream_usage:
             payload["stream_options"] = {"include_usage": True}
         return payload
@@ -133,14 +168,17 @@ class OpenAICompatibleProvider:
             raise ValueError("Streaming is not supported")
         usage = None
         try:
+            with measure("outbound_serialization_ms"):
+                payload = self._payload(request, stream=False)
             response = await self._client.post(
                 self._url,
                 headers={"Authorization": f"Bearer {self._key}"},
-                json=self._payload(request, stream=False),
+                json=payload,
                 follow_redirects=False,
             )
             response.raise_for_status()
-            data = response.json()
+            with measure("response_normalization_ms"):
+                data = response.json()
             usage = self._normalize_usage(parse_usage(data.get("usage")))
             choices = data["choices"]
             finish_reason = choices[0].get("finish_reason")
@@ -151,10 +189,13 @@ class OpenAICompatibleProvider:
                 len(choices) != 1
                 or (
                     not isinstance(content, str)
-                    and not (content is None and finish_reason == "length")
+                    and not (
+                        content is None
+                        and finish_reason in ("length", "content_filter")
+                    )
                 )
                 or choices[0]["message"].get("tool_calls")
-                or finish_reason not in ("stop", "length")
+                or finish_reason not in ("stop", "length", "content_filter")
             ):
                 raise ValueError("Unsupported provider response")
             return InferenceResponse(
@@ -162,6 +203,8 @@ class OpenAICompatibleProvider:
                 content or "",
                 usage,
                 finish_reason,
+                data.get("id") if isinstance(data.get("id"), str) else None,
+                data.get("model") if isinstance(data.get("model"), str) else None,
             )
         except httpx.HTTPError as exc:
             failure = _http_failure(exc, usage)
@@ -175,18 +218,23 @@ class OpenAICompatibleProvider:
             AttributeError,
         ):
             raise ProviderUnavailable(
-                "Provider request failed", retryable=False, usage=usage
+                "Provider request failed",
+                retryable=False,
+                usage=usage,
+                code="invalid_provider_response",
             ) from None
 
     async def stream(self, request: InferenceRequest) -> AsyncGenerator[StreamEvent]:
         """Translate the supported text-only SSE subset into neutral events."""
         usage: Usage | None = None
         try:
+            with measure("outbound_serialization_ms"):
+                payload = self._payload(request, stream=True)
             async with self._client.stream(
                 "POST",
                 self._url,
                 headers={"Authorization": f"Bearer {self._key}"},
-                json=self._payload(request, stream=True),
+                json=payload,
                 follow_redirects=False,
             ) as response:
                 if response.is_error:
@@ -201,28 +249,16 @@ class OpenAICompatibleProvider:
                         except (TypeError, ValueError, AttributeError):
                             pass
                 response.raise_for_status()
-                data_lines: list[str] = []
-                event_size = 0
                 finish_reason = None
-                async for line in response.aiter_lines():
-                    if line.startswith(":"):
-                        continue
-                    if line.startswith("data:"):
-                        data_lines.append(line[5:].removeprefix(" "))
-                        event_size += len(data_lines[-1]) + 1
-                        if event_size > 1_048_576:
-                            raise ValueError("Provider event too large")
-                    elif line == "" and data_lines:
-                        data = "\n".join(data_lines)
-                        data_lines.clear()
-                        event_size = 0
-                        if data == "[DONE]":
-                            if finish_reason is None:
-                                raise ValueError("Missing provider finish reason")
-                            yield StreamEvent(
-                                "done", usage=usage, finish_reason=finish_reason
-                            )
-                            return
+                async for _name, data in read_events(response):
+                    if data == "[DONE]":
+                        if finish_reason is None:
+                            raise ValueError("Missing provider finish reason")
+                        yield StreamEvent(
+                            "done", usage=usage, finish_reason=finish_reason
+                        )
+                        return
+                    with measure("provider_stream_event_ms", count=True):
                         payload = json.loads(data)
                         reported = self._normalize_usage(
                             parse_usage(payload.get("usage"))
@@ -241,23 +277,23 @@ class OpenAICompatibleProvider:
                         if len(choices) != 1 or choices[0].get("index", 0) != 0:
                             raise ValueError("Unsupported stream choices")
                         finish_reason = choices[0].get("finish_reason")
-                        if finish_reason not in (None, "stop", "length"):
+                        if finish_reason not in (
+                            None,
+                            "stop",
+                            "length",
+                            "content_filter",
+                        ):
                             raise ValueError("Unsupported stream finish reason")
                         delta = choices[0]["delta"]
                         self._validate_stream_delta(delta, finish_reason)
                         if delta.get("role") not in (None, "assistant"):
                             raise ValueError("Unsupported stream role")
                         content = delta.get("content")
-                        if content is not None:
-                            if not isinstance(content, str):
-                                raise ValueError("Unsupported stream content")
-                            if content:
-                                yield StreamEvent("content", content)
-                if (
-                    self._allow_terminal_eof
-                    and finish_reason is not None
-                    and not data_lines
-                ):
+                        if content is not None and not isinstance(content, str):
+                            raise ValueError("Unsupported stream content")
+                    if content:
+                        yield StreamEvent("content", content)
+                if self._allow_terminal_eof and finish_reason is not None:
                     yield StreamEvent("done", usage=usage, finish_reason=finish_reason)
                     return
                 raise ValueError("Incomplete provider stream")
@@ -273,5 +309,8 @@ class OpenAICompatibleProvider:
             AttributeError,
         ):
             raise ProviderUnavailable(
-                "Provider stream failed", retryable=False, usage=usage
+                "Provider stream failed",
+                retryable=False,
+                usage=usage,
+                code="invalid_provider_response",
             ) from None
