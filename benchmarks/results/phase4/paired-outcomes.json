@@ -1,0 +1,1003 @@
+{
+  "matched_pairs": 7,
+  "complete_common_cost_pairs": 6,
+  "model_tariff_ranking_vs_realized_cost": {
+    "agreement": 6
+  },
+  "both_models_failed": 3,
+  "all_pairs": {
+    "always_capable": {
+      "n": 7,
+      "success": {
+        "count": 4,
+        "n": 7,
+        "rate": 0.5714285714285714,
+        "wilson95": [
+          0.2504583645276572,
+          0.8417801447485302
+        ]
+      },
+      "mean_quality": 0.5714285714285714,
+      "cost": null,
+      "known_cost": 0.0082545,
+      "cost_coverage": {
+        "count": 6,
+        "n": 7,
+        "rate": 0.8571428571428571,
+        "wilson95": [
+          0.4868721707256811,
+          0.9743203756552565
+        ]
+      },
+      "cost_per_success": null,
+      "efficient": {
+        "count": 0,
+        "n": 7,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.35433043506668743
+        ]
+      },
+      "capable": {
+        "count": 7,
+        "n": 7,
+        "rate": 1.0,
+        "wilson95": [
+          0.6456695649333126,
+          1
+        ]
+      },
+      "incorrect_efficient": {
+        "count": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": null
+      },
+      "unnecessary_capable": {
+        "count": 3,
+        "n": 7,
+        "rate": 0.42857142857142855,
+        "wilson95": [
+          0.15821985525146975,
+          0.7495416354723428
+        ]
+      },
+      "historical_selected_latency_ms": {
+        "mean_ms": 25181.671028565946,
+        "p50_ms": 19659.478100016713,
+        "p95_ms": 45141.51757000363,
+        "p99_ms": 47861.49879400501
+      }
+    },
+    "always_efficient": {
+      "n": 7,
+      "success": {
+        "count": 4,
+        "n": 7,
+        "rate": 0.5714285714285714,
+        "wilson95": [
+          0.2504583645276572,
+          0.8417801447485302
+        ]
+      },
+      "mean_quality": 0.5714285714285714,
+      "cost": 0.0003173,
+      "known_cost": 0.0003173,
+      "cost_coverage": {
+        "count": 7,
+        "n": 7,
+        "rate": 1.0,
+        "wilson95": [
+          0.6456695649333126,
+          1
+        ]
+      },
+      "cost_per_success": 7.9325e-05,
+      "efficient": {
+        "count": 7,
+        "n": 7,
+        "rate": 1.0,
+        "wilson95": [
+          0.6456695649333126,
+          1
+        ]
+      },
+      "capable": {
+        "count": 0,
+        "n": 7,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.35433043506668743
+        ]
+      },
+      "incorrect_efficient": {
+        "count": 0,
+        "n": 7,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.35433043506668743
+        ]
+      },
+      "unnecessary_capable": {
+        "count": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": null
+      },
+      "historical_selected_latency_ms": {
+        "mean_ms": 3111.1532142967917,
+        "p50_ms": 2548.4751000185497,
+        "p95_ms": 7195.188640017293,
+        "p99_ms": 7906.1750080168695
+      }
+    },
+    "switchyard": {
+      "n": 7,
+      "success": {
+        "count": 4,
+        "n": 7,
+        "rate": 0.5714285714285714,
+        "wilson95": [
+          0.2504583645276572,
+          0.8417801447485302
+        ]
+      },
+      "mean_quality": 0.5714285714285714,
+      "cost": null,
+      "known_cost": 0.0082545,
+      "cost_coverage": {
+        "count": 6,
+        "n": 7,
+        "rate": 0.8571428571428571,
+        "wilson95": [
+          0.4868721707256811,
+          0.9743203756552565
+        ]
+      },
+      "cost_per_success": null,
+      "efficient": {
+        "count": 0,
+        "n": 7,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.35433043506668743
+        ]
+      },
+      "capable": {
+        "count": 7,
+        "n": 7,
+        "rate": 1.0,
+        "wilson95": [
+          0.6456695649333126,
+          1
+        ]
+      },
+      "incorrect_efficient": {
+        "count": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": null
+      },
+      "unnecessary_capable": {
+        "count": 3,
+        "n": 7,
+        "rate": 0.42857142857142855,
+        "wilson95": [
+          0.15821985525146975,
+          0.7495416354723428
+        ]
+      },
+      "historical_selected_latency_ms": {
+        "mean_ms": 25181.671028565946,
+        "p50_ms": 19659.478100016713,
+        "p95_ms": 45141.51757000363,
+        "p99_ms": 47861.49879400501
+      }
+    },
+    "lowest_cost": {
+      "n": 7,
+      "success": {
+        "count": 4,
+        "n": 7,
+        "rate": 0.5714285714285714,
+        "wilson95": [
+          0.2504583645276572,
+          0.8417801447485302
+        ]
+      },
+      "mean_quality": 0.5714285714285714,
+      "cost": 0.0003173,
+      "known_cost": 0.0003173,
+      "cost_coverage": {
+        "count": 7,
+        "n": 7,
+        "rate": 1.0,
+        "wilson95": [
+          0.6456695649333126,
+          1
+        ]
+      },
+      "cost_per_success": 7.9325e-05,
+      "efficient": {
+        "count": 7,
+        "n": 7,
+        "rate": 1.0,
+        "wilson95": [
+          0.6456695649333126,
+          1
+        ]
+      },
+      "capable": {
+        "count": 0,
+        "n": 7,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.35433043506668743
+        ]
+      },
+      "incorrect_efficient": {
+        "count": 0,
+        "n": 7,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.35433043506668743
+        ]
+      },
+      "unnecessary_capable": {
+        "count": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": null
+      },
+      "historical_selected_latency_ms": {
+        "mean_ms": 3111.1532142967917,
+        "p50_ms": 2548.4751000185497,
+        "p95_ms": 7195.188640017293,
+        "p99_ms": 7906.1750080168695
+      }
+    },
+    "oracle": {
+      "n": 7,
+      "success": {
+        "count": 4,
+        "n": 7,
+        "rate": 0.5714285714285714,
+        "wilson95": [
+          0.2504583645276572,
+          0.8417801447485302
+        ]
+      },
+      "mean_quality": 0.5714285714285714,
+      "cost": null,
+      "known_cost": 3.6e-05,
+      "cost_coverage": {
+        "count": 3,
+        "n": 4,
+        "rate": 0.75,
+        "wilson95": [
+          0.30064184258240184,
+          0.9544127391902995
+        ]
+      },
+      "cost_per_success": null,
+      "efficient": {
+        "count": 3,
+        "n": 7,
+        "rate": 0.42857142857142855,
+        "wilson95": [
+          0.15821985525146975,
+          0.7495416354723428
+        ]
+      },
+      "capable": {
+        "count": 1,
+        "n": 7,
+        "rate": 0.14285714285714285,
+        "wilson95": [
+          0.02567962434474355,
+          0.5131278292743189
+        ]
+      },
+      "incorrect_efficient": {
+        "count": 0,
+        "n": 3,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "unnecessary_capable": {
+        "count": 0,
+        "n": 1,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.7934506856227626
+        ]
+      },
+      "historical_selected_latency_ms": {
+        "mean_ms": 6122.3528499976965,
+        "p50_ms": 4544.411850016331,
+        "p95_ms": 13648.090279972526,
+        "p99_ms": 14433.619975966283
+      }
+    },
+    "threshold": {
+      "n": 7,
+      "success": {
+        "count": 4,
+        "n": 7,
+        "rate": 0.5714285714285714,
+        "wilson95": [
+          0.2504583645276572,
+          0.8417801447485302
+        ]
+      },
+      "mean_quality": 0.5714285714285714,
+      "cost": 0.0067047,
+      "known_cost": 0.0067047,
+      "cost_coverage": {
+        "count": 7,
+        "n": 7,
+        "rate": 1.0,
+        "wilson95": [
+          0.6456695649333126,
+          1
+        ]
+      },
+      "cost_per_success": 0.001676175,
+      "efficient": {
+        "count": 3,
+        "n": 7,
+        "rate": 0.42857142857142855,
+        "wilson95": [
+          0.15821985525146975,
+          0.7495416354723428
+        ]
+      },
+      "capable": {
+        "count": 4,
+        "n": 7,
+        "rate": 0.5714285714285714,
+        "wilson95": [
+          0.2504583645276572,
+          0.8417801447485302
+        ]
+      },
+      "incorrect_efficient": {
+        "count": 0,
+        "n": 3,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "unnecessary_capable": {
+        "count": 1,
+        "n": 4,
+        "rate": 0.25,
+        "wilson95": [
+          0.04558726080970055,
+          0.6993581574175981
+        ]
+      },
+      "historical_selected_latency_ms": {
+        "mean_ms": 13879.24578572191,
+        "p50_ms": 14948.639200010803,
+        "p95_ms": 31943.610730004715,
+        "p99_ms": 36155.313346000614
+      }
+    },
+    "threshold_guard": {
+      "n": 7,
+      "success": {
+        "count": 4,
+        "n": 7,
+        "rate": 0.5714285714285714,
+        "wilson95": [
+          0.2504583645276572,
+          0.8417801447485302
+        ]
+      },
+      "mean_quality": 0.5714285714285714,
+      "cost": null,
+      "known_cost": 0.0082545,
+      "cost_coverage": {
+        "count": 6,
+        "n": 7,
+        "rate": 0.8571428571428571,
+        "wilson95": [
+          0.4868721707256811,
+          0.9743203756552565
+        ]
+      },
+      "cost_per_success": null,
+      "efficient": {
+        "count": 0,
+        "n": 7,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.35433043506668743
+        ]
+      },
+      "capable": {
+        "count": 7,
+        "n": 7,
+        "rate": 1.0,
+        "wilson95": [
+          0.6456695649333126,
+          1
+        ]
+      },
+      "incorrect_efficient": {
+        "count": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": null
+      },
+      "unnecessary_capable": {
+        "count": 3,
+        "n": 7,
+        "rate": 0.42857142857142855,
+        "wilson95": [
+          0.15821985525146975,
+          0.7495416354723428
+        ]
+      },
+      "historical_selected_latency_ms": {
+        "mean_ms": 25181.671028565946,
+        "p50_ms": 19659.478100016713,
+        "p95_ms": 45141.51757000363,
+        "p99_ms": 47861.49879400501
+      }
+    },
+    "combined_calibration": {
+      "n": 7,
+      "success": {
+        "count": 4,
+        "n": 7,
+        "rate": 0.5714285714285714,
+        "wilson95": [
+          0.2504583645276572,
+          0.8417801447485302
+        ]
+      },
+      "mean_quality": 0.5714285714285714,
+      "cost": 0.0067047,
+      "known_cost": 0.0067047,
+      "cost_coverage": {
+        "count": 7,
+        "n": 7,
+        "rate": 1.0,
+        "wilson95": [
+          0.6456695649333126,
+          1
+        ]
+      },
+      "cost_per_success": 0.001676175,
+      "efficient": {
+        "count": 3,
+        "n": 7,
+        "rate": 0.42857142857142855,
+        "wilson95": [
+          0.15821985525146975,
+          0.7495416354723428
+        ]
+      },
+      "capable": {
+        "count": 4,
+        "n": 7,
+        "rate": 0.5714285714285714,
+        "wilson95": [
+          0.2504583645276572,
+          0.8417801447485302
+        ]
+      },
+      "incorrect_efficient": {
+        "count": 0,
+        "n": 3,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "unnecessary_capable": {
+        "count": 1,
+        "n": 4,
+        "rate": 0.25,
+        "wilson95": [
+          0.04558726080970055,
+          0.6993581574175981
+        ]
+      },
+      "historical_selected_latency_ms": {
+        "mean_ms": 13879.24578572191,
+        "p50_ms": 14948.639200010803,
+        "p95_ms": 31943.610730004715,
+        "p99_ms": 36155.313346000614
+      }
+    }
+  },
+  "common_cost_subset": {
+    "always_capable": {
+      "n": 6,
+      "success": {
+        "count": 3,
+        "n": 6,
+        "rate": 0.5,
+        "wilson95": [
+          0.1876163064826506,
+          0.8123836935173494
+        ]
+      },
+      "mean_quality": 0.5,
+      "cost": 0.0082545,
+      "known_cost": 0.0082545,
+      "cost_coverage": {
+        "count": 6,
+        "n": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.6096657120978346,
+          1
+        ]
+      },
+      "cost_per_success": 0.0027515,
+      "efficient": {
+        "count": 0,
+        "n": 6,
+        "rate": 0.0,
+        "wilson95": [
+          2.7755575615628914e-17,
+          0.3903342879021653
+        ]
+      },
+      "capable": {
+        "count": 6,
+        "n": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.6096657120978346,
+          1
+        ]
+      },
+      "incorrect_efficient": {
+        "count": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": null
+      },
+      "unnecessary_capable": {
+        "count": 3,
+        "n": 6,
+        "rate": 0.5,
+        "wilson95": [
+          0.1876163064826506,
+          0.8123836935173494
+        ]
+      }
+    },
+    "always_efficient": {
+      "n": 6,
+      "success": {
+        "count": 3,
+        "n": 6,
+        "rate": 0.5,
+        "wilson95": [
+          0.1876163064826506,
+          0.8123836935173494
+        ]
+      },
+      "mean_quality": 0.5,
+      "cost": 0.0003073,
+      "known_cost": 0.0003073,
+      "cost_coverage": {
+        "count": 6,
+        "n": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.6096657120978346,
+          1
+        ]
+      },
+      "cost_per_success": 0.00010243333333333333,
+      "efficient": {
+        "count": 6,
+        "n": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.6096657120978346,
+          1
+        ]
+      },
+      "capable": {
+        "count": 0,
+        "n": 6,
+        "rate": 0.0,
+        "wilson95": [
+          2.7755575615628914e-17,
+          0.3903342879021653
+        ]
+      },
+      "incorrect_efficient": {
+        "count": 0,
+        "n": 6,
+        "rate": 0.0,
+        "wilson95": [
+          2.7755575615628914e-17,
+          0.3903342879021653
+        ]
+      },
+      "unnecessary_capable": {
+        "count": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": null
+      }
+    },
+    "switchyard": {
+      "n": 6,
+      "success": {
+        "count": 3,
+        "n": 6,
+        "rate": 0.5,
+        "wilson95": [
+          0.1876163064826506,
+          0.8123836935173494
+        ]
+      },
+      "mean_quality": 0.5,
+      "cost": 0.0082545,
+      "known_cost": 0.0082545,
+      "cost_coverage": {
+        "count": 6,
+        "n": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.6096657120978346,
+          1
+        ]
+      },
+      "cost_per_success": 0.0027515,
+      "efficient": {
+        "count": 0,
+        "n": 6,
+        "rate": 0.0,
+        "wilson95": [
+          2.7755575615628914e-17,
+          0.3903342879021653
+        ]
+      },
+      "capable": {
+        "count": 6,
+        "n": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.6096657120978346,
+          1
+        ]
+      },
+      "incorrect_efficient": {
+        "count": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": null
+      },
+      "unnecessary_capable": {
+        "count": 3,
+        "n": 6,
+        "rate": 0.5,
+        "wilson95": [
+          0.1876163064826506,
+          0.8123836935173494
+        ]
+      }
+    },
+    "lowest_cost": {
+      "n": 6,
+      "success": {
+        "count": 3,
+        "n": 6,
+        "rate": 0.5,
+        "wilson95": [
+          0.1876163064826506,
+          0.8123836935173494
+        ]
+      },
+      "mean_quality": 0.5,
+      "cost": 0.0003073,
+      "known_cost": 0.0003073,
+      "cost_coverage": {
+        "count": 6,
+        "n": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.6096657120978346,
+          1
+        ]
+      },
+      "cost_per_success": 0.00010243333333333333,
+      "efficient": {
+        "count": 6,
+        "n": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.6096657120978346,
+          1
+        ]
+      },
+      "capable": {
+        "count": 0,
+        "n": 6,
+        "rate": 0.0,
+        "wilson95": [
+          2.7755575615628914e-17,
+          0.3903342879021653
+        ]
+      },
+      "incorrect_efficient": {
+        "count": 0,
+        "n": 6,
+        "rate": 0.0,
+        "wilson95": [
+          2.7755575615628914e-17,
+          0.3903342879021653
+        ]
+      },
+      "unnecessary_capable": {
+        "count": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": null
+      }
+    },
+    "oracle": {
+      "n": 6,
+      "success": {
+        "count": 3,
+        "n": 6,
+        "rate": 0.5,
+        "wilson95": [
+          0.1876163064826506,
+          0.8123836935173494
+        ]
+      },
+      "mean_quality": 0.5,
+      "cost": 3.6e-05,
+      "known_cost": 3.6e-05,
+      "cost_coverage": {
+        "count": 3,
+        "n": 3,
+        "rate": 1.0,
+        "wilson95": [
+          0.4385029682449546,
+          1
+        ]
+      },
+      "cost_per_success": 1.2e-05,
+      "efficient": {
+        "count": 3,
+        "n": 6,
+        "rate": 0.5,
+        "wilson95": [
+          0.1876163064826506,
+          0.8123836935173494
+        ]
+      },
+      "capable": {
+        "count": 0,
+        "n": 6,
+        "rate": 0.0,
+        "wilson95": [
+          2.7755575615628914e-17,
+          0.3903342879021653
+        ]
+      },
+      "incorrect_efficient": {
+        "count": 0,
+        "n": 3,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "unnecessary_capable": {
+        "count": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": null
+      }
+    },
+    "threshold": {
+      "n": 6,
+      "success": {
+        "count": 3,
+        "n": 6,
+        "rate": 0.5,
+        "wilson95": [
+          0.1876163064826506,
+          0.8123836935173494
+        ]
+      },
+      "mean_quality": 0.5,
+      "cost": 0.0066947,
+      "known_cost": 0.0066947,
+      "cost_coverage": {
+        "count": 6,
+        "n": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.6096657120978346,
+          1
+        ]
+      },
+      "cost_per_success": 0.0022315666666666667,
+      "efficient": {
+        "count": 2,
+        "n": 6,
+        "rate": 0.3333333333333333,
+        "wilson95": [
+          0.09677141110578041,
+          0.700006684861608
+        ]
+      },
+      "capable": {
+        "count": 4,
+        "n": 6,
+        "rate": 0.6666666666666666,
+        "wilson95": [
+          0.299993315138392,
+          0.9032285888942195
+        ]
+      },
+      "incorrect_efficient": {
+        "count": 0,
+        "n": 2,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.6576197724933469
+        ]
+      },
+      "unnecessary_capable": {
+        "count": 1,
+        "n": 4,
+        "rate": 0.25,
+        "wilson95": [
+          0.04558726080970055,
+          0.6993581574175981
+        ]
+      }
+    },
+    "threshold_guard": {
+      "n": 6,
+      "success": {
+        "count": 3,
+        "n": 6,
+        "rate": 0.5,
+        "wilson95": [
+          0.1876163064826506,
+          0.8123836935173494
+        ]
+      },
+      "mean_quality": 0.5,
+      "cost": 0.0082545,
+      "known_cost": 0.0082545,
+      "cost_coverage": {
+        "count": 6,
+        "n": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.6096657120978346,
+          1
+        ]
+      },
+      "cost_per_success": 0.0027515,
+      "efficient": {
+        "count": 0,
+        "n": 6,
+        "rate": 0.0,
+        "wilson95": [
+          2.7755575615628914e-17,
+          0.3903342879021653
+        ]
+      },
+      "capable": {
+        "count": 6,
+        "n": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.6096657120978346,
+          1
+        ]
+      },
+      "incorrect_efficient": {
+        "count": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": null
+      },
+      "unnecessary_capable": {
+        "count": 3,
+        "n": 6,
+        "rate": 0.5,
+        "wilson95": [
+          0.1876163064826506,
+          0.8123836935173494
+        ]
+      }
+    },
+    "combined_calibration": {
+      "n": 6,
+      "success": {
+        "count": 3,
+        "n": 6,
+        "rate": 0.5,
+        "wilson95": [
+          0.1876163064826506,
+          0.8123836935173494
+        ]
+      },
+      "mean_quality": 0.5,
+      "cost": 0.0066947,
+      "known_cost": 0.0066947,
+      "cost_coverage": {
+        "count": 6,
+        "n": 6,
+        "rate": 1.0,
+        "wilson95": [
+          0.6096657120978346,
+          1
+        ]
+      },
+      "cost_per_success": 0.0022315666666666667,
+      "efficient": {
+        "count": 2,
+        "n": 6,
+        "rate": 0.3333333333333333,
+        "wilson95": [
+          0.09677141110578041,
+          0.700006684861608
+        ]
+      },
+      "capable": {
+        "count": 4,
+        "n": 6,
+        "rate": 0.6666666666666666,
+        "wilson95": [
+          0.299993315138392,
+          0.9032285888942195
+        ]
+      },
+      "incorrect_efficient": {
+        "count": 0,
+        "n": 2,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.6576197724933469
+        ]
+      },
+      "unnecessary_capable": {
+        "count": 1,
+        "n": 4,
+        "rate": 0.25,
+        "wilson95": [
+          0.04558726080970055,
+          0.6993581574175981
+        ]
+      }
+    }
+  }
+}

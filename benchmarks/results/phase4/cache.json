@@ -1,0 +1,1897 @@
+{
+  "environment": {
+    "utc": "2026-12-14T18:33:12.142592+00:00",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 16,
+    "physical_cpus": 10,
+    "system_ram_bytes": 16849256448,
+    "python": "3.13.5",
+    "onnxruntime": "1.32.0",
+    "execution_provider": "CPUExecutionProvider",
+    "horizon": {
+      "revision": "d68e6d89698de9bd91c1dadc49d16479024b7213",
+      "artifact_sha256": {
+        "config.json": "9dcc63e7feee779caf79932f9e400b22aab11dcbd4d173453071a139b2603a62",
+        "tokenizer.json": "ac6fc8196d1db9ef82e68f6088e8d77d711b8c6f07589cec7d9d59c4adfc9a1e",
+        "model_quantized.onnx": "0866ce86f352b1a1149049e87511aa68b1cb87958a3a4fa5ef5f63536d94ffa0"
+      }
+    },
+    "tamarillo": {
+      "revision": "1a6c1f8b5bafee6516dff9408c8616291c91deb5",
+      "artifact_sha256": {
+        "config.json": "67ef0834c3089c9d0ecbc3a3108c524a095ee83c9d593f7cd8d4cbf4a62b0af2",
+        "tokenizer.json": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+        "model_quantized.onnx": "a3147a6cd8f15b25944d5bf7de7006708205bd51208e0961e38cb02e1e08a3f8"
+      }
+    },
+    "seed": 20261208
+  },
+  "external_inference_calls": 0,
+  "turns": {
+    "5": {
+      "disabled": {
+        "cold": {
+          "requests": 1,
+          "latency": {
+            "mean_ms": 289.678900007857,
+            "p50_ms": 289.678900007857,
+            "p95_ms": 289.678900007857,
+            "p99_ms": 289.678900007857
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0
+          },
+          "cpu_percent_one_core": 16.178465297074,
+          "detector_calls": 9,
+          "onnx_calls": {
+            "horizon": 9,
+            "tamarillo": 1
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "classifier_calls_total": 1,
+            "classifier_wall_microseconds_total": 43734
+          }
+        },
+        "warm_exact": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 295.6947599945124,
+            "p50_ms": 294.88669999409467,
+            "p95_ms": 306.602239998756,
+            "p99_ms": 308.84404800250195
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0
+          },
+          "cpu_percent_one_core": 7.396684797417051,
+          "detector_calls": 45,
+          "onnx_calls": {
+            "horizon": 45,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 246625
+          }
+        },
+        "warm_changed": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 294.65220000129193,
+            "p50_ms": 299.3115999852307,
+            "p95_ms": 331.77518001175486,
+            "p99_ms": 336.0538360092323
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0
+          },
+          "cpu_percent_one_core": 1.0604504970056674,
+          "detector_calls": 45,
+          "onnx_calls": {
+            "horizon": 45,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 226146
+          }
+        }
+      },
+      "detection": {
+        "cold": {
+          "requests": 1,
+          "latency": {
+            "mean_ms": 273.78139999927953,
+            "p50_ms": 273.78139999927953,
+            "p95_ms": 273.78139999927953,
+            "p99_ms": 273.78139999927953
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.12070004595443606,
+            "p50_ms": 0.12070004595443606,
+            "p95_ms": 0.12070004595443606,
+            "p99_ms": 0.12070004595443606
+          },
+          "cpu_percent_one_core": 5.706107525625291,
+          "detector_calls": 9,
+          "onnx_calls": {
+            "horizon": 9,
+            "tamarillo": 1
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "detection_cache_misses_total": 9,
+            "classifier_calls_total": 1,
+            "classifier_wall_microseconds_total": 58415
+          }
+        },
+        "warm_exact": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 45.77569999964908,
+            "p50_ms": 43.93719998188317,
+            "p95_ms": 52.39677999052219,
+            "p99_ms": 53.411595987854525
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.0421999953687191,
+            "p50_ms": 0.028499984182417393,
+            "p95_ms": 0.06554000428877771,
+            "p99_ms": 0.06566800526343286
+          },
+          "cpu_percent_one_core": 6.820645186611668,
+          "detector_calls": 0,
+          "onnx_calls": {
+            "horizon": 0,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 1.0,
+              "misses": 0.0,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "detection_cache_hits_total": 45,
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 225849
+          }
+        },
+        "warm_changed": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 43.94844000344165,
+            "p50_ms": 44.32990000350401,
+            "p95_ms": 45.43402001145296,
+            "p99_ms": 45.43568401481025
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.02710003755055368,
+            "p50_ms": 0.026299996534362435,
+            "p95_ms": 0.02890007453970611,
+            "p99_ms": 0.029060099041089416
+          },
+          "cpu_percent_one_core": 7.104287761888372,
+          "detector_calls": 5,
+          "onnx_calls": {
+            "horizon": 5,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 0.8888888888888888,
+              "misses": 0.1111111111111111,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "detection_cache_hits_total": 40,
+            "detection_cache_misses_total": 5,
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 217634
+          }
+        }
+      },
+      "complexity": {
+        "cold": {
+          "requests": 1,
+          "latency": {
+            "mean_ms": 300.5217000027187,
+            "p50_ms": 300.5217000027187,
+            "p95_ms": 300.5217000027187,
+            "p99_ms": 300.5217000027187
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.007399998139590025,
+            "p50_ms": 0.007399998139590025,
+            "p95_ms": 0.007399998139590025,
+            "p99_ms": 0.007399998139590025
+          },
+          "cpu_percent_one_core": 5.198438971162321,
+          "detector_calls": 9,
+          "onnx_calls": {
+            "horizon": 9,
+            "tamarillo": 1
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "complexity_cache_misses_total": 1,
+            "classifier_calls_total": 1,
+            "classifier_wall_microseconds_total": 43036
+          }
+        },
+        "warm_exact": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 270.0905199977569,
+            "p50_ms": 266.8563000042923,
+            "p95_ms": 285.3532800101675,
+            "p99_ms": 287.3411360173486
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.012619997141882777,
+            "p50_ms": 0.010899995686486363,
+            "p95_ms": 0.015680002979934216,
+            "p99_ms": 0.01577600371092558
+          },
+          "cpu_percent_one_core": 3.470324340372481,
+          "detector_calls": 45,
+          "onnx_calls": {
+            "horizon": 45,
+            "tamarillo": 0
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": 1.0,
+              "misses": 0.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "complexity_cache_hits_total": 5,
+            "classifier_wall_microseconds_total": 281
+          }
+        },
+        "warm_changed": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 255.5615800083615,
+            "p50_ms": 254.49630001094192,
+            "p95_ms": 258.8685400085524,
+            "p99_ms": 259.0212280070409
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.01243999577127397,
+            "p50_ms": 0.013100012438371778,
+            "p95_ms": 0.014299992471933365,
+            "p99_ms": 0.014379993081092834
+          },
+          "cpu_percent_one_core": 3.6679373835622244,
+          "detector_calls": 45,
+          "onnx_calls": {
+            "horizon": 45,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "complexity_cache_misses_total": 5,
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 210018
+          }
+        }
+      },
+      "both": {
+        "cold": {
+          "requests": 1,
+          "latency": {
+            "mean_ms": 279.0318999905139,
+            "p50_ms": 279.0318999905139,
+            "p95_ms": 279.0318999905139,
+            "p99_ms": 279.0318999905139
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.09859999408945441,
+            "p50_ms": 0.09859999408945441,
+            "p95_ms": 0.09859999408945441,
+            "p99_ms": 0.09859999408945441
+          },
+          "cpu_percent_one_core": 5.599027900861325,
+          "detector_calls": 9,
+          "onnx_calls": {
+            "horizon": 9,
+            "tamarillo": 1
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "detection_cache_misses_total": 9,
+            "complexity_cache_misses_total": 1,
+            "classifier_calls_total": 1,
+            "classifier_wall_microseconds_total": 47162
+          }
+        },
+        "warm_exact": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 0.35391999990679324,
+            "p50_ms": 0.3305000136606395,
+            "p95_ms": 0.4186399979516864,
+            "p99_ms": 0.43180799577385187
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.02557995030656457,
+            "p50_ms": 0.023499975213781,
+            "p95_ms": 0.031879928428679705,
+            "p99_ms": 0.03325593424960971
+          },
+          "cpu_percent_one_core": 0.0,
+          "detector_calls": 0,
+          "onnx_calls": {
+            "horizon": 0,
+            "tamarillo": 0
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 1.0,
+              "misses": 0.0,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": 1.0,
+              "misses": 0.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "detection_cache_hits_total": 45,
+            "complexity_cache_hits_total": 5,
+            "classifier_wall_microseconds_total": 121
+          }
+        },
+        "warm_changed": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 49.66267999843694,
+            "p50_ms": 50.161899998784065,
+            "p95_ms": 51.76788001554087,
+            "p99_ms": 52.04749601660296
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.03420002176426351,
+            "p50_ms": 0.03179998020641506,
+            "p95_ms": 0.04353998228907585,
+            "p99_ms": 0.044387965463101864
+          },
+          "cpu_percent_one_core": 12.57504282457733,
+          "detector_calls": 5,
+          "onnx_calls": {
+            "horizon": 5,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 0.8888888888888888,
+              "misses": 0.1111111111111111,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "detection_cache_hits_total": 40,
+            "detection_cache_misses_total": 5,
+            "complexity_cache_misses_total": 5,
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 246521
+          }
+        }
+      }
+    },
+    "10": {
+      "disabled": {
+        "cold": {
+          "requests": 1,
+          "latency": {
+            "mean_ms": 672.6071999873966,
+            "p50_ms": 672.6071999873966,
+            "p95_ms": 672.6071999873966,
+            "p99_ms": 672.6071999873966
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0
+          },
+          "cpu_percent_one_core": 0.0,
+          "detector_calls": 19,
+          "onnx_calls": {
+            "horizon": 19,
+            "tamarillo": 1
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "classifier_calls_total": 1,
+            "classifier_wall_microseconds_total": 104741
+          }
+        },
+        "warm_exact": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 675.981600000523,
+            "p50_ms": 646.4684999955352,
+            "p95_ms": 755.5639800033532,
+            "p99_ms": 761.2435160041787
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0
+          },
+          "cpu_percent_one_core": 7.858532277336727,
+          "detector_calls": 95,
+          "onnx_calls": {
+            "horizon": 95,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 566715
+          }
+        },
+        "warm_changed": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 748.4277199895587,
+            "p50_ms": 745.3129999921657,
+            "p95_ms": 815.6533200002741,
+            "p99_ms": 825.4808239999693
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0
+          },
+          "cpu_percent_one_core": 5.845234230206087,
+          "detector_calls": 95,
+          "onnx_calls": {
+            "horizon": 95,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 659715
+          }
+        }
+      },
+      "detection": {
+        "cold": {
+          "requests": 1,
+          "latency": {
+            "mean_ms": 584.141900006216,
+            "p50_ms": 584.141900006216,
+            "p95_ms": 584.141900006216,
+            "p99_ms": 584.141900006216
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.20009995205327868,
+            "p50_ms": 0.20009995205327868,
+            "p95_ms": 0.20009995205327868,
+            "p99_ms": 0.20009995205327868
+          },
+          "cpu_percent_one_core": 5.3494024248072725,
+          "detector_calls": 19,
+          "onnx_calls": {
+            "horizon": 19,
+            "tamarillo": 1
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "detection_cache_misses_total": 19,
+            "classifier_calls_total": 1,
+            "classifier_wall_microseconds_total": 86895
+          }
+        },
+        "warm_exact": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 91.91626000101678,
+            "p50_ms": 89.80859999428503,
+            "p95_ms": 100.36416000220925,
+            "p99_ms": 102.33219200279564
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.06837995024397969,
+            "p50_ms": 0.0682999670971185,
+            "p95_ms": 0.10057998588308692,
+            "p99_ms": 0.10635597864165902
+          },
+          "cpu_percent_one_core": 3.3982010956575333,
+          "detector_calls": 0,
+          "onnx_calls": {
+            "horizon": 0,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 1.0,
+              "misses": 0.0,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "detection_cache_hits_total": 95,
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 454217
+          }
+        },
+        "warm_changed": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 82.17063999618404,
+            "p50_ms": 75.34589999704622,
+            "p95_ms": 98.27644000179134,
+            "p99_ms": 100.15400800737552
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.046600005589425564,
+            "p50_ms": 0.04370001261122525,
+            "p95_ms": 0.05582004087045789,
+            "p99_ms": 0.056124047841876745
+          },
+          "cpu_percent_one_core": 22.80758861362024,
+          "detector_calls": 5,
+          "onnx_calls": {
+            "horizon": 5,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 0.9473684210526315,
+              "misses": 0.05263157894736842,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "detection_cache_hits_total": 90,
+            "detection_cache_misses_total": 5,
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 408605
+          }
+        }
+      },
+      "complexity": {
+        "cold": {
+          "requests": 1,
+          "latency": {
+            "mean_ms": 548.2610999897588,
+            "p50_ms": 548.2610999897588,
+            "p95_ms": 548.2610999897588,
+            "p99_ms": 548.2610999897588
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.006500020390376449,
+            "p50_ms": 0.006500020390376449,
+            "p95_ms": 0.006500020390376449,
+            "p99_ms": 0.006500020390376449
+          },
+          "cpu_percent_one_core": 8.549147246543297,
+          "detector_calls": 19,
+          "onnx_calls": {
+            "horizon": 19,
+            "tamarillo": 1
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "complexity_cache_misses_total": 1,
+            "classifier_calls_total": 1,
+            "classifier_wall_microseconds_total": 83599
+          }
+        },
+        "warm_exact": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 522.2246400080621,
+            "p50_ms": 522.6566000201274,
+            "p95_ms": 532.5002999976277,
+            "p99_ms": 533.3370999945328
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.010120007209479809,
+            "p50_ms": 0.010199990356341004,
+            "p95_ms": 0.010460021439939737,
+            "p99_ms": 0.010492021683603525
+          },
+          "cpu_percent_one_core": 5.983678669089901,
+          "detector_calls": 95,
+          "onnx_calls": {
+            "horizon": 95,
+            "tamarillo": 0
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": 1.0,
+              "misses": 0.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "complexity_cache_hits_total": 5,
+            "classifier_wall_microseconds_total": 245
+          }
+        },
+        "warm_changed": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 530.672739999136,
+            "p50_ms": 501.7074999923352,
+            "p95_ms": 589.4612399977632,
+            "p99_ms": 589.7975279972889
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.010579999070614576,
+            "p50_ms": 0.009000010322779417,
+            "p95_ms": 0.014680001186206937,
+            "p99_ms": 0.015416002133861184
+          },
+          "cpu_percent_one_core": 27.086506065855104,
+          "detector_calls": 95,
+          "onnx_calls": {
+            "horizon": 95,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "complexity_cache_misses_total": 5,
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 421285
+          }
+        }
+      },
+      "both": {
+        "cold": {
+          "requests": 1,
+          "latency": {
+            "mean_ms": 581.0181999986526,
+            "p50_ms": 581.0181999986526,
+            "p95_ms": 581.0181999986526,
+            "p99_ms": 581.0181999986526
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.18400003318674862,
+            "p50_ms": 0.18400003318674862,
+            "p95_ms": 0.18400003318674862,
+            "p99_ms": 0.18400003318674862
+          },
+          "cpu_percent_one_core": 34.95685742902245,
+          "detector_calls": 19,
+          "onnx_calls": {
+            "horizon": 19,
+            "tamarillo": 1
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "detection_cache_misses_total": 19,
+            "complexity_cache_misses_total": 1,
+            "classifier_calls_total": 1,
+            "classifier_wall_microseconds_total": 115924
+          }
+        },
+        "warm_exact": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 0.5724200047552586,
+            "p50_ms": 0.5858000076841563,
+            "p95_ms": 0.6182200042530894,
+            "p99_ms": 0.6229240074753761
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.046220014337450266,
+            "p50_ms": 0.04809998790733516,
+            "p95_ms": 0.050499977078288794,
+            "p99_ms": 0.05089998012408614
+          },
+          "cpu_percent_one_core": 0.0,
+          "detector_calls": 0,
+          "onnx_calls": {
+            "horizon": 0,
+            "tamarillo": 0
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 1.0,
+              "misses": 0.0,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": 1.0,
+              "misses": 0.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "detection_cache_hits_total": 95,
+            "complexity_cache_hits_total": 5,
+            "classifier_wall_microseconds_total": 144
+          }
+        },
+        "warm_changed": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 91.78078000550158,
+            "p50_ms": 92.72059999057092,
+            "p95_ms": 97.50468001002446,
+            "p99_ms": 97.94533601263538
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.06481999298557639,
+            "p50_ms": 0.04929996794089675,
+            "p95_ms": 0.10263998410664499,
+            "p99_ms": 0.10796798742376268
+          },
+          "cpu_percent_one_core": 27.226246625551397,
+          "detector_calls": 5,
+          "onnx_calls": {
+            "horizon": 5,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 0.9473684210526315,
+              "misses": 0.05263157894736842,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "detection_cache_hits_total": 90,
+            "detection_cache_misses_total": 5,
+            "complexity_cache_misses_total": 5,
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 456204
+          }
+        }
+      }
+    },
+    "20": {
+      "disabled": {
+        "cold": {
+          "requests": 1,
+          "latency": {
+            "mean_ms": 1395.9165000123903,
+            "p50_ms": 1395.9165000123903,
+            "p95_ms": 1395.9165000123903,
+            "p99_ms": 1395.9165000123903
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0
+          },
+          "cpu_percent_one_core": 16.789501946106462,
+          "detector_calls": 39,
+          "onnx_calls": {
+            "horizon": 39,
+            "tamarillo": 1
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "classifier_calls_total": 1,
+            "classifier_wall_microseconds_total": 245704
+          }
+        },
+        "warm_exact": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 1311.4425000094343,
+            "p50_ms": 1309.7111000097357,
+            "p95_ms": 1496.2836600083392,
+            "p99_ms": 1506.2720920087304
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0
+          },
+          "cpu_percent_one_core": 16.441371020226832,
+          "detector_calls": 195,
+          "onnx_calls": {
+            "horizon": 195,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 1130013
+          }
+        },
+        "warm_changed": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 1483.4223599988036,
+            "p50_ms": 1501.9180999952368,
+            "p95_ms": 1609.1395200055558,
+            "p99_ms": 1613.4998240100686
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0
+          },
+          "cpu_percent_one_core": 12.428451385498303,
+          "detector_calls": 195,
+          "onnx_calls": {
+            "horizon": 195,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 1363563
+          }
+        }
+      },
+      "detection": {
+        "cold": {
+          "requests": 1,
+          "latency": {
+            "mean_ms": 1488.6779999942519,
+            "p50_ms": 1488.6779999942519,
+            "p95_ms": 1488.6779999942519,
+            "p99_ms": 1488.6779999942519
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.434600020525977,
+            "p50_ms": 0.434600020525977,
+            "p95_ms": 0.434600020525977,
+            "p99_ms": 0.434600020525977
+          },
+          "cpu_percent_one_core": 19.941608953769787,
+          "detector_calls": 39,
+          "onnx_calls": {
+            "horizon": 39,
+            "tamarillo": 1
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "detection_cache_misses_total": 39,
+            "classifier_calls_total": 1,
+            "classifier_wall_microseconds_total": 217853
+          }
+        },
+        "warm_exact": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 263.6546600086149,
+            "p50_ms": 266.78530001663603,
+            "p95_ms": 273.05216001695953,
+            "p99_ms": 273.9741120196413
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.1425800728611648,
+            "p50_ms": 0.15490007353946567,
+            "p95_ms": 0.1948200457263738,
+            "p99_ms": 0.20040402770973742
+          },
+          "cpu_percent_one_core": 11.850408033242955,
+          "detector_calls": 0,
+          "onnx_calls": {
+            "horizon": 0,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 1.0,
+              "misses": 0.0,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "detection_cache_hits_total": 195,
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 1309811
+          }
+        },
+        "warm_changed": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 247.89236000506207,
+            "p50_ms": 247.77839999296702,
+            "p95_ms": 272.27344001294114,
+            "p99_ms": 274.27332801395096
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.11685999925248325,
+            "p50_ms": 0.10690008639357984,
+            "p95_ms": 0.15286000561900437,
+            "p99_ms": 0.16009203274734318
+          },
+          "cpu_percent_one_core": 18.905486281686652,
+          "detector_calls": 5,
+          "onnx_calls": {
+            "horizon": 5,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 0.9743589743589743,
+              "misses": 0.02564102564102564,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "detection_cache_hits_total": 190,
+            "detection_cache_misses_total": 5,
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 1234801
+          }
+        }
+      },
+      "complexity": {
+        "cold": {
+          "requests": 1,
+          "latency": {
+            "mean_ms": 1330.3959999757353,
+            "p50_ms": 1330.3959999757353,
+            "p95_ms": 1330.3959999757353,
+            "p99_ms": 1330.3959999757353
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.007700000423938036,
+            "p50_ms": 0.007700000423938036,
+            "p95_ms": 0.007700000423938036,
+            "p99_ms": 0.007700000423938036
+          },
+          "cpu_percent_one_core": 23.488349929039686,
+          "detector_calls": 39,
+          "onnx_calls": {
+            "horizon": 39,
+            "tamarillo": 1
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "complexity_cache_misses_total": 1,
+            "classifier_calls_total": 1,
+            "classifier_wall_microseconds_total": 209907
+          }
+        },
+        "warm_exact": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 1253.5792600014247,
+            "p50_ms": 1179.8405000008643,
+            "p95_ms": 1456.6908399923705,
+            "p99_ms": 1480.9867279906757
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.01267999759875238,
+            "p50_ms": 0.011299998732283711,
+            "p95_ms": 0.016160006634891033,
+            "p99_ms": 0.01643200870603323
+          },
+          "cpu_percent_one_core": 18.44658694828533,
+          "detector_calls": 195,
+          "onnx_calls": {
+            "horizon": 195,
+            "tamarillo": 0
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": 1.0,
+              "misses": 0.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "complexity_cache_hits_total": 5,
+            "classifier_wall_microseconds_total": 300
+          }
+        },
+        "warm_changed": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 1100.00960000325,
+            "p50_ms": 1089.4502000010107,
+            "p95_ms": 1154.9709400045685,
+            "p99_ms": 1159.1197080048732
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.011000002268701792,
+            "p50_ms": 0.010499992640689015,
+            "p95_ms": 0.014259997988119721,
+            "p99_ms": 0.014771997230127454
+          },
+          "cpu_percent_one_core": 13.351741085197594,
+          "detector_calls": 195,
+          "onnx_calls": {
+            "horizon": 195,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "complexity_cache_misses_total": 5,
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 892260
+          }
+        }
+      },
+      "both": {
+        "cold": {
+          "requests": 1,
+          "latency": {
+            "mean_ms": 1178.8056000077631,
+            "p50_ms": 1178.8056000077631,
+            "p95_ms": 1178.8056000077631,
+            "p99_ms": 1178.8056000077631
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.36830001045018435,
+            "p50_ms": 0.36830001045018435,
+            "p95_ms": 0.36830001045018435,
+            "p99_ms": 0.36830001045018435
+          },
+          "cpu_percent_one_core": 15.905514963611195,
+          "detector_calls": 39,
+          "onnx_calls": {
+            "horizon": 39,
+            "tamarillo": 1
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "detection_cache_misses_total": 39,
+            "complexity_cache_misses_total": 1,
+            "classifier_calls_total": 1,
+            "classifier_wall_microseconds_total": 189807
+          }
+        },
+        "warm_exact": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 0.9488000068813562,
+            "p50_ms": 0.9043000172823668,
+            "p95_ms": 1.2744400126393884,
+            "p99_ms": 1.289768012939021
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.07938002818264067,
+            "p50_ms": 0.06440002471208572,
+            "p95_ms": 0.11363998637534678,
+            "p99_ms": 0.11808797833509743
+          },
+          "cpu_percent_one_core": 0.0,
+          "detector_calls": 0,
+          "onnx_calls": {
+            "horizon": 0,
+            "tamarillo": 0
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 1.0,
+              "misses": 0.0,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": 1.0,
+              "misses": 0.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "detection_cache_hits_total": 195,
+            "complexity_cache_hits_total": 5,
+            "classifier_wall_microseconds_total": 162
+          }
+        },
+        "warm_changed": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 179.92781999637373,
+            "p50_ms": 180.57470000348985,
+            "p95_ms": 194.05767999705859,
+            "p99_ms": 195.52617599838413
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.06965998327359557,
+            "p50_ms": 0.062400009483098984,
+            "p95_ms": 0.09212000877596438,
+            "p99_ms": 0.09802400250919163
+          },
+          "cpu_percent_one_core": 39.9390936469367,
+          "detector_calls": 5,
+          "onnx_calls": {
+            "horizon": 5,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 0.9743589743589743,
+              "misses": 0.02564102564102564,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "detection_cache_hits_total": 190,
+            "detection_cache_misses_total": 5,
+            "complexity_cache_misses_total": 5,
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 897006
+          }
+        }
+      }
+    },
+    "50": {
+      "disabled": {
+        "cold": {
+          "requests": 1,
+          "latency": {
+            "mean_ms": 3007.275599986315,
+            "p50_ms": 3007.275599986315,
+            "p95_ms": 3007.275599986315,
+            "p99_ms": 3007.275599986315
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0
+          },
+          "cpu_percent_one_core": 21.82167219745658,
+          "detector_calls": 99,
+          "onnx_calls": {
+            "horizon": 99,
+            "tamarillo": 1
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "classifier_calls_total": 1,
+            "classifier_wall_microseconds_total": 684170
+          }
+        },
+        "warm_exact": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 3136.835860001156,
+            "p50_ms": 3126.8960000015795,
+            "p95_ms": 3249.6270000061486,
+            "p99_ms": 3261.9704400061164
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0
+          },
+          "cpu_percent_one_core": 21.02002502667624,
+          "detector_calls": 495,
+          "onnx_calls": {
+            "horizon": 495,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 3806218
+          }
+        },
+        "warm_changed": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 3008.0836799985263,
+            "p50_ms": 3026.5706999925897,
+            "p95_ms": 3325.4826200020034,
+            "p99_ms": 3354.3426840018947
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0,
+            "p50_ms": 0.0,
+            "p95_ms": 0.0,
+            "p99_ms": 0.0
+          },
+          "cpu_percent_one_core": 24.724617460026916,
+          "detector_calls": 495,
+          "onnx_calls": {
+            "horizon": 495,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 3465930
+          }
+        }
+      },
+      "detection": {
+        "cold": {
+          "requests": 1,
+          "latency": {
+            "mean_ms": 2596.5491000097245,
+            "p50_ms": 2596.5491000097245,
+            "p95_ms": 2596.5491000097245,
+            "p99_ms": 2596.5491000097245
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.8026998257264495,
+            "p50_ms": 0.8026998257264495,
+            "p95_ms": 0.8026998257264495,
+            "p99_ms": 0.8026998257264495
+          },
+          "cpu_percent_one_core": 28.88393069489661,
+          "detector_calls": 99,
+          "onnx_calls": {
+            "horizon": 99,
+            "tamarillo": 1
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "detection_cache_misses_total": 99,
+            "classifier_calls_total": 1,
+            "classifier_wall_microseconds_total": 649321
+          }
+        },
+        "warm_exact": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 443.28937999671325,
+            "p50_ms": 431.37879998539574,
+            "p95_ms": 478.41375998687,
+            "p99_ms": 486.0853119799867
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.1361999602522701,
+            "p50_ms": 0.1325999037362635,
+            "p95_ms": 0.15946000930853188,
+            "p99_ms": 0.16341202543117106
+          },
+          "cpu_percent_one_core": 35.94982331763709,
+          "detector_calls": 0,
+          "onnx_calls": {
+            "horizon": 0,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 1.0,
+              "misses": 0.0,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "detection_cache_hits_total": 495,
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 2209137
+          }
+        },
+        "warm_changed": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 423.81378000136465,
+            "p50_ms": 426.2363000016194,
+            "p95_ms": 428.9257199910935,
+            "p99_ms": 429.2064239864703
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.12161997146904469,
+            "p50_ms": 0.1209999609272927,
+            "p95_ms": 0.12657992774620652,
+            "p99_ms": 0.12667591916397214
+          },
+          "cpu_percent_one_core": 54.55948611871626,
+          "detector_calls": 5,
+          "onnx_calls": {
+            "horizon": 5,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 0.98989898989899,
+              "misses": 0.010101010101010102,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            }
+          },
+          "counters": {
+            "detection_cache_hits_total": 490,
+            "detection_cache_misses_total": 5,
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 2114785
+          }
+        }
+      },
+      "complexity": {
+        "cold": {
+          "requests": 1,
+          "latency": {
+            "mean_ms": 2187.0754999981727,
+            "p50_ms": 2187.0754999981727,
+            "p95_ms": 2187.0754999981727,
+            "p99_ms": 2187.0754999981727
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.0052000104915350676,
+            "p50_ms": 0.0052000104915350676,
+            "p95_ms": 0.0052000104915350676,
+            "p99_ms": 0.0052000104915350676
+          },
+          "cpu_percent_one_core": 44.293532220713686,
+          "detector_calls": 99,
+          "onnx_calls": {
+            "horizon": 99,
+            "tamarillo": 1
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "complexity_cache_misses_total": 1,
+            "classifier_calls_total": 1,
+            "classifier_wall_microseconds_total": 482218
+          }
+        },
+        "warm_exact": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 2076.6094600141514,
+            "p50_ms": 2076.011200028006,
+            "p95_ms": 2107.8655600140337,
+            "p99_ms": 2111.0746320162434
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.00757999368943274,
+            "p50_ms": 0.007399998139590025,
+            "p95_ms": 0.008099980186671019,
+            "p99_ms": 0.008179976139217615
+          },
+          "cpu_percent_one_core": 29.64524538272002,
+          "detector_calls": 495,
+          "onnx_calls": {
+            "horizon": 495,
+            "tamarillo": 0
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": 1.0,
+              "misses": 0.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "complexity_cache_hits_total": 5,
+            "classifier_wall_microseconds_total": 192
+          }
+        },
+        "warm_changed": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 2136.6276999993715,
+            "p50_ms": 2117.602300015278,
+            "p95_ms": 2186.051259987289,
+            "p99_ms": 2189.245051984908
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.006780005060136318,
+            "p50_ms": 0.00689999433234334,
+            "p95_ms": 0.006900017615407705,
+            "p99_ms": 0.006900022272020578
+          },
+          "cpu_percent_one_core": 35.24779000982665,
+          "detector_calls": 495,
+          "onnx_calls": {
+            "horizon": 495,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": null,
+              "misses": null,
+              "evictions": null
+            },
+            "complexity_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "complexity_cache_misses_total": 5,
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 2219428
+          }
+        }
+      },
+      "both": {
+        "cold": {
+          "requests": 1,
+          "latency": {
+            "mean_ms": 2257.638400013093,
+            "p50_ms": 2257.638400013093,
+            "p95_ms": 2257.638400013093,
+            "p99_ms": 2257.638400013093
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.629699818091467,
+            "p50_ms": 0.629699818091467,
+            "p95_ms": 0.629699818091467,
+            "p99_ms": 0.629699818091467
+          },
+          "cpu_percent_one_core": 34.60416817989416,
+          "detector_calls": 99,
+          "onnx_calls": {
+            "horizon": 99,
+            "tamarillo": 1
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "detection_cache_misses_total": 99,
+            "complexity_cache_misses_total": 1,
+            "classifier_calls_total": 1,
+            "classifier_wall_microseconds_total": 481023
+          }
+        },
+        "warm_exact": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 1.3335599971469492,
+            "p50_ms": 1.1962999997194856,
+            "p95_ms": 1.8318000074941665,
+            "p99_ms": 1.9453200104180723
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.12640004279091954,
+            "p50_ms": 0.10679999832063913,
+            "p95_ms": 0.16001994372345507,
+            "p99_ms": 0.16048391931690276
+          },
+          "cpu_percent_one_core": 230.93408296817296,
+          "detector_calls": 0,
+          "onnx_calls": {
+            "horizon": 0,
+            "tamarillo": 0
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 1.0,
+              "misses": 0.0,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": 1.0,
+              "misses": 0.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "detection_cache_hits_total": 495,
+            "complexity_cache_hits_total": 5,
+            "classifier_wall_microseconds_total": 136
+          }
+        },
+        "warm_changed": {
+          "requests": 5,
+          "latency": {
+            "mean_ms": 463.6206599941943,
+            "p50_ms": 443.1701999856159,
+            "p95_ms": 521.4005800022278,
+            "p99_ms": 526.3209960062522
+          },
+          "lookup_ms_per_request": {
+            "mean_ms": 0.13193998602218926,
+            "p50_ms": 0.12320003588683903,
+            "p95_ms": 0.16490000416524708,
+            "p99_ms": 0.16842003096826375
+          },
+          "cpu_percent_one_core": 31.677511608581828,
+          "detector_calls": 5,
+          "onnx_calls": {
+            "horizon": 5,
+            "tamarillo": 5
+          },
+          "cache_event_rates": {
+            "detection_cache": {
+              "hits": 0.98989898989899,
+              "misses": 0.010101010101010102,
+              "evictions": 0.0
+            },
+            "complexity_cache": {
+              "hits": 0.0,
+              "misses": 1.0,
+              "evictions": 0.0
+            }
+          },
+          "counters": {
+            "detection_cache_hits_total": 490,
+            "detection_cache_misses_total": 5,
+            "complexity_cache_misses_total": 5,
+            "classifier_calls_total": 5,
+            "classifier_wall_microseconds_total": 2313748
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "historical": {
+    "rows": 517,
+    "sha256": "22678abc2d122c75ed0bb87a25e3c73c6efc8f0492bbd62040c8aea8b1d6067a"
+  },
+  "fresh": {
+    "rows": 261,
+    "sha256": "f994ca36169c107ea7ada4934a5f36e25b7a070398e9ad62a6b10359345255aa"
+  }
+}

@@ -82,8 +82,8 @@ def visible(frame):
     )
 
 
-async def sample(app, protocol, stream, timings):
-    path, headers, payload = request(protocol, stream)
+async def sample(app, protocol, stream, timings, *, wire=None, strict_stream=True):
+    path, headers, payload = wire if wire is not None else request(protocol, stream)
     body = json.dumps(payload).encode()
     scope = {
         "type": "http",
@@ -137,8 +137,11 @@ async def sample(app, protocol, stream, timings):
     stages["end_to_end_ms"] = (time.perf_counter() - started) * 1000
     if stream and status == 200:
         if first is None or b"error" in b"".join(response):
-            raise RuntimeError("Expected a complete mock stream")
-        stages["first_content_ms"] = first
+            if strict_stream:
+                raise RuntimeError("Expected a complete mock stream")
+            stages["incomplete_stream_count"] = 1
+        if first is not None:
+            stages["first_content_ms"] = first
         for key in ("inbound_stream_event_ms", "provider_stream_event_ms"):
             if count := stages.pop(key + "_count", 0):
                 stages[key + "_per_event"] = stages[key] / count

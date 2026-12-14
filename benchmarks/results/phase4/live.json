@@ -1,0 +1,7 @@
+{
+  "status": "not_evaluated",
+  "generation_attempts": 0,
+  "actual_external_spend_usd": 0,
+  "reason": "Current owner-confirmed free tier, billing-disabled status and quota not established. No new requests were sent.",
+  "historical_ledger": "../phase2/attempts.json"
+}

@@ -1,7 +1,9 @@
 import asyncio
 import gzip
+from types import SimpleNamespace
 
 import httpx
+import numpy as np
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
@@ -13,10 +15,14 @@ from aegis.adapters.detection import PatternDetector
 from aegis.adapters.http import PerformanceConfig, Settings, create_app
 from aegis.adapters.local_models import LocalModelRegistry
 from aegis.adapters.response_limits import ResponseLimits
-from aegis.adapters.tamarillo import head_tail
+from aegis.adapters.tamarillo import TamarilloClassifier, head_tail
 from aegis.adapters.vault import MemoryVault
 from aegis.application.analysis_cache import AnalysisCache
-from aegis.application.complexity import ClassificationInputSelector, ThresholdPolicy
+from aegis.application.complexity import (
+    ClassificationBudget,
+    ClassificationInputSelector,
+    ThresholdPolicy,
+)
 from aegis.application.parallel_analysis import ComplexityDistribution
 from aegis.application.privacy import (
     PrivacyError,
@@ -110,6 +116,12 @@ def test_context_selection_keeps_roles_system_and_dependent_history():
         dependent
     ).text.rindex("[user]")
     assert "3x" in selector.select(dependent).text
+    trailing = Message("assistant", "This is not part of the user task." * 500)
+    request = InferenceRequest("auto", (*dependent.messages, trailing))
+    latest_only = ClassificationInputSelector("latest_user").select(request)
+    assert latest_only.text == "[user]\nSolve the second equation."
+    assert selector.select(request).text == selector.select(dependent).text
+    assert request.messages[-1] == trailing
     assert not selector.select(InferenceRequest("auto", (system,))).omitted
     unicode = InferenceRequest("auto", (previous, Message("user", "समझाइए")))
     assert "3x" in selector.select(unicode).text
@@ -122,6 +134,36 @@ def test_head_tail_preserves_token_budget_and_specials(budget, ratio):
     assert len(selected) == budget
     assert selected[:2] == ids[:2] and selected[-2:] == ids[-2:]
     assert 2048 not in selected
+
+
+def test_onnx_receives_only_trusted_head_tail_with_matching_attention_mask():
+    classifier = object.__new__(TamarilloClassifier)
+    classifier._executor = None
+    ids = list(range(3000))
+    classifier._tokenizer = SimpleNamespace(
+        encode=lambda text: SimpleNamespace(ids=ids)
+    )
+    calls = []
+
+    def run(_outputs, inputs):
+        calls.append(inputs)
+        return [np.array([[0.0, 1.0, 2.0]])]
+
+    classifier._session = SimpleNamespace(run=run)
+    untrusted = ClassificationBudget(truncation="head_tail")
+    trusted = ClassificationBudget(truncation="head_tail", trust_truncated=True)
+    assert asyncio.run(classifier.classify_bounded("fixture", untrusted)) == (
+        None,
+        True,
+    )
+    assert not calls
+    prediction, truncated = asyncio.run(classifier.classify_bounded("fixture", trusted))
+    assert prediction is not None and truncated
+    (inputs,) = calls
+    assert inputs["input_ids"].tolist() == [ids[:512] + ids[-1536:]]
+    assert inputs["attention_mask"].shape == (1, 2048)
+    assert inputs["attention_mask"].dtype == np.int64
+    assert np.all(inputs["attention_mask"] == 1)
 
 
 def test_contextual_fragments_unicode_offsets_new_tokens_and_strict_policy():
@@ -185,6 +227,39 @@ def test_credentials_across_messages_and_contents():
         "sk-proj-AbCd",
         right.content,
     ]
+
+
+def test_explicit_continuation_can_start_with_unicode_at_sign():
+    messages = (
+        Message("user", "Mail demo"),
+        Message("assistant", "The rest is: ＠example.test"),
+    )
+    (group,) = ContextualDetector().detect(messages)
+    assert [
+        messages[index].content[span.start : span.end] for index, span in group
+    ] == ["demo", "＠example.test"]
+
+
+def test_neutral_acknowledgement_requires_an_explicit_continuation():
+    history = (
+        Message("user", "The first half of the imaginary email address is mailbox@"),
+        Message("assistant", "Noted."),
+    )
+    assert not ContextualDetector().detect(
+        (*history, Message("user", "example.invalid"))
+    )
+    messages = (
+        *history,
+        Message("user", "The second half is example.invalid. Join the halves."),
+    )
+    groups = ContextualDetector().detect(messages)
+    assert all(tuple(index for index, _ in group) == (0, 2) for group in groups)
+    projected = {
+        (index, messages[index].content[span.start : span.end], span.entity_type)
+        for group in groups
+        for index, span in group
+    }
+    assert {(0, "mailbox@", "EMAIL"), (2, "example.invalid", "EMAIL")} <= projected
 
 
 def test_keyed_cache_scope_limits_and_expiration(monkeypatch):
@@ -300,6 +375,14 @@ def test_header_is_universal_strict_and_not_forwarded(protocol):
                     ("X-Aegis-Sensitivity", "normal"),
                     ("X-Aegis-Sensitivity", "restricted"),
                 ],
+                json=payload,
+            ).status_code
+            == 422
+        )
+        assert (
+            client.post(
+                path,
+                headers={**auth, "X-Aegis-Sensitivity": "unknown"},
                 json=payload,
             ).status_code
             == 422

@@ -142,13 +142,32 @@ Run the complete verification suite:
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy src
-uv run pytest
+uv run --locked --group sdk --with-requirements benchmarks/requirements.txt pytest tests benchmarks/tests
 ```
 
-The Phase 4 requirements are implemented in the production modules under
-`src/aegis/application/` and `src/aegis/adapters/`, with regression coverage in
-[tests/test_phase4.py](tests/test_phase4.py). The authoritative requirements
-remain in [doc/PHASE_4.md](doc/PHASE_4.md).
+## Phase 4 results
+
+[Read the validation report](doc/PHASE_4_VALIDATION_REPORT.md) or
+[reproduce the evidence](benchmarks/results/phase4/README.md). The exact
+historical routing baseline reproduced. Continuous threshold routing did
+not meet the 10% incorrect-efficient limit on either evaluation cohort with
+the calibration-selected settings, so Switchyard remains the application
+default. The single-provider example deliberately uses lowest-cost routing.
+Contextual privacy detected all 23 annotated characters in the historical
+split-email fixture (up from seven), with additional false positives in the
+broader synthetic suite. Contextual privacy and analysis caches remain opt-in.
+Protocol compatibility was tested against a recording mock, not certified
+against live providers.
+
+Run the credential-free SDK demonstration:
+
+```bash
+uv run --locked --group sdk python -m benchmarks.runners.phase4_demo
+```
+
+It tokenizes a synthetic email, uses a deterministic classifier distribution
+to select an eligible mock model, and restores the email in the OpenAI SDK
+response. No model downloads or external inference are needed for this demo.
 
 ## Security and operational limits
 

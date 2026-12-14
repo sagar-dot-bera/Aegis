@@ -12,8 +12,10 @@ _BOUNDARY = 160
 _ACK = re.compile(
     r"(?:continue|go on|and the rest\??|please continue)[.!]?", re.IGNORECASE
 )
+_NEUTRAL_ACK = re.compile(r"noted[.!]?", re.IGNORECASE)
 _CONTINUATION = re.compile(
-    r"(?:the rest is|continued|continues with)\s*[:=]?\s+", re.IGNORECASE
+    r"(?:the rest is|the second (?:half|part) is|continued|continues with)\s*[:=]?\s+",
+    re.IGNORECASE,
 )
 _EMAIL_BOUNDARY = re.compile(r"(?:[\w.+-]+\s*@\s*|[\w.+-]+@[\w.-]+[.-])$")
 _KEY_BOUNDARY = re.compile(r"(?:sk-proj-|gh[pousr]_|github_pat_|AKIA)[\w-]*$")
@@ -34,7 +36,10 @@ class MessageSpan(NamedTuple):
 
 
 class ContextualDetector:
-    def __init__(self) -> None:
+    def __init__(self, boundary: int = _BOUNDARY) -> None:
+        if not 1 <= boundary <= 320:
+            raise ValueError("Invalid contextual detection boundary")
+        self._boundary = boundary
         self._detector = PatternDetector()
 
     def detect(
@@ -48,7 +53,13 @@ class ContextualDetector:
             if messages[next_index].role == "assistant":
                 if not allow_role_continuation:
                     continue
-                if _ACK.fullmatch(messages[next_index].content.strip()):
+                acknowledgement = messages[next_index].content.strip()
+                if _ACK.fullmatch(acknowledgement) or (
+                    _NEUTRAL_ACK.fullmatch(acknowledgement)
+                    and next_index + 1 < len(messages)
+                    and messages[next_index + 1].role == "user"
+                    and _CONTINUATION.match(messages[next_index + 1].content.lstrip())
+                ):
                     next_index += 1
             if next_index >= len(messages) or messages[next_index].role == "system":
                 continue
@@ -61,9 +72,9 @@ class ContextualDetector:
                 continue
             if indicator is not None:
                 start = indicator.end()
-            left_offset = max(0, len(left) - _BOUNDARY)
+            left_offset = max(0, len(left) - self._boundary)
             prefix = left[left_offset:]
-            suffix = right[start : start + _BOUNDARY]
+            suffix = right[start : start + self._boundary]
             if not prefix or not suffix:
                 continue
             view = TextView.normalized(prefix + suffix)
@@ -82,7 +93,10 @@ class ContextualDetector:
                 if span.entity_type == "EMAIL":
                     if not (
                         _EMAIL_BOUNDARY.search(left_normalized)
-                        or (indicator is not None and suffix.startswith("@"))
+                        or (
+                            indicator is not None
+                            and TextView.normalized(suffix).text.startswith("@")
+                        )
                     ):
                         continue
                 elif span.entity_type in {"PHONE", "ACCOUNT_ID", "IDENTIFIER"}:

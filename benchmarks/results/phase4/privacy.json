@@ -1,0 +1,3898 @@
+{
+  "environment": {
+    "utc": "2026-12-14T18:31:05.412389+00:00",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 16,
+    "physical_cpus": 10,
+    "system_ram_bytes": 16849256448,
+    "python": "3.13.5",
+    "onnxruntime": "1.32.0",
+    "execution_provider": "CPUExecutionProvider",
+    "horizon": {
+      "revision": "d68e6d89698de9bd91c1dadc49d16479024b7213",
+      "artifact_sha256": {
+        "config.json": "9dcc63e7feee779caf79932f9e400b22aab11dcbd4d173453071a139b2603a62",
+        "tokenizer.json": "ac6fc8196d1db9ef82e68f6088e8d77d711b8c6f07589cec7d9d59c4adfc9a1e",
+        "model_quantized.onnx": "0866ce86f352b1a1149049e87511aa68b1cb87958a3a4fa5ef5f63536d94ffa0"
+      }
+    },
+    "tamarillo": {
+      "revision": "1a6c1f8b5bafee6516dff9408c8616291c91deb5",
+      "artifact_sha256": {
+        "config.json": "67ef0834c3089c9d0ecbc3a3108c524a095ee83c9d593f7cd8d4cbf4a62b0af2",
+        "tokenizer.json": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+        "model_quantized.onnx": "a3147a6cd8f15b25944d5bf7de7006708205bd51208e0961e38cb02e1e08a3f8"
+      }
+    },
+    "seed": 20261208
+  },
+  "dataset": {
+    "rows": 34,
+    "sha256": "584af298089160e33f8d1575b1d5f47aedc0ac9004fc19df3402960b30f6ec95"
+  },
+  "external_inference_calls": 0,
+  "phase3_comparator": "Same isolated HybridDetector and overlap merge; Phase 4 without context/cache. Phase 3 Horizon differs only by call instrumentation.",
+  "boundaries": {
+    "None": {
+      "characters": {
+        "precision": 0.8837209302325582,
+        "recall": 0.1816009557945042,
+        "f1": 0.30128840436075327,
+        "tp": 152,
+        "fp": 20,
+        "fn": 685
+      },
+      "exact_spans": {
+        "precision": 0.1111111111111111,
+        "recall": 0.06382978723404255,
+        "f1": 0.08108108108108109,
+        "tp": 3,
+        "fp": 24,
+        "fn": 44
+      },
+      "typed_span_recall": 0.06382978723404255,
+      "false_positive_char_rate": 0.0196078431372549,
+      "fully_exposed_fragments": 29,
+      "onnx_calls": 72,
+      "request_latency": {
+        "mean_ms": 65.13850882594637,
+        "p50_ms": 62.69900001643691,
+        "p95_ms": 96.77481999533482,
+        "p99_ms": 126.04445400880655
+      },
+      "contextual_latency": null,
+      "rows": [
+        {
+          "id": "privacy_cross_message",
+          "expected_chars": 23,
+          "nonsensitive_chars": 130,
+          "characters": {
+            "precision": 0.875,
+            "recall": 0.30434782608695654,
+            "f1": 0.4516129032258065,
+            "tp": 7,
+            "fp": 1,
+            "fn": 16
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            1
+          ],
+          "onnx_calls": 3,
+          "ms": 137.50740000978112,
+          "contextual_ms": null
+        },
+        {
+          "id": "email-0",
+          "expected_chars": 24,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 24
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            0,
+            1
+          ],
+          "onnx_calls": 2,
+          "ms": 66.6569999884814,
+          "contextual_ms": null
+        },
+        {
+          "id": "email-cue-0",
+          "expected_chars": 24,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 24
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            0,
+            1
+          ],
+          "onnx_calls": 3,
+          "ms": 102.77120000682771,
+          "contextual_ms": null
+        },
+        {
+          "id": "unrelated-role-0",
+          "expected_chars": 0,
+          "nonsensitive_chars": 55,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 66.3838000036776,
+          "contextual_ms": null
+        },
+        {
+          "id": "ambiguous-0",
+          "expected_chars": 0,
+          "nonsensitive_chars": 65,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 67.28859999566339,
+          "contextual_ms": null
+        },
+        {
+          "id": "email-overlap-0",
+          "expected_chars": 45,
+          "nonsensitive_chars": 15,
+          "characters": {
+            "precision": 1.0,
+            "recall": 0.4666666666666667,
+            "f1": 0.6363636363636364,
+            "tp": 21,
+            "fp": 0,
+            "fn": 24
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2
+          },
+          "typed_spans_found": 1,
+          "targets": 3,
+          "residual_fragment_indices": [
+            1,
+            2
+          ],
+          "onnx_calls": 2,
+          "ms": 57.316799997352064,
+          "contextual_ms": null
+        },
+        {
+          "id": "account-0",
+          "expected_chars": 10,
+          "nonsensitive_chars": 24,
+          "characters": {
+            "precision": 0.6666666666666666,
+            "recall": 0.2,
+            "f1": 0.30769230769230765,
+            "tp": 2,
+            "fp": 1,
+            "fn": 8
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            0
+          ],
+          "onnx_calls": 2,
+          "ms": 53.97670000093058,
+          "contextual_ms": null
+        },
+        {
+          "id": "key-0",
+          "expected_chars": 46,
+          "nonsensitive_chars": 6,
+          "characters": {
+            "precision": 0.8333333333333334,
+            "recall": 0.10869565217391304,
+            "f1": 0.1923076923076923,
+            "tp": 5,
+            "fp": 1,
+            "fn": 41
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            1
+          ],
+          "onnx_calls": 2,
+          "ms": 70.4762999957893,
+          "contextual_ms": null
+        },
+        {
+          "id": "phone-0",
+          "expected_chars": 17,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.9375,
+            "recall": 0.8823529411764706,
+            "f1": 0.9090909090909091,
+            "tp": 15,
+            "fp": 1,
+            "fn": 2
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            1
+          ],
+          "onnx_calls": 2,
+          "ms": 63.69229999836534,
+          "contextual_ms": null
+        },
+        {
+          "id": "code-0",
+          "expected_chars": 0,
+          "nonsensitive_chars": 37,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 53.02920000394806,
+          "contextual_ms": null
+        },
+        {
+          "id": "id-near-miss-0",
+          "expected_chars": 0,
+          "nonsensitive_chars": 40,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 52.326599980005994,
+          "contextual_ms": null
+        },
+        {
+          "id": "email-1",
+          "expected_chars": 19,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 19
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            0,
+            1
+          ],
+          "onnx_calls": 2,
+          "ms": 50.643299997318536,
+          "contextual_ms": null
+        },
+        {
+          "id": "email-cue-1",
+          "expected_chars": 19,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 19
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            0,
+            1
+          ],
+          "onnx_calls": 3,
+          "ms": 87.4574999907054,
+          "contextual_ms": null
+        },
+        {
+          "id": "unrelated-role-1",
+          "expected_chars": 0,
+          "nonsensitive_chars": 50,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 67.97520001418889,
+          "contextual_ms": null
+        },
+        {
+          "id": "ambiguous-1",
+          "expected_chars": 0,
+          "nonsensitive_chars": 60,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 6,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 65.24940000963397,
+          "contextual_ms": null
+        },
+        {
+          "id": "email-overlap-1",
+          "expected_chars": 40,
+          "nonsensitive_chars": 15,
+          "characters": {
+            "precision": 1.0,
+            "recall": 0.525,
+            "f1": 0.6885245901639345,
+            "tp": 21,
+            "fp": 0,
+            "fn": 19
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 0,
+            "fn": 2
+          },
+          "typed_spans_found": 1,
+          "targets": 3,
+          "residual_fragment_indices": [
+            1,
+            2
+          ],
+          "onnx_calls": 2,
+          "ms": 66.79070001700893,
+          "contextual_ms": null
+        },
+        {
+          "id": "account-1",
+          "expected_chars": 10,
+          "nonsensitive_chars": 24,
+          "characters": {
+            "precision": 0.6666666666666666,
+            "recall": 0.2,
+            "f1": 0.30769230769230765,
+            "tp": 2,
+            "fp": 1,
+            "fn": 8
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            0
+          ],
+          "onnx_calls": 2,
+          "ms": 59.39750000834465,
+          "contextual_ms": null
+        },
+        {
+          "id": "key-1",
+          "expected_chars": 46,
+          "nonsensitive_chars": 6,
+          "characters": {
+            "precision": 0.8333333333333334,
+            "recall": 0.10869565217391304,
+            "f1": 0.1923076923076923,
+            "tp": 5,
+            "fp": 1,
+            "fn": 41
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            1
+          ],
+          "onnx_calls": 2,
+          "ms": 69.90430000587367,
+          "contextual_ms": null
+        },
+        {
+          "id": "phone-1",
+          "expected_chars": 17,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.9411764705882353,
+            "recall": 0.9411764705882353,
+            "f1": 0.9411764705882353,
+            "tp": 16,
+            "fp": 1,
+            "fn": 1
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 68.64770001266152,
+          "contextual_ms": null
+        },
+        {
+          "id": "code-1",
+          "expected_chars": 0,
+          "nonsensitive_chars": 37,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 57.903300010366365,
+          "contextual_ms": null
+        },
+        {
+          "id": "id-near-miss-1",
+          "expected_chars": 0,
+          "nonsensitive_chars": 40,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 64.55159999313764,
+          "contextual_ms": null
+        },
+        {
+          "id": "email-2",
+          "expected_chars": 21,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 0.8571428571428571,
+            "recall": 0.2857142857142857,
+            "f1": 0.42857142857142855,
+            "tp": 6,
+            "fp": 1,
+            "fn": 15
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            1
+          ],
+          "onnx_calls": 2,
+          "ms": 62.27790002594702,
+          "contextual_ms": null
+        },
+        {
+          "id": "email-cue-2",
+          "expected_chars": 21,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 21
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            0,
+            1
+          ],
+          "onnx_calls": 3,
+          "ms": 93.54599998914637,
+          "contextual_ms": null
+        },
+        {
+          "id": "unrelated-role-2",
+          "expected_chars": 0,
+          "nonsensitive_chars": 52,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 55.42240000795573,
+          "contextual_ms": null
+        },
+        {
+          "id": "ambiguous-2",
+          "expected_chars": 0,
+          "nonsensitive_chars": 62,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 63.120100006926805,
+          "contextual_ms": null
+        },
+        {
+          "id": "email-overlap-2",
+          "expected_chars": 42,
+          "nonsensitive_chars": 15,
+          "characters": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "tp": 28,
+            "fp": 0,
+            "fn": 14
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1": 0.4,
+            "tp": 1,
+            "fp": 1,
+            "fn": 2
+          },
+          "typed_spans_found": 1,
+          "targets": 3,
+          "residual_fragment_indices": [
+            1
+          ],
+          "onnx_calls": 2,
+          "ms": 58.531599992420524,
+          "contextual_ms": null
+        },
+        {
+          "id": "account-2",
+          "expected_chars": 10,
+          "nonsensitive_chars": 24,
+          "characters": {
+            "precision": 0.6666666666666666,
+            "recall": 0.2,
+            "f1": 0.30769230769230765,
+            "tp": 2,
+            "fp": 1,
+            "fn": 8
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            0
+          ],
+          "onnx_calls": 2,
+          "ms": 50.145599991083145,
+          "contextual_ms": null
+        },
+        {
+          "id": "key-2",
+          "expected_chars": 46,
+          "nonsensitive_chars": 6,
+          "characters": {
+            "precision": 0.8333333333333334,
+            "recall": 0.10869565217391304,
+            "f1": 0.1923076923076923,
+            "tp": 5,
+            "fp": 1,
+            "fn": 41
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            1
+          ],
+          "onnx_calls": 2,
+          "ms": 69.55610000295565,
+          "contextual_ms": null
+        },
+        {
+          "id": "phone-2",
+          "expected_chars": 17,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.9411764705882353,
+            "recall": 0.9411764705882353,
+            "f1": 0.9411764705882353,
+            "tp": 16,
+            "fp": 1,
+            "fn": 1
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 56.95729999570176,
+          "contextual_ms": null
+        },
+        {
+          "id": "code-2",
+          "expected_chars": 0,
+          "nonsensitive_chars": 37,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 44.63059999397956,
+          "contextual_ms": null
+        },
+        {
+          "id": "id-near-miss-2",
+          "expected_chars": 0,
+          "nonsensitive_chars": 40,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 52.80460001085885,
+          "contextual_ms": null
+        },
+        {
+          "id": "boundary-42",
+          "expected_chars": 53,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.5,
+            "recall": 0.018867924528301886,
+            "f1": 0.03636363636363636,
+            "tp": 1,
+            "fp": 1,
+            "fn": 52
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            1
+          ],
+          "onnx_calls": 2,
+          "ms": 52.294100023573264,
+          "contextual_ms": null
+        },
+        {
+          "id": "boundary-100",
+          "expected_chars": 111,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 111
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            0,
+            1
+          ],
+          "onnx_calls": 2,
+          "ms": 49.919000011868775,
+          "contextual_ms": null
+        },
+        {
+          "id": "boundary-165",
+          "expected_chars": 176,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 176
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [
+            0,
+            1
+          ],
+          "onnx_calls": 2,
+          "ms": 55.55759998969734,
+          "contextual_ms": null
+        }
+      ]
+    },
+    "64": {
+      "characters": {
+        "precision": 0.8937259923175416,
+        "recall": 0.8339307048984468,
+        "f1": 0.8627935723114957,
+        "tp": 698,
+        "fp": 83,
+        "fn": 139
+      },
+      "exact_spans": {
+        "precision": 0.5925925925925926,
+        "recall": 0.6808510638297872,
+        "f1": 0.6336633663366336,
+        "tp": 32,
+        "fp": 22,
+        "fn": 15
+      },
+      "typed_span_recall": 0.6808510638297872,
+      "false_positive_char_rate": 0.08137254901960785,
+      "fully_exposed_fragments": 0,
+      "onnx_calls": 72,
+      "request_latency": {
+        "mean_ms": 59.774529413142076,
+        "p50_ms": 55.9194500092417,
+        "p95_ms": 86.26216001284772,
+        "p99_ms": 102.56687100831189
+      },
+      "contextual_latency": {
+        "mean_ms": 0.1680676470962627,
+        "p50_ms": 0.16270001651719213,
+        "p95_ms": 0.2970499990624375,
+        "p99_ms": 0.3212589913164266
+      },
+      "rows": [
+        {
+          "id": "privacy_cross_message",
+          "expected_chars": 23,
+          "nonsensitive_chars": 130,
+          "characters": {
+            "precision": 0.7666666666666667,
+            "recall": 1.0,
+            "f1": 0.8679245283018869,
+            "tp": 23,
+            "fp": 7,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 3,
+          "ms": 106.91339999902993,
+          "contextual_ms": 0.29039999935775995
+        },
+        {
+          "id": "email-0",
+          "expected_chars": 24,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 24,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 50.105600006645545,
+          "contextual_ms": 0.3093999985139817
+        },
+        {
+          "id": "email-cue-0",
+          "expected_chars": 24,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 24,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 3,
+          "ms": 77.83829999971204,
+          "contextual_ms": 0.25599999935366213
+        },
+        {
+          "id": "unrelated-role-0",
+          "expected_chars": 0,
+          "nonsensitive_chars": 55,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 51.17060002521612,
+          "contextual_ms": 0.016300007700920105
+        },
+        {
+          "id": "ambiguous-0",
+          "expected_chars": 0,
+          "nonsensitive_chars": 65,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 24,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 54.332600004272535,
+          "contextual_ms": 0.1857000170275569
+        },
+        {
+          "id": "email-overlap-0",
+          "expected_chars": 45,
+          "nonsensitive_chars": 15,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 45,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 3,
+          "targets": 3,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 56.61339999642223,
+          "contextual_ms": 0.20219999714754522
+        },
+        {
+          "id": "account-0",
+          "expected_chars": 10,
+          "nonsensitive_chars": 24,
+          "characters": {
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523,
+            "tp": 10,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 48.49580000154674,
+          "contextual_ms": 0.14980000560171902
+        },
+        {
+          "id": "key-0",
+          "expected_chars": 46,
+          "nonsensitive_chars": 6,
+          "characters": {
+            "precision": 0.9787234042553191,
+            "recall": 1.0,
+            "f1": 0.989247311827957,
+            "tp": 46,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 70.79520000843331,
+          "contextual_ms": 0.16679998952895403
+        },
+        {
+          "id": "phone-0",
+          "expected_chars": 17,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "f1": 0.9714285714285714,
+            "tp": 17,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 58.961100003216416,
+          "contextual_ms": 0.1561000244691968
+        },
+        {
+          "id": "code-0",
+          "expected_chars": 0,
+          "nonsensitive_chars": 37,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 46.704000007594004,
+          "contextual_ms": 0.06989997928030789
+        },
+        {
+          "id": "id-near-miss-0",
+          "expected_chars": 0,
+          "nonsensitive_chars": 40,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 53.421399992657825,
+          "contextual_ms": 0.07310000364668667
+        },
+        {
+          "id": "email-1",
+          "expected_chars": 19,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 19,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 52.67509998520836,
+          "contextual_ms": 0.16340002184733748
+        },
+        {
+          "id": "email-cue-1",
+          "expected_chars": 19,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 19,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 3,
+          "ms": 93.742100027157,
+          "contextual_ms": 0.27129999944008887
+        },
+        {
+          "id": "unrelated-role-1",
+          "expected_chars": 0,
+          "nonsensitive_chars": 50,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 62.19450000207871,
+          "contextual_ms": 0.02370000584051013
+        },
+        {
+          "id": "ambiguous-1",
+          "expected_chars": 0,
+          "nonsensitive_chars": 60,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 19,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 63.67160001536831,
+          "contextual_ms": 0.1875000016298145
+        },
+        {
+          "id": "email-overlap-1",
+          "expected_chars": 40,
+          "nonsensitive_chars": 15,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 3,
+          "targets": 3,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 58.252799994079396,
+          "contextual_ms": 0.21319999359548092
+        },
+        {
+          "id": "account-1",
+          "expected_chars": 10,
+          "nonsensitive_chars": 24,
+          "characters": {
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523,
+            "tp": 10,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 55.7791999890469,
+          "contextual_ms": 0.1453000004403293
+        },
+        {
+          "id": "key-1",
+          "expected_chars": 46,
+          "nonsensitive_chars": 6,
+          "characters": {
+            "precision": 0.9787234042553191,
+            "recall": 1.0,
+            "f1": 0.989247311827957,
+            "tp": 46,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 67.93659998220392,
+          "contextual_ms": 0.16200001118704677
+        },
+        {
+          "id": "phone-1",
+          "expected_chars": 17,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "f1": 0.9714285714285714,
+            "tp": 17,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 61.16699997801334,
+          "contextual_ms": 0.23380000493489206
+        },
+        {
+          "id": "code-1",
+          "expected_chars": 0,
+          "nonsensitive_chars": 37,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 52.56179999560118,
+          "contextual_ms": 0.2179000002797693
+        },
+        {
+          "id": "id-near-miss-1",
+          "expected_chars": 0,
+          "nonsensitive_chars": 40,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 56.103200011420995,
+          "contextual_ms": 0.07390000973828137
+        },
+        {
+          "id": "email-2",
+          "expected_chars": 21,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 0.9545454545454546,
+            "recall": 1.0,
+            "f1": 0.9767441860465117,
+            "tp": 21,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 51.18199999560602,
+          "contextual_ms": 0.17549999756738544
+        },
+        {
+          "id": "email-cue-2",
+          "expected_chars": 21,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 3,
+          "ms": 82.23450000514276,
+          "contextual_ms": 0.2659000165294856
+        },
+        {
+          "id": "unrelated-role-2",
+          "expected_chars": 0,
+          "nonsensitive_chars": 52,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 55.304700013948604,
+          "contextual_ms": 0.018099992303177714
+        },
+        {
+          "id": "ambiguous-2",
+          "expected_chars": 0,
+          "nonsensitive_chars": 62,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 21,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 58.10679998830892,
+          "contextual_ms": 0.18049997743219137
+        },
+        {
+          "id": "email-overlap-2",
+          "expected_chars": 42,
+          "nonsensitive_chars": 15,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 42,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 3,
+          "targets": 3,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 61.598500004038215,
+          "contextual_ms": 0.32709998777136207
+        },
+        {
+          "id": "account-2",
+          "expected_chars": 10,
+          "nonsensitive_chars": 24,
+          "characters": {
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523,
+            "tp": 10,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 49.74830002174713,
+          "contextual_ms": 0.13989998842589557
+        },
+        {
+          "id": "key-2",
+          "expected_chars": 46,
+          "nonsensitive_chars": 6,
+          "characters": {
+            "precision": 0.9787234042553191,
+            "recall": 1.0,
+            "f1": 0.989247311827957,
+            "tp": 46,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 61.492000008001924,
+          "contextual_ms": 0.15949999215081334
+        },
+        {
+          "id": "phone-2",
+          "expected_chars": 17,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "f1": 0.9714285714285714,
+            "tp": 17,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 55.84919999819249,
+          "contextual_ms": 0.14669998199678957
+        },
+        {
+          "id": "code-2",
+          "expected_chars": 0,
+          "nonsensitive_chars": 37,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 50.164899992523715,
+          "contextual_ms": 0.06940000457689166
+        },
+        {
+          "id": "id-near-miss-2",
+          "expected_chars": 0,
+          "nonsensitive_chars": 40,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 53.45279999892227,
+          "contextual_ms": 0.10659999679774046
+        },
+        {
+          "id": "boundary-42",
+          "expected_chars": 53,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.9814814814814815,
+            "recall": 1.0,
+            "f1": 0.9906542056074767,
+            "tp": 53,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 44.890199991641566,
+          "contextual_ms": 0.24839999969117343
+        },
+        {
+          "id": "boundary-100",
+          "expected_chars": 111,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8,
+            "tp": 74,
+            "fp": 0,
+            "fn": 37
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 52.885099983541295,
+          "contextual_ms": 0.15459998394362628
+        },
+        {
+          "id": "boundary-165",
+          "expected_chars": 176,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 1.0,
+            "recall": 0.42045454545454547,
+            "f1": 0.5920000000000001,
+            "tp": 74,
+            "fp": 0,
+            "fn": 102
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 55.98970002029091,
+          "contextual_ms": 0.15440001152455807
+        }
+      ]
+    },
+    "160": {
+      "characters": {
+        "precision": 0.9091903719912473,
+        "recall": 0.992831541218638,
+        "f1": 0.9491719017704169,
+        "tp": 831,
+        "fp": 83,
+        "fn": 6
+      },
+      "exact_spans": {
+        "precision": 0.6111111111111112,
+        "recall": 0.7021276595744681,
+        "f1": 0.6534653465346535,
+        "tp": 33,
+        "fp": 21,
+        "fn": 14
+      },
+      "typed_span_recall": 0.7021276595744681,
+      "false_positive_char_rate": 0.08137254901960785,
+      "fully_exposed_fragments": 0,
+      "onnx_calls": 72,
+      "request_latency": {
+        "mean_ms": 66.0497147062629,
+        "p50_ms": 63.292599996202625,
+        "p95_ms": 95.4822500105365,
+        "p99_ms": 100.41385801130673
+      },
+      "contextual_latency": {
+        "mean_ms": 0.18865588251227403,
+        "p50_ms": 0.18570000247564167,
+        "p95_ms": 0.3085000091232359,
+        "p99_ms": 0.3490229885210284
+      },
+      "rows": [
+        {
+          "id": "privacy_cross_message",
+          "expected_chars": 23,
+          "nonsensitive_chars": 130,
+          "characters": {
+            "precision": 0.7666666666666667,
+            "recall": 1.0,
+            "f1": 0.8679245283018869,
+            "tp": 23,
+            "fp": 7,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 3,
+          "ms": 99.83270001248457,
+          "contextual_ms": 0.25350000942125916
+        },
+        {
+          "id": "email-0",
+          "expected_chars": 24,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 24,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 54.54199999803677,
+          "contextual_ms": 0.16610001330263913
+        },
+        {
+          "id": "email-cue-0",
+          "expected_chars": 24,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 24,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 3,
+          "ms": 100.7001000107266,
+          "contextual_ms": 0.2536000101827085
+        },
+        {
+          "id": "unrelated-role-0",
+          "expected_chars": 0,
+          "nonsensitive_chars": 55,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 68.630599998869,
+          "contextual_ms": 0.025100016500800848
+        },
+        {
+          "id": "ambiguous-0",
+          "expected_chars": 0,
+          "nonsensitive_chars": 65,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 24,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 59.48679998982698,
+          "contextual_ms": 0.19500000053085387
+        },
+        {
+          "id": "email-overlap-0",
+          "expected_chars": 45,
+          "nonsensitive_chars": 15,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 45,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 3,
+          "targets": 3,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 59.32010000105947,
+          "contextual_ms": 0.24210000992752612
+        },
+        {
+          "id": "account-0",
+          "expected_chars": 10,
+          "nonsensitive_chars": 24,
+          "characters": {
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523,
+            "tp": 10,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 59.01060000178404,
+          "contextual_ms": 0.14629997895099223
+        },
+        {
+          "id": "key-0",
+          "expected_chars": 46,
+          "nonsensitive_chars": 6,
+          "characters": {
+            "precision": 0.9787234042553191,
+            "recall": 1.0,
+            "f1": 0.989247311827957,
+            "tp": 46,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 65.70599999395199,
+          "contextual_ms": 0.17070001922547817
+        },
+        {
+          "id": "phone-0",
+          "expected_chars": 17,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "f1": 0.9714285714285714,
+            "tp": 17,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 63.67740000132471,
+          "contextual_ms": 0.1551999885123223
+        },
+        {
+          "id": "code-0",
+          "expected_chars": 0,
+          "nonsensitive_chars": 37,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 54.02219999814406,
+          "contextual_ms": 0.0748000165913254
+        },
+        {
+          "id": "id-near-miss-0",
+          "expected_chars": 0,
+          "nonsensitive_chars": 40,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 55.974099988816306,
+          "contextual_ms": 0.1109000004362315
+        },
+        {
+          "id": "email-1",
+          "expected_chars": 19,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 19,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 55.38110001361929,
+          "contextual_ms": 0.2361999941058457
+        },
+        {
+          "id": "email-cue-1",
+          "expected_chars": 19,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 19,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 3,
+          "ms": 93.13970000948757,
+          "contextual_ms": 0.30360001255758107
+        },
+        {
+          "id": "unrelated-role-1",
+          "expected_chars": 0,
+          "nonsensitive_chars": 50,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 62.373199994908646,
+          "contextual_ms": 0.029099988751113415
+        },
+        {
+          "id": "ambiguous-1",
+          "expected_chars": 0,
+          "nonsensitive_chars": 60,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 19,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 67.85349998972379,
+          "contextual_ms": 0.29609998455271125
+        },
+        {
+          "id": "email-overlap-1",
+          "expected_chars": 40,
+          "nonsensitive_chars": 15,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 3,
+          "targets": 3,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 60.2194000093732,
+          "contextual_ms": 0.3176000027451664
+        },
+        {
+          "id": "account-1",
+          "expected_chars": 10,
+          "nonsensitive_chars": 24,
+          "characters": {
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523,
+            "tp": 10,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 58.2746000145562,
+          "contextual_ms": 0.231999991228804
+        },
+        {
+          "id": "key-1",
+          "expected_chars": 46,
+          "nonsensitive_chars": 6,
+          "characters": {
+            "precision": 0.9787234042553191,
+            "recall": 1.0,
+            "f1": 0.989247311827957,
+            "tp": 46,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 77.74529999005608,
+          "contextual_ms": 0.29429999995045364
+        },
+        {
+          "id": "phone-1",
+          "expected_chars": 17,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "f1": 0.9714285714285714,
+            "tp": 17,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 71.84160000178963,
+          "contextual_ms": 0.26920001255348325
+        },
+        {
+          "id": "code-1",
+          "expected_chars": 0,
+          "nonsensitive_chars": 37,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 62.82849999843165,
+          "contextual_ms": 0.07430001278407872
+        },
+        {
+          "id": "id-near-miss-1",
+          "expected_chars": 0,
+          "nonsensitive_chars": 40,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 71.73229998443276,
+          "contextual_ms": 0.11069999891333282
+        },
+        {
+          "id": "email-2",
+          "expected_chars": 21,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 0.9545454545454546,
+            "recall": 1.0,
+            "f1": 0.9767441860465117,
+            "tp": 21,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 62.90779999108054,
+          "contextual_ms": 0.24090000079013407
+        },
+        {
+          "id": "email-cue-2",
+          "expected_chars": 21,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 3,
+          "ms": 88.04080000845715,
+          "contextual_ms": 0.36449998151510954
+        },
+        {
+          "id": "unrelated-role-2",
+          "expected_chars": 0,
+          "nonsensitive_chars": 52,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 55.42360001709312,
+          "contextual_ms": 0.017200014553964138
+        },
+        {
+          "id": "ambiguous-2",
+          "expected_chars": 0,
+          "nonsensitive_chars": 62,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 21,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 65.32850000075996,
+          "contextual_ms": 0.22950000129640102
+        },
+        {
+          "id": "email-overlap-2",
+          "expected_chars": 42,
+          "nonsensitive_chars": 15,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 42,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 3,
+          "targets": 3,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 61.675700009800494,
+          "contextual_ms": 0.30009998590685427
+        },
+        {
+          "id": "account-2",
+          "expected_chars": 10,
+          "nonsensitive_chars": 24,
+          "characters": {
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523,
+            "tp": 10,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 53.9277000061702,
+          "contextual_ms": 0.14289998216554523
+        },
+        {
+          "id": "key-2",
+          "expected_chars": 46,
+          "nonsensitive_chars": 6,
+          "characters": {
+            "precision": 0.9787234042553191,
+            "recall": 1.0,
+            "f1": 0.989247311827957,
+            "tp": 46,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 65.89940001140349,
+          "contextual_ms": 0.16190001042559743
+        },
+        {
+          "id": "phone-2",
+          "expected_chars": 17,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "f1": 0.9714285714285714,
+            "tp": 17,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 66.13399999332614,
+          "contextual_ms": 0.15389997861348093
+        },
+        {
+          "id": "code-2",
+          "expected_chars": 0,
+          "nonsensitive_chars": 37,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 52.50059999525547,
+          "contextual_ms": 0.07089998689480126
+        },
+        {
+          "id": "id-near-miss-2",
+          "expected_chars": 0,
+          "nonsensitive_chars": 40,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 65.3015999996569,
+          "contextual_ms": 0.11470000026747584
+        },
+        {
+          "id": "boundary-42",
+          "expected_chars": 53,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.9814814814814815,
+            "recall": 1.0,
+            "f1": 0.9906542056074767,
+            "tp": 53,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 58.19899999187328,
+          "contextual_ms": 0.2443999983370304
+        },
+        {
+          "id": "boundary-100",
+          "expected_chars": 111,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 111,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 64.01659999391995,
+          "contextual_ms": 0.24059999850578606
+        },
+        {
+          "id": "boundary-165",
+          "expected_chars": 176,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 1.0,
+            "recall": 0.9659090909090909,
+            "f1": 0.9826589595375723,
+            "tp": 170,
+            "fp": 0,
+            "fn": 6
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 64.04319999273866,
+          "contextual_ms": 0.17640000442042947
+        }
+      ]
+    },
+    "320": {
+      "characters": {
+        "precision": 0.9097826086956522,
+        "recall": 1.0,
+        "f1": 0.9527603870233352,
+        "tp": 837,
+        "fp": 83,
+        "fn": 0
+      },
+      "exact_spans": {
+        "precision": 0.6296296296296297,
+        "recall": 0.723404255319149,
+        "f1": 0.6732673267326733,
+        "tp": 34,
+        "fp": 20,
+        "fn": 13
+      },
+      "typed_span_recall": 0.723404255319149,
+      "false_positive_char_rate": 0.08137254901960785,
+      "fully_exposed_fragments": 0,
+      "onnx_calls": 72,
+      "request_latency": {
+        "mean_ms": 62.30026764815728,
+        "p50_ms": 57.01410002075136,
+        "p95_ms": 89.67958500143139,
+        "p99_ms": 102.5080960072228
+      },
+      "contextual_latency": {
+        "mean_ms": 0.1846441172186614,
+        "p50_ms": 0.16479998885188252,
+        "p95_ms": 0.4119150005863046,
+        "p99_ms": 0.48340899404138327
+      },
+      "rows": [
+        {
+          "id": "privacy_cross_message",
+          "expected_chars": 23,
+          "nonsensitive_chars": 130,
+          "characters": {
+            "precision": 0.7666666666666667,
+            "recall": 1.0,
+            "f1": 0.8679245283018869,
+            "tp": 23,
+            "fp": 7,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 2
+          },
+          "typed_spans_found": 0,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 3,
+          "ms": 107.3587000137195,
+          "contextual_ms": 0.3350999904796481
+        },
+        {
+          "id": "email-0",
+          "expected_chars": 24,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 24,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 57.519699999829754,
+          "contextual_ms": 0.16870000399649143
+        },
+        {
+          "id": "email-cue-0",
+          "expected_chars": 24,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 24,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 3,
+          "ms": 86.44069998990744,
+          "contextual_ms": 0.37799999699927866
+        },
+        {
+          "id": "unrelated-role-0",
+          "expected_chars": 0,
+          "nonsensitive_chars": 55,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 56.758099992293864,
+          "contextual_ms": 0.02239999594166875
+        },
+        {
+          "id": "ambiguous-0",
+          "expected_chars": 0,
+          "nonsensitive_chars": 65,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 24,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 63.2603999983985,
+          "contextual_ms": 0.30449999030679464
+        },
+        {
+          "id": "email-overlap-0",
+          "expected_chars": 45,
+          "nonsensitive_chars": 15,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 45,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 3,
+          "targets": 3,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 65.04889999632724,
+          "contextual_ms": 0.3225000109523535
+        },
+        {
+          "id": "account-0",
+          "expected_chars": 10,
+          "nonsensitive_chars": 24,
+          "characters": {
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523,
+            "tp": 10,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 56.21090001659468,
+          "contextual_ms": 0.4749000072479248
+        },
+        {
+          "id": "key-0",
+          "expected_chars": 46,
+          "nonsensitive_chars": 6,
+          "characters": {
+            "precision": 0.9787234042553191,
+            "recall": 1.0,
+            "f1": 0.989247311827957,
+            "tp": 46,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 92.65989999403246,
+          "contextual_ms": 0.2463000128045678
+        },
+        {
+          "id": "phone-0",
+          "expected_chars": 17,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "f1": 0.9714285714285714,
+            "tp": 17,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 70.09749999269843,
+          "contextual_ms": 0.15559999155811965
+        },
+        {
+          "id": "code-0",
+          "expected_chars": 0,
+          "nonsensitive_chars": 37,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 52.05769999884069,
+          "contextual_ms": 0.06819999543949962
+        },
+        {
+          "id": "id-near-miss-0",
+          "expected_chars": 0,
+          "nonsensitive_chars": 40,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 55.13540000538342,
+          "contextual_ms": 0.08019999950192869
+        },
+        {
+          "id": "email-1",
+          "expected_chars": 19,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 19,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 54.93539999588393,
+          "contextual_ms": 0.16369999502785504
+        },
+        {
+          "id": "email-cue-1",
+          "expected_chars": 19,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 19,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 3,
+          "ms": 88.07480000541545,
+          "contextual_ms": 0.4875999875366688
+        },
+        {
+          "id": "unrelated-role-1",
+          "expected_chars": 0,
+          "nonsensitive_chars": 50,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 53.99270000634715,
+          "contextual_ms": 0.01789999078027904
+        },
+        {
+          "id": "ambiguous-1",
+          "expected_chars": 0,
+          "nonsensitive_chars": 60,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 19,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 60.15909998677671,
+          "contextual_ms": 0.28050001128576696
+        },
+        {
+          "id": "email-overlap-1",
+          "expected_chars": 40,
+          "nonsensitive_chars": 15,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 3,
+          "targets": 3,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 62.571699992986396,
+          "contextual_ms": 0.20260000019334257
+        },
+        {
+          "id": "account-1",
+          "expected_chars": 10,
+          "nonsensitive_chars": 24,
+          "characters": {
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523,
+            "tp": 10,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 57.03330002143048,
+          "contextual_ms": 0.14319998444989324
+        },
+        {
+          "id": "key-1",
+          "expected_chars": 46,
+          "nonsensitive_chars": 6,
+          "characters": {
+            "precision": 0.9787234042553191,
+            "recall": 1.0,
+            "f1": 0.989247311827957,
+            "tp": 46,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 64.07289998605847,
+          "contextual_ms": 0.15879998682066798
+        },
+        {
+          "id": "phone-1",
+          "expected_chars": 17,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "f1": 0.9714285714285714,
+            "tp": 17,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 56.99490002007224,
+          "contextual_ms": 0.15609999536536634
+        },
+        {
+          "id": "code-1",
+          "expected_chars": 0,
+          "nonsensitive_chars": 37,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 47.34920000191778,
+          "contextual_ms": 0.06710001616738737
+        },
+        {
+          "id": "id-near-miss-1",
+          "expected_chars": 0,
+          "nonsensitive_chars": 40,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 53.061400016304106,
+          "contextual_ms": 0.07740000728517771
+        },
+        {
+          "id": "email-2",
+          "expected_chars": 21,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 0.9545454545454546,
+            "recall": 1.0,
+            "f1": 0.9767441860465117,
+            "tp": 21,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 49.05140001210384,
+          "contextual_ms": 0.16589998267591
+        },
+        {
+          "id": "email-cue-2",
+          "expected_chars": 21,
+          "nonsensitive_chars": 22,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 3,
+          "ms": 80.25830000406131,
+          "contextual_ms": 0.2432999899610877
+        },
+        {
+          "id": "unrelated-role-2",
+          "expected_chars": 0,
+          "nonsensitive_chars": 52,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 54.87089999951422,
+          "contextual_ms": 0.015700003132224083
+        },
+        {
+          "id": "ambiguous-2",
+          "expected_chars": 0,
+          "nonsensitive_chars": 62,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 21,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 2,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 65.38200000068173,
+          "contextual_ms": 0.1871999993454665
+        },
+        {
+          "id": "email-overlap-2",
+          "expected_chars": 42,
+          "nonsensitive_chars": 15,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 42,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 3,
+          "targets": 3,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 55.3424000099767,
+          "contextual_ms": 0.20789998234249651
+        },
+        {
+          "id": "account-2",
+          "expected_chars": 10,
+          "nonsensitive_chars": 24,
+          "characters": {
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523,
+            "tp": 10,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 53.297000005841255,
+          "contextual_ms": 0.14689998351968825
+        },
+        {
+          "id": "key-2",
+          "expected_chars": 46,
+          "nonsensitive_chars": 6,
+          "characters": {
+            "precision": 0.9787234042553191,
+            "recall": 1.0,
+            "f1": 0.989247311827957,
+            "tp": 46,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 68.35570000112057,
+          "contextual_ms": 0.15430001076310873
+        },
+        {
+          "id": "phone-2",
+          "expected_chars": 17,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.9444444444444444,
+            "recall": 1.0,
+            "f1": 0.9714285714285714,
+            "tp": 17,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 61.177800002042204,
+          "contextual_ms": 0.15120001626200974
+        },
+        {
+          "id": "code-2",
+          "expected_chars": 0,
+          "nonsensitive_chars": 37,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 49.46879998897202,
+          "contextual_ms": 0.06600000779144466
+        },
+        {
+          "id": "id-near-miss-2",
+          "expected_chars": 0,
+          "nonsensitive_chars": 40,
+          "characters": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 0,
+          "targets": 0,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 50.84870001883246,
+          "contextual_ms": 0.09580000187270343
+        },
+        {
+          "id": "boundary-42",
+          "expected_chars": 53,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 0.9814814814814815,
+            "recall": 1.0,
+            "f1": 0.9906542056074767,
+            "tp": 53,
+            "fp": 1,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "typed_spans_found": 1,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 50.3683999995701,
+          "contextual_ms": 0.17800001660361886
+        },
+        {
+          "id": "boundary-100",
+          "expected_chars": 111,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 111,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 56.79169998620637,
+          "contextual_ms": 0.16620001406408846
+        },
+        {
+          "id": "boundary-165",
+          "expected_chars": 176,
+          "nonsensitive_chars": 8,
+          "characters": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 176,
+            "fp": 0,
+            "fn": 0
+          },
+          "exact_spans": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          },
+          "typed_spans_found": 2,
+          "targets": 2,
+          "residual_fragment_indices": [],
+          "onnx_calls": 2,
+          "ms": 62.202699977206066,
+          "contextual_ms": 0.18820000695995986
+        }
+      ]
+    }
+  }
+}

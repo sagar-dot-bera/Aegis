@@ -41,8 +41,10 @@ class ClassificationInputSelector:
         )
         if self.strategy in {"full_conversation", "head_tail"} or latest is None:
             indexes = range(len(messages))
+        elif self.strategy == "latest_user":
+            indexes = (latest,)
         else:
-            dependent = self.strategy == "latest_user_with_context" and (
+            dependent = (
                 _REFERENCE.search(messages[latest].content) is not None
                 # Do not infer independence from an English-only heuristic.
                 or not messages[latest].content.isascii()
@@ -51,7 +53,7 @@ class ClassificationInputSelector:
             indexes = [
                 i
                 for i, msg in enumerate(messages)
-                if msg.role == "system" or i >= start
+                if msg.role == "system" or start <= i <= latest
             ]
         return ClassificationInput(
             "\n".join(f"[{messages[i].role}]\n{messages[i].content}" for i in indexes),

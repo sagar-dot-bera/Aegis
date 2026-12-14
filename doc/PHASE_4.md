@@ -904,8 +904,7 @@ class TokenEstimator(Protocol):
         self,
         request: InferenceRequest,
         model: RegisteredModel,
-    ) -> TokenEstimate:
-        ...
+    ) -> TokenEstimate: ...
 ```
 
 A token estimate should distinguish:
