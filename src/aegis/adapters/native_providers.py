@@ -394,11 +394,16 @@ def _gemini_candidate(
     texts = []
     for part in candidate.get("content", {}).get("parts", []):
         if (
-            set(part) - {"text", "thought"}
+            set(part) - {"text", "thought", "thoughtSignature"}
             or part.get("thought", False) is not False
+            or (
+                "thoughtSignature" in part
+                and not isinstance(part["thoughtSignature"], str)
+            )
             or not isinstance(part.get("text"), str)
         ):
             raise ValueError("Unsupported provider content")
+        # Signatures are opaque Gemini metadata, not part of visible AIR text.
         texts.append(part["text"])
     return tuple(texts), _GEMINI_FINISH[reason] if reason else None
 

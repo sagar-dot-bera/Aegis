@@ -103,7 +103,7 @@
         "buffered": true,
         "streaming": true
       },
-      "live_provider": "not_evaluated",
+      "live_provider": "smoke_validated",
       "features": {
         "buffered": "mock_validated",
         "streaming": "mock_validated",
@@ -127,7 +127,14 @@
         "One text candidate; provider-specific extras are rejected.",
         "Native outbound permits at most one leading system message.",
         "Usage depends on what the model reports."
-      ]
+      ],
+      "live_smoke": {
+        "model": "gemini-3.5-flash-lite",
+        "modes": {
+          "buffered": "passed",
+          "streaming": "passed"
+        }
+      }
     },
     {
       "inbound": "openai",
@@ -257,7 +264,7 @@
         "buffered": true,
         "streaming": true
       },
-      "live_provider": "not_evaluated",
+      "live_provider": "smoke_validated",
       "features": {
         "buffered": "mock_validated",
         "streaming": "mock_validated",
@@ -281,7 +288,14 @@
         "One text candidate; provider-specific extras are rejected.",
         "Native outbound permits at most one leading system message.",
         "Usage depends on what the model reports."
-      ]
+      ],
+      "live_smoke": {
+        "model": "gemini-3.5-flash-lite",
+        "modes": {
+          "buffered": "passed",
+          "streaming": "passed"
+        }
+      }
     },
     {
       "inbound": "anthropic",
@@ -409,7 +423,7 @@
         "buffered": true,
         "streaming": true
       },
-      "live_provider": "not_evaluated",
+      "live_provider": "smoke_validated",
       "features": {
         "buffered": "mock_validated",
         "streaming": "mock_validated",
@@ -435,7 +449,14 @@
         "One text candidate; provider-specific extras are rejected.",
         "Native outbound permits at most one leading system message.",
         "Usage depends on what the model reports."
-      ]
+      ],
+      "live_smoke": {
+        "model": "gemini-3.5-flash-lite",
+        "modes": {
+          "buffered": "passed",
+          "streaming": "passed"
+        }
+      }
     },
     {
       "inbound": "gemini",

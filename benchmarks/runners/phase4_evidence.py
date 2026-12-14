@@ -205,6 +205,29 @@ async def paired_report(outcomes, classifier, locked, models):
     }
 
 
+def phase4_compatibility(junit, live_path):
+    report = compatibility(junit)
+    if not live_path.is_file():
+        return report
+    live = json.loads(live_path.read_bytes())
+    for path in report["paths"]:
+        if path["outbound"] != "gemini_native":
+            continue
+        checks = {
+            row["mode"]: "passed" if row["passed"] else "not_verified"
+            for row in live.get("routes", ())
+            if row["protocol"] == path["inbound"]
+        }
+        if checks:
+            path["live_smoke"] = {"model": live["model"], "modes": checks}
+            path["live_provider"] = (
+                "smoke_validated"
+                if checks == {"buffered": "passed", "streaming": "passed"}
+                else "partially_evaluated"
+            )
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -245,7 +268,10 @@ def main():
             )
         ),
     )
-    write_json(args.output / "compatibility.json", compatibility(args.junit))
+    write_json(
+        args.output / "compatibility.json",
+        phase4_compatibility(args.junit, args.output / "live.json"),
+    )
     samples = ElementTree.parse(args.junit).iter("testsuite")
     suites = [
         {
@@ -255,16 +281,17 @@ def main():
         for suite in samples
     ]
     write_json(args.output / "tests.json", {"suites": suites})
-    write_json(
-        args.output / "live.json",
-        {
-            "status": "not_evaluated",
-            "generation_attempts": 0,
-            "actual_external_spend_usd": 0,
-            "reason": "Current owner-confirmed free tier, billing-disabled status and quota not established. No new requests were sent.",
-            "historical_ledger": "../phase2/attempts.json",
-        },
-    )
+    if not (args.output / "live.json").exists():
+        write_json(
+            args.output / "live.json",
+            {
+                "status": "not_evaluated",
+                "generation_attempts": 0,
+                "actual_external_spend_usd": 0,
+                "reason": "No live smoke results exist in this output directory.",
+                "historical_ledger": "../phase2/attempts.json",
+            },
+        )
 
 
 if __name__ == "__main__":

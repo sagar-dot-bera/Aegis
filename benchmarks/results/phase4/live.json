@@ -1,7 +1,99 @@
 {
-  "status": "not_evaluated",
-  "generation_attempts": 0,
+  "status": "passed",
+  "model": "gemini-3.5-flash-lite",
+  "owner_confirmed_free_tier": true,
+  "quota": {
+    "daily": 300,
+    "rpm": 30,
+    "tpm": 100000
+  },
+  "generation_attempt_cap": 6,
+  "phase2_attempts_on_pacific_day": 0,
+  "prior_phase4_attempts": 6,
+  "fixture": "post_fix",
+  "routes": [
+    {
+      "protocol": "anthropic",
+      "mode": "buffered",
+      "passed": true,
+      "usage": {
+        "input_tokens": 73,
+        "output_tokens": 47
+      },
+      "finish_reason": "end_turn",
+      "reconstruction_matches": true,
+      "upstream_http_status": 200,
+      "elapsed_ms": 1351.1572999996133
+    },
+    {
+      "protocol": "anthropic",
+      "mode": "streaming",
+      "passed": true,
+      "usage": {
+        "input_tokens": 72,
+        "output_tokens": 46
+      },
+      "finish_reason": "end_turn",
+      "reconstruction_matches": true,
+      "upstream_http_status": 200,
+      "elapsed_ms": 983.1535000121221
+    },
+    {
+      "protocol": "gemini",
+      "mode": "buffered",
+      "passed": true,
+      "usage": {
+        "input_tokens": 76,
+        "output_tokens": 50
+      },
+      "finish_reason": "FinishReason.STOP",
+      "reconstruction_matches": true,
+      "upstream_http_status": 200,
+      "elapsed_ms": 1368.6211000022013
+    },
+    {
+      "protocol": "gemini",
+      "mode": "streaming",
+      "passed": true,
+      "usage": {
+        "input_tokens": 73,
+        "output_tokens": 47
+      },
+      "finish_reason": "FinishReason.STOP",
+      "reconstruction_matches": true,
+      "upstream_http_status": 200,
+      "elapsed_ms": 5180.937099998118
+    },
+    {
+      "protocol": "openai",
+      "mode": "buffered",
+      "passed": true,
+      "usage": {
+        "input_tokens": 73,
+        "output_tokens": 47
+      },
+      "finish_reason": "stop",
+      "reconstruction_matches": true,
+      "upstream_http_status": 200,
+      "elapsed_ms": 1453.215600020485
+    },
+    {
+      "protocol": "openai",
+      "mode": "streaming",
+      "passed": true,
+      "usage": {
+        "input_tokens": 76,
+        "output_tokens": 50
+      },
+      "finish_reason": "stop",
+      "reconstruction_matches": true,
+      "upstream_http_status": 200,
+      "elapsed_ms": 797.4859999958426
+    }
+  ],
   "actual_external_spend_usd": 0,
-  "reason": "Current owner-confirmed free tier, billing-disabled status and quota not established. No new requests were sent.",
-  "historical_ledger": "../phase2/attempts.json"
+  "metadata_http_status": 200,
+  "unauthenticated_gateway_status": 401,
+  "stop_reason": null,
+  "generation_attempts": 6
 }

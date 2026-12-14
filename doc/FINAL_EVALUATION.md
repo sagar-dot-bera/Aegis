@@ -1,11 +1,12 @@
 # Release evaluation
 
-The offline results distinguish implemented behavior, mock-validated behavior,
-and historical/live evidence. Phase 4 made **zero new external generation
-attempts** and spent **$0 on external inference**. Current billing-disabled
-free-tier access and quota were not owner-confirmed, so native Gemini live
-validation and Phase 2 ledger resumption were not attempted. Live evidence for
-other native outbound providers is also not established.
+The results distinguish mock validation, historical replay, and a separate
+live smoke test. Native Gemini passed **6/6** checks after the adapter fix:
+buffered and streaming for the OpenAI, Anthropic, and Google GenAI SDKs.
+The run counted six diagnostic reservations and six post-fix calls against
+the owner-confirmed free tier, for **$0 external inference spend**. The broader
+Phase 2 paired-outcome ledger was not resumed, and the smoke does not
+establish live compatibility for other outbound providers.
 
 ## Historical outcome replay
 
@@ -33,7 +34,7 @@ do not demonstrate quality noninferiority or justify a default policy change.
 | Detection and complexity caches | Evaluated in repeated-history and exact-repeat workloads; opt-in |
 | Admission, decoded-response/stream limits and cancellation handling | Mock/regression validated |
 | AIR v1, pinned OpenAI/Anthropic/Google SDK and Phase 3 matrix | Mock/regression validated |
-| Live Gemini cross-protocol inference | Not evaluated |
+| Live Gemini cross-protocol inference | Six pinned SDK smoke paths passed against native Gemini |
 | Cost–quality noninferiority and release-wide savings | Not established; historical paired replay only |
 | Paid inference spending | $0 |
 

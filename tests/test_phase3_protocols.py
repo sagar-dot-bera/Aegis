@@ -366,6 +366,8 @@ def sdk_transport(ingress):
 @pytest.mark.parametrize("stream", (False, True))
 def test_pinned_sdk_matrix(protocol, kind, stream):
     mock = RecordingProvider(width=1)
+    if kind == "gemini_native":
+        mock.gemini_thought_signature = "opaque-provider-metadata"
     model = "auto" if stream else "example"
     with gateway(mock, provider(kind)) as ingress, sdk_transport(ingress) as client:
         assert sdk_request(protocol, client, model=model, stream=stream) == mock.text

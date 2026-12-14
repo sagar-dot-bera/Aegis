@@ -156,8 +156,9 @@ default. The single-provider example deliberately uses lowest-cost routing.
 Contextual privacy detected all 23 annotated characters in the historical
 split-email fixture (up from seven), with additional false positives in the
 broader synthetic suite. Contextual privacy and analysis caches remain opt-in.
-Protocol compatibility was tested against a recording mock, not certified
-against live providers.
+The OpenAI, Anthropic, and Google GenAI SDKs passed live buffered and streaming
+smoke checks against native Gemini. Other outbound providers were tested
+against recording mocks, not live services.
 
 Run the credential-free SDK demonstration:
 

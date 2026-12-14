@@ -32,6 +32,7 @@ class RecordingProvider:
         self.broken_stream = False
         self.invalid_order = False
         self.text = "réponse"
+        self.gemini_thought_signature: str | None = None
 
     async def handle(self, request: httpx.Request) -> httpx.Response:
         payload = json.loads(request.content)
@@ -146,9 +147,12 @@ class RecordingProvider:
         usage = {"promptTokenCount": 3, "candidatesTokenCount": 2, "totalTokenCount": 5}
 
         def part(text: str, **fields: Any) -> dict[str, Any]:
+            payload = {"text": text}
+            if self.gemini_thought_signature is not None and "finishReason" in fields:
+                payload["thoughtSignature"] = self.gemini_thought_signature
             return {
                 "candidates": [
-                    {"content": {"role": "model", "parts": [{"text": text}]}, **fields}
+                    {"content": {"role": "model", "parts": [payload]}, **fields}
                 ]
             }
 

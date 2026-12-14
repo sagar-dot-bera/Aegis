@@ -1,0 +1,347 @@
+{
+  "status": "partial",
+  "model": "gemini-3.5-flash-lite",
+  "owner_confirmed_free_tier": true,
+  "quota": {
+    "daily": 300,
+    "rpm": 30,
+    "tpm": 100000
+  },
+  "generation_attempt_cap": 6,
+  "phase2_attempts_on_pacific_day": 0,
+  "routes": [
+    {
+      "protocol": "anthropic",
+      "mode": "buffered",
+      "passed": false,
+      "error_type": "InternalServerError",
+      "gateway_http_status": 502,
+      "upstream_http_status": 200,
+      "elapsed_ms": 1319.811599998502,
+      "provider_frame_shapes": [
+        {
+          "fields": [
+            "candidates",
+            "modelVersion",
+            "responseId",
+            "usageMetadata"
+          ],
+          "candidates": [
+            {
+              "finish_reason": "STOP",
+              "parts": [
+                [
+                  "text",
+                  "thoughtSignature"
+                ]
+              ],
+              "thought_part_count": 0
+            }
+          ],
+          "usage_counts": {
+            "promptTokenCount": 74,
+            "candidatesTokenCount": 51,
+            "totalTokenCount": 125
+          }
+        }
+      ]
+    },
+    {
+      "protocol": "anthropic",
+      "mode": "streaming",
+      "passed": false,
+      "error_type": "APIStatusError",
+      "gateway_http_status": 200,
+      "upstream_http_status": 200,
+      "elapsed_ms": 943.476099986583,
+      "provider_frame_shapes": [
+        {
+          "fields": [
+            "candidates",
+            "modelVersion",
+            "responseId",
+            "usageMetadata"
+          ],
+          "candidates": [
+            {
+              "finish_reason": null,
+              "parts": [
+                [
+                  "text"
+                ]
+              ],
+              "thought_part_count": 0
+            }
+          ],
+          "usage_counts": {
+            "promptTokenCount": 65,
+            "candidatesTokenCount": 4,
+            "totalTokenCount": 69
+          }
+        },
+        {
+          "fields": [
+            "candidates",
+            "modelVersion",
+            "responseId",
+            "usageMetadata"
+          ],
+          "candidates": [
+            {
+              "finish_reason": null,
+              "parts": [
+                [
+                  "text"
+                ]
+              ],
+              "thought_part_count": 0
+            }
+          ],
+          "usage_counts": {
+            "promptTokenCount": 65,
+            "candidatesTokenCount": 20,
+            "totalTokenCount": 85
+          }
+        },
+        {
+          "fields": [
+            "candidates",
+            "modelVersion",
+            "responseId",
+            "usageMetadata"
+          ],
+          "candidates": [
+            {
+              "finish_reason": null,
+              "parts": [
+                [
+                  "text"
+                ]
+              ],
+              "thought_part_count": 0
+            }
+          ],
+          "usage_counts": {
+            "promptTokenCount": 65,
+            "candidatesTokenCount": 42,
+            "totalTokenCount": 107
+          }
+        },
+        {
+          "fields": [
+            "candidates",
+            "modelVersion",
+            "responseId",
+            "usageMetadata"
+          ],
+          "candidates": [
+            {
+              "finish_reason": "STOP",
+              "parts": [
+                [
+                  "text",
+                  "thoughtSignature"
+                ]
+              ],
+              "thought_part_count": 0
+            }
+          ],
+          "usage_counts": {
+            "promptTokenCount": 65,
+            "candidatesTokenCount": 42,
+            "totalTokenCount": 107
+          }
+        }
+      ]
+    },
+    {
+      "protocol": "gemini",
+      "mode": "buffered",
+      "passed": false,
+      "error_type": "ServerError",
+      "gateway_http_status": null,
+      "upstream_http_status": 200,
+      "elapsed_ms": 1670.4473000136204,
+      "provider_frame_shapes": [
+        {
+          "fields": [
+            "candidates",
+            "modelVersion",
+            "responseId",
+            "usageMetadata"
+          ],
+          "candidates": [
+            {
+              "finish_reason": "STOP",
+              "parts": [
+                [
+                  "text",
+                  "thoughtSignature"
+                ]
+              ],
+              "thought_part_count": 0
+            }
+          ],
+          "usage_counts": {
+            "promptTokenCount": 74,
+            "candidatesTokenCount": 51,
+            "totalTokenCount": 125
+          }
+        }
+      ]
+    },
+    {
+      "protocol": "gemini",
+      "mode": "streaming",
+      "passed": false,
+      "error_type": "ServerError",
+      "gateway_http_status": null,
+      "upstream_http_status": 200,
+      "elapsed_ms": 1609.3693999864627,
+      "provider_frame_shapes": [
+        {
+          "fields": [
+            "candidates",
+            "modelVersion",
+            "responseId",
+            "usageMetadata"
+          ],
+          "candidates": [
+            {
+              "finish_reason": null,
+              "parts": [
+                [
+                  "text"
+                ]
+              ],
+              "thought_part_count": 0
+            }
+          ],
+          "usage_counts": {
+            "promptTokenCount": 72,
+            "candidatesTokenCount": 4,
+            "totalTokenCount": 76
+          }
+        },
+        {
+          "fields": [
+            "candidates",
+            "modelVersion",
+            "responseId",
+            "usageMetadata"
+          ],
+          "candidates": [
+            {
+              "finish_reason": null,
+              "parts": [
+                [
+                  "text"
+                ]
+              ],
+              "thought_part_count": 0
+            }
+          ],
+          "usage_counts": {
+            "promptTokenCount": 72,
+            "candidatesTokenCount": 20,
+            "totalTokenCount": 92
+          }
+        },
+        {
+          "fields": [
+            "candidates",
+            "modelVersion",
+            "responseId",
+            "usageMetadata"
+          ],
+          "candidates": [
+            {
+              "finish_reason": null,
+              "parts": [
+                [
+                  "text"
+                ]
+              ],
+              "thought_part_count": 0
+            }
+          ],
+          "usage_counts": {
+            "promptTokenCount": 72,
+            "candidatesTokenCount": 44,
+            "totalTokenCount": 116
+          }
+        },
+        {
+          "fields": [
+            "candidates",
+            "modelVersion",
+            "responseId",
+            "usageMetadata"
+          ],
+          "candidates": [
+            {
+              "finish_reason": null,
+              "parts": [
+                [
+                  "text"
+                ]
+              ],
+              "thought_part_count": 0
+            }
+          ],
+          "usage_counts": {
+            "promptTokenCount": 72,
+            "candidatesTokenCount": 49,
+            "totalTokenCount": 121
+          }
+        },
+        {
+          "fields": [
+            "candidates",
+            "modelVersion",
+            "responseId",
+            "usageMetadata"
+          ],
+          "candidates": [
+            {
+              "finish_reason": "STOP",
+              "parts": [
+                [
+                  "text",
+                  "thoughtSignature"
+                ]
+              ],
+              "thought_part_count": 0
+            }
+          ],
+          "usage_counts": {
+            "promptTokenCount": 72,
+            "candidatesTokenCount": 49,
+            "totalTokenCount": 121
+          }
+        }
+      ]
+    },
+    {
+      "protocol": "openai",
+      "mode": "buffered",
+      "passed": false,
+      "upstream_http_status": null,
+      "error_type": "PriorAttemptNotCheckpointed"
+    },
+    {
+      "protocol": "openai",
+      "mode": "streaming",
+      "passed": false,
+      "error_type": "APIError",
+      "gateway_http_status": null,
+      "upstream_http_status": 200,
+      "elapsed_ms": 968.4782999975141
+    }
+  ],
+  "actual_external_spend_usd": 0,
+  "metadata_http_status": 200,
+  "unauthenticated_gateway_status": 401,
+  "stop_reason": null,
+  "generation_attempts": 6
+}

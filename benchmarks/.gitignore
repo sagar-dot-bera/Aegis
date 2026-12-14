@@ -2,6 +2,7 @@ datasets/*/generated.json
 results/*.json
 results/*.xml
 results/*.tmp
+results/phase4/live*.sqlite3*
 .mypy_cache/
 .pytest-tmp/
 docker-fixture-*/

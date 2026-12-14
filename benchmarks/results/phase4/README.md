@@ -1,8 +1,9 @@
 # Phase 4 evidence and reproduction
 
-All fresh measurements are CPU-only. Upstream calls in the protocol/demo/load
-experiments are recorded in process; no outbound inference traffic is sent.
-Historical provider data is read-only. Environment records are embedded in
+Local measurements are CPU-only. Upstream calls in the mock protocol/demo/load
+experiments are recorded in process. The live Gemini smoke uses a separate
+checkpoint and sends only synthetic content. Historical provider data is
+read-only. Environment records are embedded in
 the experimental JSON, including model artifact hashes. Local process timings
 are workstation measurements (other validation processes could overlap);
 they are not latency promises for production.
@@ -47,10 +48,10 @@ they are not latency promises for production.
   Horizon/Presidio pipeline. The isolated arm matches the Phase 3 detector and
   is also Phase 4 without context/cache. [Load P0](load-phase3.json) runs the actual
   archived Phase 3 source; [P0/P1–P9](load-phase4.json) use current source.
-- [Tokens](tokens.json), [paired outcomes](paired-outcomes.json) and
-  [live status](live.json) keep new offline analyses separate from historical
-  provider measurements. [Tests](tests.json) and [SDK matrix](compatibility.json)
-  record the local release gate.
+- [Tokens](tokens.json) and [paired outcomes](paired-outcomes.json) keep offline
+  analyses separate from historical provider measurements. [Live results](live.json)
+  and [pre-fix diagnostics](live-before-fix.json) document the native Gemini smoke.
+  [Tests](tests.json) and [SDK matrix](compatibility.json) record the local release gate.
 
 Charts: [confusion matrices](charts/complexity-confusion.png),
 [routing trade-offs](charts/complexity-tradeoffs.png),
@@ -82,4 +83,14 @@ uv run --locked --group sdk --with-requirements benchmarks/requirements.txt pyth
 uv run --locked --group sdk --with-requirements benchmarks/requirements.txt python -m benchmarks.runners.phase4_evidence --output phase4-run --junit phase4-junit.xml
 uv run --locked --with-requirements benchmarks/requirements.txt python -m benchmarks.runners.phase4_charts phase4-run
 uv run --locked --group sdk python -m benchmarks.runners.phase4_demo
+```
+
+Live Gemini smoke (opt in only for a verified free-tier project at the stated
+quota). The runner reads the local Gemini key and records no credentials or
+response text. Reuse the local ledger for the same cohort to prevent duplicate
+generation. The optional `--prior-ledger` selects the distinct post-fix fixture
+and counts the original cohort against the same limits.
+
+```bash
+uv run --locked --group sdk python -m benchmarks.runners.phase4_live --confirmed-free-tier --output phase4-live.json
 ```
