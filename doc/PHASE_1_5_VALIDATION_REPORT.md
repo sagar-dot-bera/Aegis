@@ -1,6 +1,6 @@
 # Aegis Phase 1.5: privacy and performance validation
 
-This work covers the supplied [Phase 1.5 requirements](validation_phase_1_5.md), through their final item on separate versus shared executors. It preserves CPU-only local analysis and authorized routing. No external generative model, paid API, or training job was used.
+This work covers the Phase 1.5 privacy and performance validation scope, through the final evaluation of separate versus shared executors. It preserves CPU-only local analysis and authorized routing. No external generative model, paid API, or training job was used.
 
 **Summary:** Character recall improved from 93.67% to 96.51% on the Phase 1 regression corpus and from 45.76% to 89.98% on fresh scenarios. Four shared workers with one ONNX thread per model delivered the highest goodput at 8–32 mixed clients. Batched ONNX windows matched outputs on the boundary fixture but were slower, so sequential windows remain enabled. See the [reproduction guide](../benchmarks/README.md) and [checksummed measurements](../benchmarks/results/phase15-measurements.zip).
 
